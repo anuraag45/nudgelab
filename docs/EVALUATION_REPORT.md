@@ -8,7 +8,7 @@ Offline only. No person received a notification.
 
 | Evidence | Independent of the rules? | Worth |
 |---|---|---|
-| Your blinded review (`eval/review/`) | Yes | **Not done yet** |
+| Applicant review (`eval/review/`) | Five decisions recorded before policy outputs were shared | Context-aware and capped neutral each matched 3/5. No message ratings. |
 | Random holdout, 40 situations | States yes, labels no | Weak |
 | 1,500 random users against fixed guarantees | Needs no labels | Shows the safety and consent rules hold in code |
 | 73 development scenarios | No | Shows the code matches the spec |
@@ -104,6 +104,6 @@ The holdout was drawn after all of these.
 
 ## Still needed
 
-1. Your blinded review, then one or two other reviewers including a clinician.
+1. Further reviewer feedback on copy and clinical review of the proposed risk hold before real use.
 2. Real, consented, de-identified event sequences to check the thresholds.
 3. A live experiment. Nothing here predicts whether nudges help.

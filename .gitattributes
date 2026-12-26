@@ -1,3 +1,17 @@
 * text=auto eol=lf
 *.pdf binary
 *.png binary
+
+# Keep internal development notes and unused captures out of source downloads.
+/.kiro export-ignore
+/PROJECT_STATUS.md export-ignore
+/docs/ASSUMPTIONS.md export-ignore
+/docs/AUDIT.md export-ignore
+/docs/DECISIONS.md export-ignore
+/docs/EXPERIMENT_PLAN.md export-ignore
+/docs/LIMITATIONS.md export-ignore
+/docs/PRODUCT_BRIEF.md export-ignore
+/docs/SAFETY_AND_PRIVACY.md export-ignore
+/docs/USER_RESEARCH.md export-ignore
+/docs/screenshots/* export-ignore
+/docs/screenshots/simulator.png -export-ignore

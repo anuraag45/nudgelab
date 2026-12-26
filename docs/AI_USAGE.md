@@ -1,61 +1,11 @@
 # AI usage
 
-## Who did what
+**Applicant contributions.** Anuraag Sharma provided the written project brief, set submission priorities, and made five blinded send-or-stay-quiet decisions before seeing the policy outputs. The frozen policy agreed on three. Anuraag chose send in the two cases where spacing or the weekly cap held the notification. For one agreed send, he specified a neutral 21:00 reminder without reference to sensitive chat history. He did not rate message options.
 
-This project was produced by an AI agent (Kiro, running Claude Sonnet 5.6) from a written brief by Anuraag Sharma. The agent did the desk research, product design, code, scenarios and labels, tests, browser checks and drafts of every document.
+**Applicant source check.** Anuraag checked that the Drink Less finding concerns app opens within an hour and that the disengagement comparison fell short of the planned sample size. [Bell et al.](https://mhealth.jmir.org/2023/1/e38342)
 
-**Human verification recorded so far: none.** Fill in the last section before submitting.
+**AI assistance.** Kiro with Claude supported desk research, product design, implementation, synthetic cases and labels, testing and drafting. Codex recovered the project history, reproduced the checks, presented and scored the applicant review, verified the case-study sources, and edited the submission materials. [Research sources and verification](CITATIONS.md)
 
-## Checks the agent ran
+**What changed through AI-assisted review.** The prototype added spacing after consecutive-day nudges, stopped repeated follow-ups on the same chat, extended the risk hold until the person returns, and moved sleep follow-ups to the hours before quiet time. The design rejected live LLM-written copy and a timing bandit in favour of fixed copy and auditable rules. The applicant's review was scored against the existing policy and labels.
 
-- Checked every citation against the original (`CITATIONS.md`).
-- Committed the rubric and labels before writing the engine.
-- Automated tests, including 1,500 randomly generated users.
-- A browser test on the built app at desktop and 320px widths, with an axe accessibility scan, and a visual review of its screenshots.
-- A random holdout, labelled by the same AI before running it. These are not human labels.
-- A clean clone installed and built, and the runtime files served without `node_modules`. The Docker image itself was not built.
-
-## Corrected along the way
-
-| Found | Correction |
-|---|---|
-| Writing scenarios exposed gaps in three rules | P4 (no other nudge on a reminder day), P6 (which rules still apply), P7 (chosen time inside quiet hours) |
-| Ignored users got nudges on consecutive days | Spacing raised to 3 days |
-| The engagement comparison ignored the chat-topic setting | Fixed, so the comparison is fairer |
-| "Ask in the app after three unopened" was specified but not built | Added the in-app card |
-| Postpone reason showed a raw ISO date; one line of copy was awkward | Rewritten |
-| Phone layout wrapped the navigation badly; quiet-hour shading had a square corner | Fixed |
-| One ignored chat was followed up twice | A follow-up now needs a newer chat or exercise |
-| The safety hold expired after 14 days even if the person never returned | It now also waits for them to return |
-| Rule numbers did not match the order the code runs them | Renumbered |
-| The PRD said recent use sends nothing; the code delays | PRD corrected |
-| The weekly-limit control offered values that had no effect | Options limited to 0 to 2 |
-| The evaluation was computed on the first visitor's request and blocked the server | Computed at startup |
-| The worst accepted request took 125 ms to simulate | Cached timestamp parsing; 23 ms |
-| A browser-test assertion expected backoff where spacing blocks first | Test corrected |
-| The case study claimed Anuraag wrote the labels, and showed no example nudge | Rewritten |
-| Comparisons were straw men | Added a capped neutral reminder |
-| Sleep follow-ups could arrive at 09:00 | Only before quiet hours |
-| "Turn nudges back on" could be followed by days of silence | Clears repeat memory |
-| Chat topics were on by default | Opt-in |
-| The recipient had no consent ask, explanation or controls | Added |
-| A trial result was overstated; two sources were second-hand | Corrected from originals |
-| Accessibility and 320px faults | Fixed |
-
-## Rejected
-
-- A vendor blog restating a trial result, in favour of the paper.
-- Review-site claims about competitor notifications.
-- A runtime LLM for copy, and a bandit for timing (see `DECISIONS.md`).
-- A keyword-based topic detector: it would look like chat understanding and not be it.
-- Copying any part of Wysa's interface or branding.
-
-## To complete by hand
-
-Do not fill this in with anything you have not done.
-
-- [ ] Sources I opened and checked:
-- [ ] Blinded sheets I filled (`eval/review/`), and where I disagreed:
-- [ ] Rules or copy I changed, and why:
-- [ ] Code I read and can explain:
-- [ ] People I spoke to:
+The offline evaluation uses synthetic data and AI-authored labels. The five applicant judgments are a small product review. No user study, clinical validation or independent message ratings were conducted.

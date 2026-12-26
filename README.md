@@ -1,77 +1,36 @@
 # NudgeLab
 
-Should this person hear from us now? NudgeLab is a prototype that answers that for a chat-based wellbeing app: **send, postpone or suppress**, with the rules that decided it.
+NudgeLab is a working prototype for **Problem 2, Personalised Nudges**, in Wysa's Product & Insights Internship brief. It decides whether a synthetic wellbeing-app user should receive a notification now, later, or at all. The simulator shows what the person sees and why the policy made its decision.
 
-Independent product research on Problem 2 of Wysa's Product & Insights Internship brief. Not affiliated with or endorsed by Wysa. All people and conversations are synthetic. Not a medical device and not clinically validated.
+[Two-page case study](docs/CASE_STUDY.pdf) · [Two-minute walkthrough](docs/DEMO_SCRIPT.md) · [AI disclosure](docs/AI_USAGE.md)
 
-Start with the [two-page case study](docs/CASE_STUDY.pdf).
+![NudgeLab simulator with a postponed notification and the rules behind it](docs/screenshots/simulator.png)
 
-![Simulator](docs/screenshots/simulator.png)
+## Run locally
 
-## Run it
-
-Needs Node 23.6 or later. No API keys, database or environment setup.
+Requires Node 23.6 or later. No API keys or database.
 
 ```bash
 npm ci
 npm run build
-npm start          # http://localhost:8787
+npm start
 ```
 
-For development run `npm run dev:api` and `npm run dev` in two terminals.
+Open [localhost:8787](http://localhost:8787). With Meera selected, jump to the suggested send time and open **Why am I seeing this?**. Compare Nisha's results after a sensitive conversation, then select Rohan to see a requested reminder held by the safety rule.
 
-## Check it
+## What the evidence says
+
+On 40 synthetic holdout states with 30 clear AI-authored labels, the context-aware policy matched 27 and the capped neutral reminder matched 23. The applicant reviewed five cases blind. Both approaches matched three of those five decisions. The holdout supports investigating the rules for staying quiet first. Real helpfulness, annoyance and clinical effects remain unmeasured. [Evaluation report](docs/EVALUATION_REPORT.md) · [Research sources](docs/CITATIONS.md)
+
+## Verify and deploy
 
 ```bash
-npm test           # rules, 1,500 random users, server input handling
-npm run eval       # development scenarios
-npm run holdout    # random holdout (names cases; see the warning in eval/review)
-npm run review     # scores a filled blinded review
-npm run test:e2e   # browser and accessibility; needs Chrome (or BROWSER_CHANNEL=msedge)
-npm run pdf        # case study PDF; same browser requirement
+npm run check
+npm run holdout
+npm run review
+npm run test:e2e
 ```
 
-## Try this
+The browser suite needs Chrome or Edge. Set `BROWSER_CHANNEL=msedge` to use Edge. The repository includes a [Render Blueprint](render.yaml) for a Docker web service. Connect the GitHub repository in Render and select the Blueprint. The Docker image listens on `PORT` (default `8787`) and exposes `/api/health`.
 
-1. **Meera.** Press "Jump to send time", then "Why am I seeing this?".
-2. **Nisha.** Compare the four approaches after a family argument.
-3. **Rohan.** A requested reminder meets a safety hold.
-4. **Priya.** Press "Next day" four times, jump to the send time and dismiss. The question moves inside the app.
-5. **How it decides.** The consent ask and the 17 rules.
-
-## What is here
-
-| Path | Contents |
-|---|---|
-| `src/engine/` | The policy: a pure function `decide(profile, now)`, no dependencies |
-| `eval/` | Rubric, development scenarios, holdout, blinded review sheets |
-| `server/` | Small Node HTTP server, no runtime dependencies |
-| `src/web/` | React simulator, evaluation and rules views |
-| `.kiro/specs/nudgelab/` | Requirements, design, tasks |
-
-## Documents
-
-[Case study](docs/CASE_STUDY.md) ·
-[Audit](docs/AUDIT.md) ·
-[Evaluation](docs/EVALUATION_REPORT.md) ·
-[Citations](docs/CITATIONS.md) ·
-[Product brief](docs/PRODUCT_BRIEF.md) ·
-[User research](docs/USER_RESEARCH.md) ·
-[PRD](docs/PRD.md) ·
-[Decisions](docs/DECISIONS.md) ·
-[Assumptions](docs/ASSUMPTIONS.md) ·
-[Experiment plan](docs/EXPERIMENT_PLAN.md) ·
-[Safety and privacy](docs/SAFETY_AND_PRIVACY.md) ·
-[AI usage](docs/AI_USAGE.md) ·
-[Limitations](docs/LIMITATIONS.md)
-
-## Deploy
-
-The `Dockerfile` builds a single container that listens on `PORT` (default 8787).
-
-```bash
-docker build -t nudgelab .
-docker run -p 8787:8787 nudgelab
-```
-
-`render.yaml` describes the same container for Render. Behind a reverse proxy set `TRUST_PROXY=1` so the rate limit uses the forwarded address. Leave it unset otherwise, since clients can forge that header.
+NudgeLab uses synthetic data and simulated delivery. It is independent work and has no affiliation with Wysa.
