@@ -4,7 +4,9 @@ NudgeLab is an independent product research project about when a wellbeing app s
 
 The project was developed in response to **Problem 2, Personalised Nudges**, in Wysa's Product & Insights Internship assessment. It has no affiliation with Wysa.
 
-[Two-page case study](docs/CASE_STUDY.pdf) · [Two-minute walkthrough](docs/DEMO_SCRIPT.md) · [AI disclosure](docs/AI_USAGE.md)
+[Live demo](https://nudgelab.onrender.com/) · [Two-page case study](docs/CASE_STUDY.pdf) · [Two-minute walkthrough script](docs/DEMO_SCRIPT.md) · [AI disclosure](docs/AI_USAGE.md)
+
+The live demo is on Render's free plan and may take about a minute to open after inactivity.
 
 ![NudgeLab simulator with a postponed notification and the rules behind it](docs/screenshots/simulator.png)
 

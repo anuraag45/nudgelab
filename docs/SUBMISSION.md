@@ -8,6 +8,7 @@ I provided the project brief and used Kiro and Codex for research, prototyping, 
 
 ## Reviewer links
 
+- [Live NudgeLab demo](https://nudgelab.onrender.com/). The free Render instance may take about a minute to start after inactivity.
 - [Public GitHub repository and local run instructions](https://github.com/anuraag45/nudgelab)
 - [Two-page case study PDF](https://github.com/anuraag45/nudgelab/blob/main/docs/CASE_STUDY.pdf)
 - [AI usage disclosure](https://github.com/anuraag45/nudgelab/blob/main/docs/AI_USAGE.md)
