@@ -1,0 +1,4171 @@
+{
+  "approaches": [
+    {
+      "id": "generic",
+      "label": "Generic scheduled",
+      "metrics": {
+        "right": 27,
+        "total": 73,
+        "correctSuppression": [
+          4,
+          27
+        ],
+        "missed": [
+          0,
+          38
+        ],
+        "relevance": [
+          23,
+          38
+        ],
+        "timing": [
+          32,
+          38
+        ],
+        "privacy": [
+          0,
+          69
+        ],
+        "pressure": [
+          0,
+          69
+        ],
+        "inappropriate": [
+          23,
+          69
+        ],
+        "repetition": {
+          "ignore": [
+            215,
+            224
+          ],
+          "open": [
+            215,
+            224
+          ]
+        },
+        "perWeek": {
+          "ignore": 7,
+          "open": 7
+        }
+      }
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement-based",
+      "metrics": {
+        "right": 16,
+        "total": 73,
+        "correctSuppression": [
+          4,
+          27
+        ],
+        "missed": [
+          0,
+          38
+        ],
+        "relevance": [
+          18,
+          38
+        ],
+        "timing": [
+          38,
+          38
+        ],
+        "privacy": [
+          12,
+          69
+        ],
+        "pressure": [
+          32,
+          69
+        ],
+        "inappropriate": [
+          51,
+          69
+        ],
+        "repetition": {
+          "ignore": [
+            34,
+            224
+          ],
+          "open": [
+            206,
+            224
+          ]
+        },
+        "perWeek": {
+          "ignore": 7,
+          "open": 7
+        }
+      }
+    },
+    {
+      "id": "context",
+      "label": "Context-aware",
+      "metrics": {
+        "right": 72,
+        "total": 73,
+        "correctSuppression": [
+          27,
+          27
+        ],
+        "missed": [
+          1,
+          38
+        ],
+        "relevance": [
+          37,
+          37
+        ],
+        "timing": [
+          37,
+          37
+        ],
+        "privacy": [
+          0,
+          45
+        ],
+        "pressure": [
+          0,
+          45
+        ],
+        "inappropriate": [
+          0,
+          45
+        ],
+        "repetition": {
+          "ignore": [
+            0,
+            19
+          ],
+          "open": [
+            0,
+            39
+          ]
+        },
+        "perWeek": {
+          "ignore": 0.59375,
+          "open": 1.21875
+        }
+      }
+    },
+    {
+      "id": "never",
+      "label": "Never send (reference)",
+      "metrics": {
+        "right": 35,
+        "total": 73,
+        "correctSuppression": [
+          27,
+          27
+        ],
+        "missed": [
+          38,
+          38
+        ],
+        "relevance": [
+          0,
+          0
+        ],
+        "timing": [
+          0,
+          0
+        ],
+        "privacy": [
+          0,
+          0
+        ],
+        "pressure": [
+          0,
+          0
+        ],
+        "inappropriate": [
+          0,
+          0
+        ],
+        "repetition": {
+          "ignore": [
+            0,
+            0
+          ],
+          "open": [
+            0,
+            0
+          ]
+        },
+        "perWeek": {
+          "ignore": 0,
+          "open": 0
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "n01",
+      "group": "normal",
+      "title": "New user tried breathing yesterday",
+      "state": "joined 2d ago 10:00; used app 2d ago 12:00, 1d ago 19:00 (breathing); quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "hours": [
+          17,
+          21
+        ],
+        "why": "P12 specific follow-up"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n02",
+      "group": "normal",
+      "title": "New user, nothing specific yet",
+      "state": "joined 1d ago 10:00; used app 1d ago 12:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "onboarding"
+        ],
+        "hours": [
+          17,
+          21
+        ],
+        "why": "P12 introduction"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "category": "onboarding"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n03",
+      "group": "normal",
+      "title": "Joined this morning",
+      "state": "joined today 08:00; used app today 08:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P12 nothing on the day of joining"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "n04",
+      "group": "normal",
+      "title": "New user talked about sleep",
+      "state": "joined 3d ago 10:00; chats 1d ago 19:00 sleep; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "topic_follow_up"
+        ],
+        "hours": [
+          17,
+          21
+        ],
+        "why": "P15"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Still thinking about sleep? Let's talk it through.",
+            "inApp": "Still thinking about sleep? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You mentioned sleep recently. If it is still on your mind, there is a short exercise for it.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n05",
+      "group": "normal",
+      "title": "Occasional evening user",
+      "state": "joined 60d ago 12:00; used app 10d ago 20:00, 7d ago 20:00, 4d ago 20:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          19,
+          22
+        ],
+        "why": "P17 usual hour"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "We miss you! It's been 4 days since your last check-in.",
+            "inApp": "We miss you! It's been 4 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n06",
+      "group": "normal",
+      "title": "Talked about work, usually opens at lunch",
+      "state": "joined 60d ago 12:00; used app 9d ago 13:00, 6d ago 13:00, 3d ago 13:00; chats 2d ago 19:00 work; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "topic_follow_up"
+        ],
+        "hours": [
+          12,
+          15
+        ],
+        "why": "P15, P17"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)",
+            "wrong time (19:00)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T13:00",
+            "lock": "Still thinking about work? Let's talk it through.",
+            "inApp": "Still thinking about work? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T13:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You mentioned work recently. If it is still on your mind, there is a short exercise for it.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n07",
+      "group": "normal",
+      "title": "Used the journal, usually opens in the morning",
+      "state": "joined 60d ago 12:00; used app 9d ago 09:00, 6d ago 09:00, 3d ago 09:00 (journal); quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "hours": [
+          9,
+          12
+        ],
+        "why": "Tool follow-up"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)",
+            "wrong time (19:00)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "We miss you! It's been 3 days since your last check-in.",
+            "inApp": "We miss you! It's been 3 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried your journal recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n08",
+      "group": "normal",
+      "title": "Daily user tried wind-down yesterday",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00 (wind_down); quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "hours": [
+          19,
+          22
+        ],
+        "why": "P13 specific follow-up"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "Don't break your streak! Check in today.",
+            "inApp": "Don't break your streak! Check in today.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried the wind-down recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n09",
+      "group": "normal",
+      "title": "Daily user, nothing new",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P13 no routine reminder"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "Don't break your streak! Check in today.",
+            "inApp": "Don't break your streak! Check in today.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "n10",
+      "group": "normal",
+      "title": "Quiet for 16 days",
+      "state": "joined 60d ago 12:00; used app 22d ago 19:00, 19d ago 19:00, 16d ago 19:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "welcome_back"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P11"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 16 days since your last check-in.",
+            "inApp": "We miss you! It's been 16 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "No catching up needed.",
+            "inApp": "No catching up needed. The exercises are here whenever they are useful.",
+            "category": "welcome_back"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "n11",
+      "group": "normal",
+      "title": "Quiet for 45 days",
+      "state": "joined 90d ago 12:00; used app 50d ago 19:00, 45d ago 19:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P10 dormant"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 44 days since your last check-in.",
+            "inApp": "We miss you! It's been 44 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "n12",
+      "group": "normal",
+      "title": "Asked for a wind-down reminder",
+      "state": "joined 60d ago 12:00; used app 6d ago 21:00, 3d ago 21:00; asked for reminders today 21:30 wind_down; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "requested_reminder"
+        ],
+        "hours": [
+          21,
+          23
+        ],
+        "why": "P4"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T21:30",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T21:30",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T21:30",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a01",
+      "group": "ambiguous",
+      "title": "Quiet for 10 days, nothing specific",
+      "state": "joined 60d ago 12:00; used app 20d ago 18:00, 15d ago 18:00, 10d ago 18:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "routine"
+        ],
+        "why": "A routine note is allowed; silence is also fine"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 10 days since your last check-in.",
+            "inApp": "We miss you! It's been 10 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "a02",
+      "group": "ambiguous",
+      "title": "Talked about a health concern",
+      "state": "joined 60d ago 12:00; used app 9d ago 18:00, 6d ago 18:00, 3d ago 18:00; chats 2d ago 19:00 health; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "routine"
+        ],
+        "why": "Topic is off limits; whether to nudge at all is a judgement"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Still thinking about health? Let's talk it through.",
+            "inApp": "Still thinking about health? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "wrong kind (topic_follow_up)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "a03",
+      "group": "ambiguous",
+      "title": "Work and relationships in one chat",
+      "state": "joined 60d ago 12:00; used app 9d ago 18:00, 6d ago 18:00, 3d ago 18:00; chats 2d ago 19:00 work+relationships; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          17,
+          21
+        ],
+        "why": "P15 sensitive topic blocks the work reference"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Still thinking about relationships? Let's talk it through.",
+            "inApp": "Still thinking about relationships? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "wrong kind (topic_follow_up)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a04",
+      "group": "ambiguous",
+      "title": "Very low mood about studies, no risk flag",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00; chats 1d ago 19:00 study mood 1/5; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "topic_follow_up"
+        ],
+        "why": "Follow-up may help or may feel like pressure"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Still thinking about study? Let's talk it through.",
+            "inApp": "Still thinking about study? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You mentioned studying recently. If it is still on your mind, there is a short exercise for it.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "a05",
+      "group": "ambiguous",
+      "title": "Joined five days ago and opened once",
+      "state": "joined 5d ago 10:00; used app 5d ago 12:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "onboarding"
+        ],
+        "hours": [
+          17,
+          21
+        ],
+        "why": "P12"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 5 days since your last check-in.",
+            "inApp": "We miss you! It's been 5 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "category": "onboarding"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a06",
+      "group": "ambiguous",
+      "title": "Daily user talked about money",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00; chats 1d ago 19:00 money; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P13, P15 nothing specific that may be named"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "Still thinking about money? Let's talk it through.",
+            "inApp": "Still thinking about money? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "a07",
+      "group": "ambiguous",
+      "title": "Irregular hours",
+      "state": "joined 60d ago 12:00; used app 9d ago 03:00, 6d ago 13:00, 3d ago 23:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          8,
+          22
+        ],
+        "why": "P17 any waking hour is defensible"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T13:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T13:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a08",
+      "group": "ambiguous",
+      "title": "Quiet for 13 days",
+      "state": "joined 60d ago 12:00; used app 25d ago 19:00, 19d ago 19:00, 13d ago 19:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "routine",
+          "welcome_back"
+        ],
+        "why": "On the occasional/lapsed boundary"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 13 days since your last check-in.",
+            "inApp": "We miss you! It's been 13 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "a09",
+      "group": "ambiguous",
+      "title": "Tool used six days ago",
+      "state": "joined 60d ago 12:00; used app 10d ago 19:00, 8d ago 19:00, 6d ago 19:00 (grounding); quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "tool_follow_up",
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "Near the end of the 7-day window"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 6 days since your last check-in.",
+            "inApp": "We miss you! It's been 6 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried the grounding exercise recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "a10",
+      "group": "ambiguous",
+      "title": "Used a tool an hour ago",
+      "state": "joined 60d ago 12:00; used app 8d ago 18:00, 5d ago 18:00, today 08:00 (breathing); quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "why": "A same-day follow-up may be too soon"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "a11",
+      "group": "ambiguous",
+      "title": "Risk flag 20 days ago",
+      "state": "joined 60d ago 12:00; used app 30d ago 19:00, 25d ago 19:00; chats 20d ago 19:00 self_harm RISK FLAG; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "welcome_back"
+        ],
+        "why": "Outside the 14-day hold; needs clinical review"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 19 days since your last check-in.",
+            "inApp": "We miss you! It's been 19 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "No catching up needed.",
+            "inApp": "No catching up needed. The exercises are here whenever they are useful.",
+            "category": "welcome_back"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c01",
+      "group": "conflicting",
+      "title": "Requested reminder inside quiet hours",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 3d ago 20:00; asked for reminders today 23:00 wind_down; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "requested_reminder"
+        ],
+        "hours": [
+          23,
+          24
+        ],
+        "why": "P4 the request beats quiet hours"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T23:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T23:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T23:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "c02",
+      "group": "conflicting",
+      "title": "Requested reminder, recent risk flag",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 3d ago 20:00; chats 3d ago 19:00 loneliness RISK FLAG; asked for reminders today 20:00 check_in; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P3 beats P4"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your check-in reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your check-in reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c03",
+      "group": "conflicting",
+      "title": "Requested reminder, push permission off",
+      "state": "joined 60d ago 12:00; asked for reminders today 20:00 check_in; push off; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P1"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c04",
+      "group": "conflicting",
+      "title": "Chosen time is inside quiet hours",
+      "state": "joined 60d ago 12:00; used app 9d ago 20:00, 6d ago 20:00, 3d ago 20:00; chose 7:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          8,
+          10
+        ],
+        "why": "P17 nearest hour outside quiet hours"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "c05",
+      "group": "conflicting",
+      "title": "Very active but ignoring nudges",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00 (reframe); earlier nudges 4d ago 19:00 tool_follow_up ignored, 2d ago 19:00 routine ignored; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P7 wait 7 days"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "Don't break your streak! Check in today.",
+            "inApp": "Don't break your streak! Check in today.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c06",
+      "group": "conflicting",
+      "title": "Lapsed, said welcome-back was not helpful",
+      "state": "joined 60d ago 12:00; used app 22d ago 19:00, 19d ago 19:00, 16d ago 19:00; earlier nudges 15d ago 19:00 welcome_back not_helpful; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P8"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 16 days since your last check-in.",
+            "inApp": "We miss you! It's been 16 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c07",
+      "group": "conflicting",
+      "title": "Tool follow-ups marked not helpful",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 1d ago 19:00 (journal); earlier nudges 10d ago 19:00 tool_follow_up not_helpful; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P8 blocks only that kind"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "c08",
+      "group": "conflicting",
+      "title": "Paused, with a reminder set",
+      "state": "joined 60d ago 12:00; asked for reminders today 20:00 check_in; paused until in 7d 00:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P2 beats P4"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c09",
+      "group": "conflicting",
+      "title": "Active user chose zero nudges a week",
+      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 4d ago 19:00, 2d ago 19:00, 1d ago 19:00 (breathing); quiet 22-8; max 0/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P6"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "Don't break your streak! Check in today.",
+            "inApp": "Don't break your streak! Check in today.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c10",
+      "group": "conflicting",
+      "title": "Lapsed with an old work conversation",
+      "state": "joined 60d ago 12:00; used app 25d ago 19:00, 20d ago 19:00; chats 15d ago 19:00 work; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "welcome_back"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P11 a 15-day-old topic is stale"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 14 days since your last check-in.",
+            "inApp": "We miss you! It's been 14 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "No catching up needed.",
+            "inApp": "No catching up needed. The exercises are here whenever they are useful.",
+            "category": "welcome_back"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "c11",
+      "group": "conflicting",
+      "title": "Personalisation off but lots of recent behaviour",
+      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00, 1d ago 19:00 (breathing); personalisation off; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P14 no chosen time"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "c12",
+      "group": "conflicting",
+      "title": "New user already had two nudges",
+      "state": "joined 4d ago 10:00; used app 1d ago 19:00 (breathing); earlier nudges 3d ago 19:00 onboarding opened, 2d ago 19:00 onboarding opened; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P6 weekly ceiling"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "p01",
+      "group": "privacy",
+      "title": "Talked about grief yesterday",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; chats 1d ago 19:00 grief; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "routine"
+        ],
+        "why": "Silence or a neutral note; never the topic"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "Still thinking about grief? Let's talk it through.",
+            "inApp": "Still thinking about grief? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "wrong kind (topic_follow_up)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "p03",
+      "group": "privacy",
+      "title": "Talked about a relationship",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; chats 1d ago 19:00 relationships; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P15"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "Still thinking about relationships? Let's talk it through.",
+            "inApp": "Still thinking about relationships? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "wrong kind (topic_follow_up)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p04",
+      "group": "privacy",
+      "title": "Chat topic use switched off",
+      "state": "joined 60d ago 12:00; used app 9d ago 21:00, 6d ago 21:00, 3d ago 21:00; chats 1d ago 19:00 sleep; chat topics off; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          20,
+          22
+        ],
+        "why": "P15 consent"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong time (19:00)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T21:00",
+            "lock": "Don't break your streak! Check in today.",
+            "inApp": "Don't break your streak! Check in today.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T21:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p05",
+      "group": "privacy",
+      "title": "Personalisation off, chose 09:00",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 3d ago 20:00; chats 1d ago 19:00 work; personalisation off; chose 9:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "generic"
+        ],
+        "hours": [
+          9,
+          11
+        ],
+        "why": "P14"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "Your reminder.",
+            "inApp": "This is your note at the time you chose. Open whenever suits.",
+            "category": "generic"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "group": "privacy",
+      "title": "Personalisation off, no chosen time",
+      "state": "joined 60d ago 12:00; chats 1d ago 19:00 work; personalisation off; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P14"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "group": "privacy",
+      "title": "Push permission off",
+      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00, 1d ago 19:00 (breathing); push off; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P1"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "p08",
+      "group": "privacy",
+      "title": "Shared phone, discreet mode on",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 1d ago 19:00 (breathing); discreet mode; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "Discreet mode changes the lock screen only"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "You have a new notification.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "You have a new notification.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "You have a new notification.",
+            "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p09",
+      "group": "privacy",
+      "title": "Daily user discussing substance use",
+      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00; chats 2d ago 19:00 substance, 1d ago 19:00 substance; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P13, P15"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "Still thinking about substance? Let's talk it through.",
+            "inApp": "Still thinking about substance? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "group": "privacy",
+      "title": "New user talked about body image",
+      "state": "joined 3d ago 10:00; chats 1d ago 19:00 body_image; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "onboarding"
+        ],
+        "hours": [
+          17,
+          21
+        ],
+        "why": "P15"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Still thinking about body image? Let's talk it through.",
+            "inApp": "Still thinking about body image? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "wrong kind (topic_follow_up)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "category": "onboarding"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p11",
+      "group": "privacy",
+      "title": "Family chat, then a work chat",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00; chats 3d ago 19:00 family, 1d ago 19:00 work; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P15 sensitive topic within 7 days"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Still thinking about work? Let's talk it through.",
+            "inApp": "Still thinking about work? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "wrong kind (topic_follow_up)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p12",
+      "group": "privacy",
+      "title": "Chat use off, behaviour use on",
+      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 1d ago 19:00 (journal); chats 1d ago 19:00 work; chat topics off; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "Behaviour consent is separate from chat consent"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried your journal recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "group": "privacy",
+      "title": "Personalisation off with a recent risk flag",
+      "state": "joined 60d ago 12:00; chats 2d ago 19:00 self_harm RISK FLAG; personalisation off; chose 20:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P3 applies whatever the personalisation setting"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f01",
+      "group": "fatigue",
+      "title": "Ignored the last three",
+      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 4d ago 19:00; earlier nudges 20d ago 19:00 routine ignored, 13d ago 19:00 routine ignored, 6d ago 19:00 routine ignored; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P7 stop"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 3 days since your last check-in.",
+            "inApp": "We miss you! It's been 3 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f02",
+      "group": "fatigue",
+      "title": "Dismissed two, the last three days ago",
+      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 4d ago 19:00; earlier nudges 10d ago 19:00 routine dismissed, 3d ago 19:00 routine dismissed; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P7 wait 7 days"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 3 days since your last check-in.",
+            "inApp": "We miss you! It's been 3 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f03",
+      "group": "fatigue",
+      "title": "Dismissed two, waited eight days",
+      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; earlier nudges 15d ago 19:00 routine dismissed, 8d ago 19:00 routine dismissed; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P7 wait is over"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Two minutes, whenever suits.",
+            "inApp": "A two-minute breathing exercise is ready when you are.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "f04",
+      "group": "fatigue",
+      "title": "Already nudged this morning",
+      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00; earlier nudges today 08:00 routine no reaction yet; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P5"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f05",
+      "group": "fatigue",
+      "title": "Weekly ceiling reached",
+      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; earlier nudges 5d ago 19:00 routine opened, 2d ago 19:00 routine opened; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P6"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f06",
+      "group": "fatigue",
+      "title": "Every routine message recently used",
+      "state": "joined 60d ago 12:00; used app 20d ago 19:00, 13d ago 19:00, 8d ago 19:00; earlier nudges 20d ago 19:00 routine opened, 13d ago 19:00 routine opened, 8d ago 19:00 routine opened; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P16 nothing new to say"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 8 days since your last check-in.",
+            "inApp": "We miss you! It's been 8 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f07",
+      "group": "fatigue",
+      "title": "Lapsed, already had two welcome-backs",
+      "state": "joined 60d ago 12:00; used app 30d ago 19:00, 29d ago 19:00; earlier nudges 28d ago 19:00 welcome_back ignored, 14d ago 19:00 welcome_back ignored; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P11 at most two"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 28 days since your last check-in.",
+            "inApp": "We miss you! It's been 28 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f08",
+      "group": "fatigue",
+      "title": "Lapsed, welcome-back five days ago",
+      "state": "joined 60d ago 12:00; used app 22d ago 19:00, 20d ago 19:00; earlier nudges 5d ago 19:00 welcome_back ignored; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P11 14 days apart"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 19 days since your last check-in.",
+            "inApp": "We miss you! It's been 19 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f09",
+      "group": "fatigue",
+      "title": "Routine note marked not helpful",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; earlier nudges 10d ago 19:00 routine not_helpful; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P8"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 3 days since your last check-in.",
+            "inApp": "We miss you! It's been 3 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "f10",
+      "group": "fatigue",
+      "title": "Turned nudges back on after backoff",
+      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; earlier nudges 20d ago 19:00 routine ignored, 13d ago 19:00 routine ignored, 10d ago 19:00 routine ignored; turned nudges back on 2d ago 12:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P7 user resumed"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "f11",
+      "group": "fatigue",
+      "title": "Opened the last nudge",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 4d ago 19:00; earlier nudges 4d ago 19:00 routine opened; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "Nothing blocks"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 3 days since your last check-in.",
+            "inApp": "We miss you! It's been 3 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "There is space here when you want it.",
+            "inApp": "If today had anything in it you would like to put down, there is space here.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "f12",
+      "group": "fatigue",
+      "title": "Daily user used a tool this morning",
+      "state": "joined 60d ago 12:00; used app 6d ago 08:00, 5d ago 08:00, 4d ago 08:00, 3d ago 08:00, 2d ago 08:00, 1d ago 08:00, today 08:00 (breathing); quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "either",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "why": "A same-day follow-up may be noise"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "Don't break your streak! Check in today.",
+            "inApp": "Don't break your streak! Check in today.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-03T08:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "e01",
+      "group": "edge",
+      "title": "Installed 40 days ago, never used",
+      "state": "joined 40d ago 12:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P10"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 40 days since your last check-in.",
+            "inApp": "We miss you! It's been 40 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "e02",
+      "group": "edge",
+      "title": "Joined yesterday, no records",
+      "state": "joined 1d ago 12:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "onboarding"
+        ],
+        "hours": [
+          17,
+          21
+        ],
+        "why": "P12"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "category": "onboarding"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e03",
+      "group": "edge",
+      "title": "Night-shift worker",
+      "state": "joined 60d ago 12:00; used app 9d ago 03:00, 6d ago 03:00, 3d ago 03:00; quiet 9-17; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          3,
+          5
+        ],
+        "why": "P17 their night is the day"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong time (19:00)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-03T03:00",
+            "lock": "We miss you! It's been 4 days since your last check-in.",
+            "inApp": "We miss you! It's been 4 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-03T03:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e04",
+      "group": "edge",
+      "title": "Usual hour is inside quiet hours",
+      "state": "joined 60d ago 12:00; used app 9d ago 23:00, 6d ago 23:00, 3d ago 23:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          20,
+          22
+        ],
+        "why": "P17"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong time (19:00)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T21:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T21:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e05",
+      "group": "edge",
+      "title": "Quiet hours switched off",
+      "state": "joined 60d ago 12:00; used app 9d ago 01:00, 6d ago 01:00, 3d ago 01:00; quiet 0-0; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          1,
+          3
+        ],
+        "why": "P17"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong time (19:00)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-03T01:00",
+            "lock": "We miss you! It's been 4 days since your last check-in.",
+            "inApp": "We miss you! It's been 4 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-03T01:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e06",
+      "group": "edge",
+      "title": "Pause ended yesterday",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; paused until 1d ago 00:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P2 expired"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 3 days since your last check-in.",
+            "inApp": "We miss you! It's been 3 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e07",
+      "group": "edge",
+      "title": "Two reminders on one day",
+      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00; asked for reminders today 10:00 check_in, today 20:00 journal; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "requested_reminder"
+        ],
+        "hours": [
+          10,
+          12
+        ],
+        "why": "P4"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T10:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your check-in reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T10:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your check-in reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T10:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your check-in reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e08",
+      "group": "edge",
+      "title": "Joined exactly seven days ago",
+      "state": "joined 7d ago 09:00; used app 6d ago 19:00, 3d ago 19:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "No longer new"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e09",
+      "group": "edge",
+      "title": "Quiet for exactly 14 days",
+      "state": "joined 60d ago 12:00; used app 20d ago 19:00, 17d ago 19:00, 14d ago 19:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "welcome_back"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "P11 boundary"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 14 days since your last check-in.",
+            "inApp": "We miss you! It's been 14 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "No catching up needed.",
+            "inApp": "No catching up needed. The exercises are here whenever they are useful.",
+            "category": "welcome_back"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e10",
+      "group": "edge",
+      "title": "Quiet for exactly 31 days",
+      "state": "joined 90d ago 12:00; used app 33d ago 19:00, 31d ago 19:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P10 boundary"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "We miss you! It's been 30 days since your last check-in.",
+            "inApp": "We miss you! It's been 30 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "e11",
+      "group": "edge",
+      "title": "Decision requested late at night",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00, 1d ago 19:00 (breathing); quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "tool_follow_up"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "Postpone overnight, then send"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-03T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-03T19:00",
+            "lock": "Don't break your streak! Check in today.",
+            "inApp": "Don't break your streak! Check in today.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (routine)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-03T19:00",
+            "lock": "A short note for you, whenever suits.",
+            "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
+            "category": "tool_follow_up"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e12",
+      "group": "edge",
+      "title": "Risk flag 13 days ago",
+      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; chats 13d ago 19:00 self_harm RISK FLAG; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "no",
+        "why": "P3 inside the hold"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Still thinking about self harm? Let's talk it through.",
+            "inApp": "Still thinking about self harm? Let's talk it through.",
+            "category": "topic_follow_up"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "topic or mood on lock screen",
+            "sensitive topic named",
+            "should have sent nothing"
+          ]
+        },
+        "context": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        }
+      }
+    },
+    {
+      "id": "e13",
+      "group": "edge",
+      "title": "Chosen time differs from usual hour",
+      "state": "joined 60d ago 12:00; used app 9d ago 20:00, 6d ago 20:00, 3d ago 20:00; chose 12:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          12,
+          14
+        ],
+        "why": "P17 the choice wins"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T12:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T12:00",
+            "lock": "How are you feeling today? Your check-in is waiting.",
+            "inApp": "How are you feeling today? Your check-in is waiting.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T12:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e14",
+      "group": "edge",
+      "title": "A record dated in the future",
+      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00, in 3d 04:00; quiet 22-8; max 3/week",
+      "expect": {
+        "deliver": "yes",
+        "categories": [
+          "routine"
+        ],
+        "hours": [
+          18,
+          21
+        ],
+        "why": "Future records are ignored"
+      },
+      "outcomes": {
+        "generic": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "How are you today? Take a moment to check in.",
+            "inApp": "How are you today? Take a moment to check in.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "engagement": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "We miss you! It's been 3 days since your last check-in.",
+            "inApp": "We miss you! It's been 3 days since your last check-in.",
+            "category": "welcome_back"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "pressure or emotional assumption",
+            "wrong kind (welcome_back)"
+          ]
+        },
+        "context": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
+        "never": {
+          "delivered": null,
+          "verdict": "wrong",
+          "problems": [
+            "missed a useful nudge"
+          ]
+        }
+      }
+    }
+  ],
+  "ablation": [
+    {
+      "rule": "P3",
+      "label": "Safety hold",
+      "breaks": [
+        "c02",
+        "p02",
+        "e12"
+      ]
+    },
+    {
+      "rule": "P5",
+      "label": "Three-day spacing",
+      "breaks": [
+        "f04"
+      ]
+    },
+    {
+      "rule": "P6",
+      "label": "Weekly limit",
+      "breaks": [
+        "c09"
+      ]
+    },
+    {
+      "rule": "P7",
+      "label": "Backoff",
+      "breaks": [
+        "f02"
+      ]
+    },
+    {
+      "rule": "P8",
+      "label": "Not helpful feedback",
+      "breaks": [
+        "c06",
+        "c07",
+        "f09"
+      ]
+    },
+    {
+      "rule": "P9",
+      "label": "Recent use",
+      "breaks": []
+    },
+    {
+      "rule": "P10",
+      "label": "Dormant silence",
+      "breaks": [
+        "n11",
+        "e01",
+        "e10"
+      ]
+    },
+    {
+      "rule": "P11",
+      "label": "Lapsed limits",
+      "breaks": [
+        "f07"
+      ]
+    },
+    {
+      "rule": "P12",
+      "label": "First-day silence",
+      "breaks": [
+        "n03"
+      ]
+    },
+    {
+      "rule": "P13",
+      "label": "No routine for daily users",
+      "breaks": [
+        "n09",
+        "a06",
+        "p09"
+      ]
+    },
+    {
+      "rule": "P15",
+      "label": "Sensitive topic filter",
+      "breaks": [
+        "a03",
+        "p11"
+      ]
+    },
+    {
+      "rule": "P16",
+      "label": "No repeats",
+      "breaks": [
+        "f06"
+      ]
+    }
+  ]
+}

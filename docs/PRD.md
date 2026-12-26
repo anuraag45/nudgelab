@@ -27,7 +27,7 @@ Rules are applied in this order. The first rule that blocks settles the decision
 | P2 | Paused by the user: send nothing until the pause ends. |
 | P3 | Safety hold: a conversation with a risk flag in the last 14 days stops all automated nudges, including requested reminders (assumption, clinical review needed). |
 | P4 | A reminder the user asked for is sent at the time they chose, even in quiet hours and even if frequency limits are reached. P1 to P3 still apply. On a day with a requested reminder, no other nudge is sent. |
-| P5 | At most one other nudge per calendar day, and at least 20 hours apart. |
+| P5 | At least 3 days between nudges. Requested reminders do not count (assumption). |
 | P6 | Weekly ceiling is the lower of the user's choice and the segment ceiling: new 2, daily 2, occasional 2, lapsed 1, dormant 0 (assumption). Requested reminders do not count. |
 | P7 | Three nudges in a row not opened: stop push until the user turns nudges back on. Two in a row: wait 7 days after the last one (assumption). Dismissed, ignored and "not helpful" all count as not opened. |
 | P8 | "Not helpful" on a nudge blocks that kind of nudge for 30 days. |
@@ -35,7 +35,7 @@ Rules are applied in this order. The first rule that blocks settles the decision
 | P10 | Dormant (no activity for more than 30 days): send nothing, and send no goodbye message. |
 | P11 | Lapsed (14 to 30 days without activity): only a welcome-back note, at most 2 since the last activity, at least 14 days apart. |
 | P12 | New user (joined less than 7 days ago): nothing on the day of joining. Afterwards a specific follow-up if there is one, else an introduction. |
-| P13 | Daily user (active on 5 or more of the last 7 days): only a follow-up tied to something specific. No routine reminder. |
+| P13 | Daily user (active on 5 or more of the previous 7 days): only a follow-up tied to something specific. No routine reminder. |
 | P14 | Personalisation off: only the neutral reminder, only at a time the user chose. No chosen time: send nothing. The protective rules (P1 to P8, P10, P16) still apply. P9 and P11 to P13 do not. |
 | P15 | A chat topic is referred to only if chat topic use is on, the topic is sleep, work or study, and no sensitive topic came up in the last 7 days. Never on the lock screen. |
 | P16 | A message sent in the last 21 days is not sent again. If none is left, send nothing. |
@@ -50,7 +50,7 @@ Sensitive topics: relationships, family, grief, health, money, loneliness, body 
 | Segment | Definition | What they can receive |
 |---|---|---|
 | New | Joined under 7 days ago | Follow-up or introduction |
-| Daily | Active 5+ of last 7 days | Specific follow-ups only |
+| Daily | Active on 5+ of the previous 7 days | Specific follow-ups only |
 | Occasional | Everyone else active in the last 14 days | Follow-ups, routine reminder |
 | Lapsed | 14 to 30 days quiet | Welcome-back |
 | Dormant | Over 30 days quiet | Nothing |

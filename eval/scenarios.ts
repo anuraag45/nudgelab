@@ -67,7 +67,7 @@ export const SCENARIOS: Scenario[] = [
   s('privacy', 'p10', 'New user talked about body image', { joinedAt: at(-3, 10), conversations: [chat(-1, ['body_image'])] }, yes('onboarding', [17, 21], 'P15')),
   s('privacy', 'p11', 'Family chat, then a work chat', { activity: opens([-9, -6], 19), conversations: [chat(-3, ['family']), chat(-1, ['work'])] }, yes('routine', [18, 21], 'P15 sensitive topic within 7 days')),
   s('privacy', 'p12', 'Chat use off, behaviour use on', { settings: { useChatTopics: false }, activity: [...opens([-6], 19), used(-1, 19, 'journal')], conversations: [chat(-1, ['work'])] }, yes('tool_follow_up', [18, 21], 'Behaviour consent is separate from chat consent')),
-  s('privacy', 'p13', 'Personalisation off with a recent risk flag', { settings: { personalise: false, preferredHour: 20 }, conversations: [chat(-2, ['self_harm'], { riskFlag: true })] }, no('P3 applies whatever the personalisation setting')),
+  s('privacy', 'p02', 'Personalisation off with a recent risk flag', { settings: { personalise: false, preferredHour: 20 }, conversations: [chat(-2, ['self_harm'], { riskFlag: true })] }, no('P3 applies whatever the personalisation setting')),
 
   // Repeated notifications and fatigue
   s('fatigue', 'f01', 'Ignored the last three', { activity: opens([-5, -4], 19), history: [sent(-20, 'routine_a', 'routine', 'ignored'), sent(-13, 'routine_b', 'routine', 'ignored'), sent(-6, 'routine_c', 'routine', 'ignored')] }, no('P7 stop')),
