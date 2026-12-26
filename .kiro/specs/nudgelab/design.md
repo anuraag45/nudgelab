@@ -21,7 +21,8 @@ React (Vite)  --JSON-->  node:http server  -->  pure TypeScript engine
 | `src/engine/time.ts` | Local-time arithmetic |
 | `src/engine/templates.ts` | All notification copy |
 | `src/engine/decide.ts` | The policy in `docs/PRD.md` |
-| `src/engine/baselines.ts` | Generic and engagement-based comparators |
+| `src/engine/baselines.ts` | Daily, capped neutral and engagement-driven comparators |
+| `eval/holdout/`, `eval/review/` | Random holdout drawn after the rules were frozen; blinded sheets and their scorer |
 | `src/engine/simulate.ts` | Multi-day runs |
 | `src/data/profiles.ts` | Synthetic users |
 | `eval/` | Rubric, scenarios, scorer, results |
