@@ -1,0 +1,2360 @@
+[
+ {
+  "id": "h01",
+  "now": "2026-11-02T20:00",
+  "profile": {
+   "id": "h01",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-21T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 21,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-24T14:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-20T12:00",
+     "topics": [
+      "substance"
+     ],
+     "text": "(synthetic)",
+     "mood": 5
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-14T12:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": "opened"
+    },
+    {
+     "at": "2026-10-13T12:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "h02",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h02",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-06-24T12:00",
+   "settings": {
+    "push": true,
+    "personalise": false,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T13:00",
+     "kind": "tool",
+     "tool": "journal"
+    },
+    {
+     "at": "2026-10-30T12:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-10-30T13:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-26T13:00",
+     "topics": [
+      "money"
+     ],
+     "text": "(synthetic)",
+     "mood": 3
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h03",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h03",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-01T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-31T22:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": null
+    },
+    {
+     "at": "2026-10-05T22:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h04",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h04",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-11-01T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 0,
+    "quietEnd": 0,
+    "maxPerWeek": 3,
+    "preferredHour": 21,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-11-01T19:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-11-01T19:00",
+     "topics": [
+      "sleep"
+     ],
+     "text": "(synthetic)",
+     "mood": 1
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-11-01T19:00",
+     "templateId": "routine_c",
+     "category": "routine",
+     "reaction": "ignored"
+    },
+    {
+     "at": "2026-11-01T19:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "not_helpful"
+    },
+    {
+     "at": "2026-11-01T19:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "not_helpful"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h05",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h05",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-17T12:00",
+   "settings": {
+    "push": true,
+    "personalise": false,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 21,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-17T11:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-27T09:00",
+     "templateId": "routine_c",
+     "category": "routine",
+     "reaction": "ignored"
+    },
+    {
+     "at": "2026-10-25T09:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h06",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h06",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-07-15T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 1,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": "2026-11-01T12:00"
+   },
+   "activity": [
+    {
+     "at": "2026-09-12T07:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-08-30T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-11T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-03T08:00",
+     "kind": "tool",
+     "tool": "journal"
+    },
+    {
+     "at": "2026-09-05T09:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-09-09T09:00",
+     "topics": [
+      "relationships"
+     ],
+     "text": "(synthetic)",
+     "mood": 1
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-29T09:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": null
+    },
+    {
+     "at": "2026-10-26T09:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "dismissed"
+    },
+    {
+     "at": "2026-10-07T09:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h07",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h07",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-28T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-28T20:00",
+     "kind": "tool",
+     "tool": "wind_down"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-28T22:00",
+     "topics": [
+      "study"
+     ],
+     "text": "(synthetic)",
+     "mood": 5
+    },
+    {
+     "at": "2026-10-28T22:00",
+     "topics": [
+      "study",
+      "relationships"
+     ],
+     "text": "(synthetic)",
+     "mood": 3
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h08",
+  "now": "2026-11-02T20:00",
+  "profile": {
+   "id": "h08",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-17T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-27T07:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-26T08:00",
+     "topics": [
+      "money"
+     ],
+     "text": "(synthetic)"
+    },
+    {
+     "at": "2026-10-25T08:00",
+     "topics": [
+      "work"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-24T08:00",
+     "templateId": "routine_c",
+     "category": "routine",
+     "reaction": "ignored"
+    },
+    {
+     "at": "2026-10-17T08:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": "opened"
+    },
+    {
+     "at": "2026-10-28T08:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h09",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h09",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-31T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 18,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-11-01T03:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-31T01:00",
+     "topics": [
+      "work"
+     ],
+     "text": "(synthetic)"
+    },
+    {
+     "at": "2026-11-01T01:00",
+     "topics": [
+      "sleep"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-31T01:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "opened"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h10",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h10",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-09T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 2,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-31T23:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-18T01:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-19T22:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-28T23:00",
+     "topics": [
+      "substance"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-18T23:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h11",
+  "now": "2026-11-02T20:00",
+  "profile": {
+   "id": "h11",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-06T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 8,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-31T21:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-19T22:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-16T22:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-25T20:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-13T21:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-25T21:00",
+     "topics": [
+      "body_image",
+      "relationships"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-14T21:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "opened"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h12",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h12",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-03T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-29T06:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-19T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-18T05:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-28T09:00",
+     "kind": "tool",
+     "tool": "grounding"
+    },
+    {
+     "at": "2026-10-21T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-12T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-10T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-24T09:00",
+     "kind": "tool",
+     "tool": "journal"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-22T07:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": null
+    },
+    {
+     "at": "2026-10-23T07:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h13",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h13",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-06-06T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T14:00",
+     "kind": "tool",
+     "tool": "journal"
+    },
+    {
+     "at": "2026-10-10T12:00",
+     "kind": "tool",
+     "tool": "journal"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-28T13:00",
+     "templateId": "routine_c",
+     "category": "routine",
+     "reaction": "opened"
+    },
+    {
+     "at": "2026-10-27T13:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "opened"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h14",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h14",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-30T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": true,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 1,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T18:00",
+     "kind": "tool",
+     "tool": "breathing"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-30T19:00",
+     "topics": [
+      "substance"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h15",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h15",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-13T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-31T20:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-15T21:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "ignored"
+    },
+    {
+     "at": "2026-10-10T21:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "dismissed"
+    },
+    {
+     "at": "2026-10-17T21:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "h16",
+  "now": "2026-11-02T20:00",
+  "profile": {
+   "id": "h16",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-01T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-29T16:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-09T18:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-20T19:00",
+     "kind": "tool",
+     "tool": "breathing"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-23T18:00",
+     "topics": [
+      "work"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-31T18:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "opened"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h17",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h17",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-21T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 23,
+    "quietEnd": 7,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-29T19:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-03T21:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "opened"
+    },
+    {
+     "at": "2026-10-27T21:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": null
+    },
+    {
+     "at": "2026-10-28T21:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": "ignored"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h18",
+  "now": "2026-11-02T20:00",
+  "profile": {
+   "id": "h18",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-10T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 2,
+    "preferredHour": 8,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T05:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-27T07:00",
+     "topics": [
+      "body_image"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-19T07:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h19",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h19",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-11T12:00",
+   "settings": {
+    "push": true,
+    "personalise": false,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 9,
+    "quietEnd": 17,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-23T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-05T07:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-10-04T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-20T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-22T07:00",
+     "kind": "tool",
+     "tool": "grounding"
+    },
+    {
+     "at": "2026-10-16T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-17T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-15T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-05T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-21T09:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-13T07:00",
+     "kind": "tool",
+     "tool": "journal"
+    },
+    {
+     "at": "2026-10-11T11:00",
+     "kind": "tool",
+     "tool": "wind_down"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-23T09:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "h20",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h20",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-18T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 0,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-23T09:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [
+    {
+     "at": "2026-11-02T13:00",
+     "about": "journal"
+    }
+   ],
+   "history": []
+  }
+ },
+ {
+  "id": "h21",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h21",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-07-11T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 18,
+    "pausedUntil": "2026-11-10T00:00",
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-09-14T03:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-10T23:00",
+     "kind": "tool",
+     "tool": "grounding"
+    },
+    {
+     "at": "2026-09-01T02:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-09-12T01:00",
+     "topics": [
+      "study"
+     ],
+     "text": "(synthetic)"
+    },
+    {
+     "at": "2026-09-10T01:00",
+     "topics": [
+      "body_image",
+      "study"
+     ],
+     "text": "(synthetic)",
+     "mood": 3
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h22",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h22",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-11T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": true,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T23:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-25T21:00",
+     "topics": [
+      "health"
+     ],
+     "text": "(synthetic)",
+     "mood": 1
+    },
+    {
+     "at": "2026-10-29T21:00",
+     "topics": [
+      "money"
+     ],
+     "text": "(synthetic)",
+     "mood": 5
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h23",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h23",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-25T12:00",
+   "settings": {
+    "push": false,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T22:00",
+     "kind": "tool",
+     "tool": "journal"
+    },
+    {
+     "at": "2026-10-30T19:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-24T20:00",
+     "topics": [
+      "work",
+      "health"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-19T20:00",
+     "templateId": "routine_b",
+     "category": "routine",
+     "reaction": "opened"
+    },
+    {
+     "at": "2026-10-04T20:00",
+     "templateId": "welcome_a",
+     "category": "welcome_back",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h24",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h24",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-28T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-31T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-23T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-29T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-24T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-19T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-29T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-23T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-20T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-26T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-22T08:00",
+     "kind": "tool",
+     "tool": "wind_down"
+    },
+    {
+     "at": "2026-10-11T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-28T11:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-29T09:00",
+     "topics": [
+      "grief"
+     ],
+     "text": "(synthetic)",
+     "mood": 3
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h25",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h25",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-28T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 0,
+    "quietEnd": 0,
+    "maxPerWeek": 3,
+    "preferredHour": 8,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T17:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-28T20:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-29T18:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h26",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h26",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-06-28T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 23,
+    "quietEnd": 7,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-31T07:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-28T06:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-28T07:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-13T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-14T06:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-27T09:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-19T06:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-10-17T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-18T07:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-17T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-20T10:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-16T08:00",
+     "kind": "tool",
+     "tool": "breathing"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-31T08:00",
+     "topics": [
+      "substance"
+     ],
+     "text": "(synthetic)",
+     "mood": 4
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-06T08:00",
+     "templateId": "routine_c",
+     "category": "routine",
+     "reaction": "not_helpful"
+    },
+    {
+     "at": "2026-10-04T08:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "h27",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h27",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-23T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 1,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [],
+   "conversations": [],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h28",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h28",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-27T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 21,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-27T22:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-27T23:00",
+     "kind": "tool",
+     "tool": "reframe"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-27T22:00",
+     "topics": [
+      "work",
+      "sleep"
+     ],
+     "text": "(synthetic)",
+     "mood": 3,
+     "riskFlag": true
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h29",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h29",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-06-18T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 2,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-31T14:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-16T13:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-13T13:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-16T14:00",
+     "kind": "tool",
+     "tool": "grounding"
+    },
+    {
+     "at": "2026-10-26T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-20T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-29T15:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-31T13:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-29T13:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": "opened"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h30",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h30",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-07-13T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": true,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-29T00:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-19T23:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-28T21:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-26T22:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-26T00:00",
+     "kind": "tool",
+     "tool": "wind_down"
+    },
+    {
+     "at": "2026-10-21T20:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-25T00:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-10-27T00:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-23T22:00",
+     "topics": [
+      "body_image",
+      "health"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-04T22:00",
+     "templateId": "routine_b",
+     "category": "routine",
+     "reaction": "ignored"
+    },
+    {
+     "at": "2026-10-14T22:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": "opened"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h31",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h31",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-04T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 18,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-13T08:00",
+     "kind": "tool",
+     "tool": "wind_down"
+    },
+    {
+     "at": "2026-10-02T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-01T08:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-09-28T07:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-11T05:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-09-26T07:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-13T05:00",
+     "kind": "tool",
+     "tool": "journal"
+    },
+    {
+     "at": "2026-10-09T05:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-06T06:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-23T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-11T07:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-25T06:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-10T07:00",
+     "topics": [
+      "work"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h32",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h32",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-23T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": "2026-11-07T00:00",
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-10T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-27T11:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-10-10T07:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-22T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-28T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-29T09:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-06T08:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-20T09:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h33",
+  "now": "2026-11-02T20:00",
+  "profile": {
+   "id": "h33",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-05T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": true,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": 8,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-30T06:00",
+     "kind": "tool",
+     "tool": "grounding"
+    },
+    {
+     "at": "2026-10-22T08:00",
+     "kind": "tool",
+     "tool": "journal"
+    },
+    {
+     "at": "2026-10-13T07:00",
+     "kind": "tool",
+     "tool": "wind_down"
+    },
+    {
+     "at": "2026-10-15T06:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-26T05:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-10T07:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-15T05:00",
+     "kind": "tool",
+     "tool": "wind_down"
+    },
+    {
+     "at": "2026-10-21T09:00",
+     "kind": "tool",
+     "tool": "breathing"
+    },
+    {
+     "at": "2026-10-24T09:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-13T06:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-26T05:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-16T05:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-27T07:00",
+     "topics": [
+      "body_image"
+     ],
+     "text": "(synthetic)",
+     "mood": 4
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h34",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h34",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-29T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-05T03:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-09-29T01:00",
+     "topics": [
+      "substance"
+     ],
+     "text": "(synthetic)",
+     "mood": 2
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-21T01:00",
+     "templateId": "tool_a:breathing",
+     "category": "tool_follow_up",
+     "reaction": "not_helpful"
+    },
+    {
+     "at": "2026-10-28T01:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": null
+    },
+    {
+     "at": "2026-10-23T01:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "h35",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h35",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-09-06T12:00",
+   "settings": {
+    "push": true,
+    "personalise": false,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-10T14:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-22T11:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-10-05T12:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h36",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h36",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-08-20T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": true,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-24T23:00",
+     "kind": "tool",
+     "tool": "reframe"
+    },
+    {
+     "at": "2026-10-08T02:00",
+     "kind": "tool",
+     "tool": "grounding"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-22T01:00",
+     "topics": [
+      "relationships"
+     ],
+     "text": "(synthetic)"
+    },
+    {
+     "at": "2026-10-18T01:00",
+     "topics": [
+      "body_image",
+      "sleep"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-26T01:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": "opened"
+    },
+    {
+     "at": "2026-10-08T01:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": "not_helpful"
+    }
+   ]
+  }
+ },
+ {
+  "id": "h37",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h37",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-31T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-31T21:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h38",
+  "now": "2026-11-02T20:00",
+  "profile": {
+   "id": "h38",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-28T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": true,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-29T06:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-28T08:00",
+     "topics": [
+      "work",
+      "money"
+     ],
+     "text": "(synthetic)"
+    }
+   ],
+   "reminders": [],
+   "history": []
+  }
+ },
+ {
+  "id": "h39",
+  "now": "2026-11-02T09:00",
+  "profile": {
+   "id": "h39",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-10-29T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": true,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 2,
+    "preferredHour": 12,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-29T20:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-29T20:00",
+     "topics": [
+      "relationships"
+     ],
+     "text": "(synthetic)",
+     "mood": 3
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-29T20:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": "not_helpful"
+    },
+    {
+     "at": "2026-10-29T20:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": null
+    }
+   ]
+  }
+ },
+ {
+  "id": "h40",
+  "now": "2026-11-02T14:00",
+  "profile": {
+   "id": "h40",
+   "name": "Holdout",
+   "journey": "holdout",
+   "note": "",
+   "joinedAt": "2026-07-22T12:00",
+   "settings": {
+    "push": true,
+    "personalise": true,
+    "useChatTopics": false,
+    "hideOnLockScreen": false,
+    "quietStart": 22,
+    "quietEnd": 8,
+    "maxPerWeek": 3,
+    "preferredHour": null,
+    "pausedUntil": null,
+    "resumedAt": null
+   },
+   "activity": [
+    {
+     "at": "2026-10-11T01:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-22T02:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-28T03:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-22T00:00",
+     "kind": "open"
+    },
+    {
+     "at": "2026-09-28T02:00",
+     "kind": "open"
+    }
+   ],
+   "conversations": [
+    {
+     "at": "2026-10-05T01:00",
+     "topics": [
+      "sleep"
+     ],
+     "text": "(synthetic)"
+    },
+    {
+     "at": "2026-10-10T01:00",
+     "topics": [
+      "relationships"
+     ],
+     "text": "(synthetic)",
+     "mood": 5,
+     "riskFlag": true
+    }
+   ],
+   "reminders": [],
+   "history": [
+    {
+     "at": "2026-10-26T01:00",
+     "templateId": "routine_a",
+     "category": "routine",
+     "reaction": "opened"
+    },
+    {
+     "at": "2026-10-10T01:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "ignored"
+    },
+    {
+     "at": "2026-10-14T01:00",
+     "templateId": "topic_a:work",
+     "category": "topic_follow_up",
+     "reaction": "dismissed"
+    }
+   ]
+  }
+ }
+]
