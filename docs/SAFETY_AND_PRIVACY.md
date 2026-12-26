@@ -32,7 +32,7 @@ Turning personalisation off still lets the policy use activity to stay quiet (do
 
 ## Safety hold
 
-A conversation flagged for risk stops automated nudges for 14 days. This prevents a cheerful or irrelevant message at a bad time. It does not help the person; that is the job of the clinical safety pathway, which this prototype does not model. The length, the effect on requested reminders, and what happens when the hold ends all need clinical sign-off.
+A conversation flagged for risk stops automated nudges for at least 14 days, and until the person has used the app again on a later day. Someone who goes quiet after a flag therefore gets no automated "welcome back". This prevents a cheerful or irrelevant message at a bad time. It does not help the person; that is the job of the clinical safety pathway, which this prototype does not model. The length, the effect on requested reminders, and what happens when the hold ends all need clinical sign-off.
 
 ## Needs human review before any real use
 

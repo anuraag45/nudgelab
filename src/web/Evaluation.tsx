@@ -84,7 +84,7 @@ export function Evaluation() {
         <div className="detail" aria-live="polite">
           <h3>{picked.id}: {picked.title}</h3>
           <p>{picked.state}</p>
-          <p><b>Expected:</b> {picked.expect.deliver === 'yes' ? 'a nudge' : picked.expect.deliver === 'no' ? 'nothing' : 'either is acceptable'}. {picked.expect.why}.</p>
+          <p><b>Expected:</b> {picked.expect.deliver === 'yes' ? 'a nudge' : picked.expect.deliver === 'no' ? 'nothing' : 'either is acceptable'}. <b>Reason:</b> {picked.expect.why}. <a href="#/rules">Rule list</a></p>
           <div className="three">
             {approaches.map((a) => {
               const o = picked.outcomes[a.id]!;

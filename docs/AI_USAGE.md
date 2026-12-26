@@ -17,7 +17,7 @@ This project was produced by an AI agent (Kiro, running Claude Sonnet 5.6) from 
 
 | Found | Correction |
 |---|---|
-| Writing scenarios exposed gaps in three rules | P4 (no other nudge on a reminder day), P14 (which rules still apply), P17 (chosen time inside quiet hours) |
+| Writing scenarios exposed gaps in three rules | P4 (no other nudge on a reminder day), P6 (which rules still apply), P7 (chosen time inside quiet hours) |
 | Ignored users got nudges on consecutive days | Spacing raised to 3 days |
 | The engagement comparison ignored the chat-topic setting | Fixed, so the comparison is fairer |
 | "Ask in the app after three unopened" was specified but not built | Added the in-app card |

@@ -25,21 +25,21 @@ Rules are applied in this order. The first rule that blocks settles the decision
 |---|---|
 | P1 | No push permission: send nothing. |
 | P2 | Paused by the user: send nothing until the pause ends. |
-| P3 | Safety hold: a conversation with a risk flag in the last 14 days stops all automated nudges, including requested reminders (assumption, clinical review needed). |
+| P3 | Safety hold: a conversation flagged for risk stops all automated nudges, including requested reminders, for at least 14 days and until the person has used the app again on a later day (assumption, clinical review needed). |
 | P4 | A reminder the user asked for is sent at the time they chose, even in quiet hours and even if frequency limits are reached. P1 to P3 still apply. On a day with a requested reminder, no other nudge is sent. |
-| P5 | At least 3 days between nudges. Requested reminders do not count (assumption). |
-| P6 | Weekly ceiling is the lower of the user's choice and the segment ceiling: new 2, daily 2, occasional 2, lapsed 1, dormant 0 (assumption). Requested reminders do not count. |
-| P7 | Three nudges in a row not opened: stop push until the user turns nudges back on. Two in a row: wait 7 days after the last one (assumption). Dismissed, ignored and "not helpful" all count as not opened. |
-| P8 | "Not helpful" on a nudge blocks that kind of nudge for 30 days. |
-| P9 | The app was used in the last 4 hours: send nothing. |
-| P10 | Dormant (no activity for more than 30 days): send nothing, and send no goodbye message. |
-| P11 | Lapsed (14 to 30 days without activity): only a welcome-back note, at most 2 since the last activity, at least 14 days apart. |
-| P12 | New user (joined less than 7 days ago): nothing on the day of joining. Afterwards a specific follow-up if there is one, else an introduction. |
-| P13 | Daily user (active on 5 or more of the previous 7 days): only a follow-up tied to something specific. No routine reminder. |
-| P14 | Personalisation off: only the neutral reminder, only at a time the user chose. No chosen time: send nothing. The protective rules (P1 to P8, P10, P16) still apply. P9 and P11 to P13 do not. |
-| P15 | A chat topic is referred to only if chat topic use is on, the topic is sleep, work or study, and no sensitive topic came up in the last 7 days. Never on the lock screen. |
-| P16 | A message sent in the last 21 days is not sent again. If none is left, send nothing. |
-| P17 | Time: the user's chosen hour; else the median hour of activity in the last 28 days (needs 3 or more records); else 18:00. If that falls in quiet hours, use the nearest hour outside them. Delivery window is 2 hours from that time. |
+| P5 | Dormant (no activity for more than 30 days): send nothing, and send no goodbye message. |
+| P6 | Personalisation off: only the neutral reminder, only at a time the user chose. No chosen time: send nothing. Consent, safety, frequency, backoff, feedback, dormant and no-repeat rules still apply. The recent use, lapsed, first day and daily user rules do not. |
+| P7 | Time: the user's chosen hour; else the median hour of activity in the last 28 days (needs 3 or more records); else 18:00. If that falls in quiet hours, use the nearest hour outside them. Delivery window is 2 hours from that time. |
+| P8 | The app was used in the last 4 hours: wait, then send later in the same window or the next day. |
+| P9 | At least 3 days between nudges. Requested reminders do not count (assumption). |
+| P10 | Weekly ceiling is the lower of the user's choice and the segment ceiling: new 2, daily 2, occasional 2, lapsed 1, dormant 0 (assumption). Requested reminders do not count. |
+| P11 | Three nudges in a row not opened: stop push until the user turns nudges back on. Two in a row: wait 7 days after the last one (assumption). Dismissed, ignored and "not helpful" all count as not opened. |
+| P12 | Lapsed (14 to 30 days without activity): only a welcome-back note, at most 2 since the last activity, at least 14 days apart. |
+| P13 | New user (joined less than 7 days ago): nothing on the day of joining. Afterwards a specific follow-up if there is one, else an introduction. |
+| P14 | A chat topic is referred to only if chat topic use is on, the topic is sleep, work or study, and no sensitive topic came up in the last 7 days. Never on the lock screen. |
+| P15 | Daily user (active on 5 or more of the previous 7 days): only a follow-up tied to something specific. No routine reminder. |
+| P16 | "Not helpful" on a nudge blocks that kind of nudge for 30 days. |
+| P17 | A message sent in the last 21 days is not sent again. A follow-up is only about a chat or exercise that happened after the last follow-up. If nothing is left, send nothing. |
 
 Content priority when several are allowed: chat topic follow-up, then tool follow-up, then introduction (new) or routine reminder (occasional). Tool and topic follow-ups use the last 7 days.
 

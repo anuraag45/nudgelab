@@ -68,7 +68,7 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
   ].sort((a, b) => ms(b.at) - ms(a.at));
   const sentBefore = [...profile.history, ...changes.history].sort((a, b) => ms(b.at) - ms(a.at));
   const step = (amount: number) => setNow(iso(ms(now) + amount));
-  // Three unopened in a row stops push (P7). The question moves inside the app.
+  // Three unopened in a row stops push (P11). The question moves inside the app.
   const lastThree = sentBefore
     .filter((h) => h.category !== 'requested_reminder' && h.reaction !== null && ms(h.at) <= ms(now) && ms(h.at) > (settings.resumedAt ? ms(settings.resumedAt) : 0))
     .slice(0, 3);
@@ -176,9 +176,9 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
                 {Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{h}:00</option>)}
               </select>
             </label>
-            <label>Most per week
-              <select value={settings.maxPerWeek} onChange={(e) => set({ maxPerWeek: Number(e.target.value) })}>
-                {[0, 1, 2, 3, 4, 5, 6, 7].map((n) => <option key={n} value={n}>{n}</option>)}
+            <label>Most per week (cap 2)
+              <select value={Math.min(settings.maxPerWeek, 2)} onChange={(e) => set({ maxPerWeek: Number(e.target.value) })}>
+                {[0, 1, 2].map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
             <label>Quiet from

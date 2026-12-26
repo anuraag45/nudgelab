@@ -106,8 +106,9 @@ export const APPROACHES: { id: string; label: string; run: Approach }[] = [
 ];
 
 export const RULES: Record<string, string> = {
-  P3: 'Safety hold', P5: 'Three-day spacing', P6: 'Weekly limit', P7: 'Backoff', P8: 'Not helpful feedback', P9: 'Recent use',
-  P10: 'Dormant silence', P11: 'Lapsed limits', P12: 'First-day silence', P13: 'No routine for daily users', P15: 'Sensitive topic filter', P16: 'No repeats',
+  P3: 'Safety hold', P5: 'Dormant silence', P8: 'Recent use', P9: 'Three-day spacing', P10: 'Weekly limit', P11: 'Backoff',
+  P12: 'Lapsed limits', P13: 'First-day silence', P14: 'Sensitive topic filter', P15: 'No routine for daily users',
+  P16: 'Not helpful feedback', P17: 'No repeats',
 };
 
 /** Which scenarios stop passing when one rule is removed. */

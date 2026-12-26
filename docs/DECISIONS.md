@@ -7,7 +7,7 @@
 | 3 | Fixed, reviewable copy; no runtime LLM | LLM writes each nudge | Every line can be approved by a clinician. The bank is small, which limits how often anyone can be messaged. |
 | 4 | Name only sleep, work and study | Name any topic; name none | Named follow-ups are the personalisation most likely to help and most likely to unsettle. This keeps the low-risk ones. |
 | 5 | Any sensitive topic in 7 days blocks all topic mentions | Skip only the sensitive one | A work follow-up the day after a family argument can miss the point badly. Costs some relevant nudges. |
-| 6 | A risk flag stops all automated nudges for 14 days, reminders included | Send a neutral check-in; hand to outreach | An automated message is the wrong tool here. Overriding a requested reminder is debatable and needs clinical review. |
+| 6 | A risk flag stops all automated nudges, reminders included, for at least 14 days and until the person returns | Send a neutral check-in; hand to outreach | An automated message is the wrong tool here. Overriding a requested reminder is debatable and needs clinical review. |
 | 7 | At least 3 days between nudges | 20 hours and one per calendar day (first version) | The 14-day simulator showed ignored users getting nudges on two consecutive days. Spacing fixes that. Slower to reach new users. |
 | 8 | Daily users get only specific follow-ups | Daily habit reminder | The habit already exists. |
 | 9 | Stop after three unopened and ask inside the app | Keep trying new copy | Treats silence as an answer. Loses some people who would have returned. |

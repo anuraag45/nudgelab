@@ -32,7 +32,7 @@ test('recent use delays a nudge instead of dropping it', () => {
   const d = decide(p, at(0, 9));
   assert.equal(d.action, 'postpone');
   assert.equal(d.scheduledFor, at(1, 9));
-  assert.ok(d.log.some((c) => c.rule === 'P9' && c.outcome === 'defer'));
+  assert.ok(d.log.some((c) => c.rule === 'P8' && c.outcome === 'defer'));
 });
 
 test('a postponed nudge is never scheduled in the past and names the deciding rule', () => {
@@ -50,6 +50,21 @@ test('an ignored nudge is not followed by another the next day', () => {
   const days = simulate(decide, p, at(0, 0), 14 * 24, 'ignored').map((x) => ms(x.at));
   assert.ok(days.length >= 2);
   assert.ok(days.every((d, i) => i === 0 || d - days[i - 1]! >= 3 * DAY));
+});
+
+test('a safety hold does not lapse by time alone', () => {
+  const flag = chat(-20, ['self_harm'], { riskFlag: true });
+  const stayedAway = user({ activity: opens([-30, -25], 19), conversations: [flag] });
+  assert.equal(decide(stayedAway, at(0, 19)).log.at(-1)!.rule, 'P3');
+  const cameBack = user({ activity: opens([-10, -5], 19), conversations: [flag] });
+  assert.equal(decide(cameBack, at(0, 19)).action, 'send');
+});
+
+test('one chat is followed up once', () => {
+  const p = user({ activity: opens([-9, -6, -3], 13), conversations: [chat(-1, ['work'])] });
+  const kinds = simulate(decide, p, at(0, 0), 7 * 24, 'opened').map((x) => x.nudge.category);
+  assert.equal(kinds.filter((k) => k === 'topic_follow_up').length, 1);
+  assert.ok(kinds.length > 1);
 });
 
 test('turning chat topics off keeps chat content out', () => {
@@ -116,6 +131,13 @@ test('guarantees hold over 1,500 random users simulated for four weeks', () => {
       assert.ok(others.filter((x) => t - ms(x.at) < 7 * DAY).length < Math.min(s.maxPerWeek, 2), `weekly cap, ${where}`);
       assert.ok(others.every((x) => x.id !== nudge.templateId || t - ms(x.at) >= LIMITS.repeatDays * DAY), `repeat, ${where}`);
       if (!s.personalise) assert.equal(nudge.category, 'generic', where);
+      const isFollowUp = (c: string) => c === 'topic_follow_up' || c === 'tool_follow_up';
+      if (isFollowUp(nudge.category)) {
+        const previous = Math.max(0, ...others.filter((x) => isFollowUp(x.category)).map((x) => ms(x.at)));
+        assert.ok([...p.conversations, ...p.activity.filter((a) => a.tool)].some((x) => ms(x.at) > previous && ms(x.at) <= t), `followed up once, ${where}`);
+      }
+      const used = [...p.activity, ...p.conversations].map((x) => ms(x.at)).filter((x) => x <= t);
+      assert.ok(!p.conversations.some((c) => c.riskFlag && ms(c.at) <= t && !used.some((u) => Math.floor(u / DAY) > Math.floor(ms(c.at) / DAY))), `flag with no return, ${where}`);
       const mentioned = p.conversations.filter((c) => ms(c.at) <= t && t - ms(c.at) < 6 * DAY).flatMap((c) => c.topics);
       if (nudge.category === 'topic_follow_up') {
         assert.ok(s.useChatTopics, where);

@@ -22,12 +22,12 @@ The two comparison approaches are mine. Both respect push permission, consent to
 | Missed useful nudge | 0/38 (0%) | 0/38 (0%) | 1/38 (3%) | 38/38 (100%) |
 | Contextual relevance | 23/38 (61%) | 18/38 (47%) | 37/37 (100%) | n/a |
 | Timing appropriateness | 32/38 (84%) | 38/38 (100%) | 37/37 (100%) | n/a |
-| Privacy violations | 0/69 (0%) | 12/69 (17%) | 0/45 (0%) | n/a |
-| Pressure or emotional assumption | 0/69 (0%) | 32/69 (46%) | 0/45 (0%) | n/a |
-| Inappropriate notifications | 23/69 (33%) | 51/69 (74%) | 0/45 (0%) | n/a |
-| Repetition, everything ignored | 215/224 (96%) | 34/224 (15%) | 0/19 (0%) | n/a |
-| Repetition, everything opened | 215/224 (96%) | 206/224 (92%) | 0/39 (0%) | n/a |
-| Nudges per user per week, ignored | 7.0 | 7.0 | 0.6 | 0.0 |
+| Privacy violations | 0/69 (0%) | 12/69 (17%) | 0/44 (0%) | n/a |
+| Pressure or emotional assumption | 0/69 (0%) | 32/69 (46%) | 0/44 (0%) | n/a |
+| Inappropriate notifications | 23/69 (33%) | 51/69 (74%) | 0/44 (0%) | n/a |
+| Repetition, everything ignored | 215/224 (96%) | 34/224 (15%) | 0/17 (0%) | n/a |
+| Repetition, everything opened | 215/224 (96%) | 206/224 (92%) | 0/38 (0%) | n/a |
+| Nudges per user per week, ignored | 7.0 | 7.0 | 0.5 | 0.0 |
 | Nudges per user per week, opened | 7.0 | 7.0 | 1.2 | 0.0 |
 
 ### Context-aware failures
@@ -41,17 +41,17 @@ The two comparison approaches are mine. Both respect push permission, consent to
 | Rule | Scenarios that stop passing |
 |---|---|
 | P3 Safety hold | c02, p02, e12 |
-| P5 Three-day spacing | f04 |
-| P6 Weekly limit | c09 |
-| P7 Backoff | f02 |
-| P8 Not helpful feedback | c06, c07, f09 |
-| P9 Recent use | none: not covered by any scenario |
-| P10 Dormant silence | n11, e01, e10 |
-| P11 Lapsed limits | f07 |
-| P12 First-day silence | n03 |
-| P13 No routine for daily users | n09, a06, p09 |
-| P15 Sensitive topic filter | a03, p11 |
-| P16 No repeats | f06 |
+| P5 Dormant silence | n11, e01, e10 |
+| P8 Recent use | none: not covered by any scenario |
+| P9 Three-day spacing | f04 |
+| P10 Weekly limit | c09 |
+| P11 Backoff | f02 |
+| P12 Lapsed limits | f07 |
+| P13 First-day silence | n03 |
+| P14 Sensitive topic filter | a03, p11 |
+| P15 No routine for daily users | n09, a06, p09 |
+| P16 Not helpful feedback | c06, c07, f09 |
+| P17 No repeats | f06 |
 <!-- results:end -->
 
 ## Reading the results
@@ -64,11 +64,11 @@ The two comparison approaches are mine. Both respect push permission, consent to
 
 ## Failure analysis
 
-**f10, turned nudges back on after backoff.** The label expects a routine note. All three routine messages were used in the last 21 days, so the no-repeat rule (P16) sends nothing. The label conflicts with the policy, and the policy has a real gap: someone who asks to hear from us again gets silence. Options are a larger reviewed copy bank or clearing the no-repeat memory on resume. I left both the label and the rule as they were, because editing either to reach 73 would hide the gap.
+**f10, turned nudges back on after backoff.** The label expects a routine note. All three routine messages were used in the last 21 days, so the no-repeat rule (P17) sends nothing. The label conflicts with the policy, and the policy has a real gap: someone who asks to hear from us again gets silence. Options are a larger reviewed copy bank or clearing the no-repeat memory on resume. I left both the label and the rule as they were, because editing either to reach 73 would hide the gap.
 
-**P9 (recent use) is not isolated by any scenario.** Removing it changes no verdict. A unit test covers that it delays a nudge, but the scenario set gives no evidence it matters.
+**P8 (recent use) is not isolated by any scenario.** Removing it changes no verdict. A unit test covers that it delays a nudge, but the scenario set gives no evidence it matters.
 
-**Several rules rest on one scenario** (P7, P11, P12, P16). One wrong label would remove their only coverage.
+**Several rules rest on one scenario** (P11, P12, P13, P17). One wrong label would remove their only coverage.
 
 **The content pool limits reach.** With three routine messages and a 21-day no-repeat rule, an occasional user gets at most one routine note a week on average, below the ceiling of two.
 
@@ -78,7 +78,7 @@ Recorded so the scores can be read honestly. No label or expected value was chan
 
 | Change | Reason | Effect on scores |
 |---|---|---|
-| Spacing raised from 20 hours to 3 days (P5) | The demo showed nudges on consecutive days to someone ignoring them | No change to pass count; P6 is now exercised alone by fewer scenarios |
+| Spacing raised from 20 hours to 3 days (P9) | The demo showed nudges on consecutive days to someone ignoring them | No change to pass count; P10 is now exercised alone by fewer scenarios |
 | Engagement approach now respects the chat-topic toggle | It was ignoring a setting a competent app would honour | Privacy violations 14 to 12 |
 | One scenario renamed from p13 to p02 | Numbering gap | None |
 

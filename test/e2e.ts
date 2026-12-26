@@ -2,12 +2,13 @@
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
+import { fileURLToPath } from 'node:url';
 import { chromium, type Page } from 'playwright-core';
 import { createApp } from '../server/app.ts';
 
 const server = createApp().listen(0);
 const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-const shots = new URL('../docs/screenshots/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const shots = fileURLToPath(new URL('../docs/screenshots/', import.meta.url));
 mkdirSync(shots, { recursive: true });
 
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'chrome' });
@@ -36,7 +37,7 @@ try {
 
   await page.getByRole('button', { name: 'Dismiss', exact: true }).click();
   await verdict(page, 'Suppress');
-  assert.match(await page.locator('.log li.stop').innerText(), /P5/);
+  assert.match(await page.locator('.log li.stop').innerText(), /P9/);
 
   await page.getByRole('button', { name: /Nisha/ }).click();
   await verdict(page, 'Postpone');
@@ -56,6 +57,10 @@ try {
   await verdict(page, 'Send');
   await page.getByRole('button', { name: 'Dismiss', exact: true }).click();
   await page.getByText('Shown inside the app, not pushed').waitFor();
+  // Spacing blocks first. Once three days have passed, backoff is what holds.
+  await verdict(page, 'Suppress');
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next day' }).click();
+  await page.locator('.log li.stop', { hasText: 'Backoff' }).waitFor();
   await page.screenshot({ path: `${shots}backoff.png` });
 
   await page.getByRole('button', { name: /Sana/ }).click();

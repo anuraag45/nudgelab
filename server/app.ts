@@ -9,6 +9,10 @@ import { PROFILES } from '../src/data/profiles.ts';
 import { report } from '../eval/report.ts';
 import { BadRequest, parse } from './validate.ts';
 
+let cachedEvaluation: string | undefined;
+/** Computed once. It takes a few seconds, so the server warms it before listening. */
+export const evaluationJson = (): string => (cachedEvaluation ??= JSON.stringify(report()));
+
 const MAX_BODY = 20_000;
 const DAYS_AHEAD = 14;
 const TYPES: Record<string, string> = {
@@ -57,7 +61,6 @@ export function createApp({ limit = 600, trustProxy = false, dist = fileURLToPat
   const hits = new Map<string, number>();
   const reset = setInterval(() => hits.clear(), 60_000);
   reset.unref();
-  let evaluation: string | undefined;
 
   const send = (res: ServerResponse, status: number, body: string | Buffer, type = 'application/json; charset=utf-8', extra: Record<string, string> = {}) => {
     res.writeHead(status, { ...HEADERS, 'Content-Type': type, 'Cache-Control': 'no-store', ...extra });
@@ -99,7 +102,7 @@ export function createApp({ limit = 600, trustProxy = false, dist = fileURLToPat
         hits.set(client, count);
         if (count > limit) return send(res, 429, JSON.stringify({ error: 'Too many requests. Try again in a minute.' }), undefined, { 'Retry-After': '60' });
 
-        if (path === '/api/eval' && req.method === 'GET') return send(res, 200, (evaluation ??= JSON.stringify(report())));
+        if (path === '/api/eval' && req.method === 'GET') return send(res, 200, evaluationJson());
         const route = Object.hasOwn(routes, path) ? routes[path]! : undefined;
         if (!route) return json(res, 404, { error: 'Not found.' });
         if (req.method !== route.method) return json(res, 405, { error: 'Method not allowed.' });

@@ -81,10 +81,13 @@ export function decide(profile: Profile, now: string, off: ReadonlySet<string> =
   if (s.pausedUntil && ms(s.pausedUntil) > t) return stop('P2', 'Pause', `Paused until ${s.pausedUntil.replace('T', ' ')}.`);
   note('P2', 'Pause', 'pass', 'Not paused.');
 
-  if (!off.has('P3') && chats.some((c) => c.riskFlag && daysBetween(ms(c.at), t) <= LIMITS.safetyHoldDays)) {
-    return stop('P3', 'Safety hold', `A recent conversation was flagged for risk. No automated nudges for ${LIMITS.safetyHoldDays} days.`);
+  // The hold never lapses by time alone: someone who has not come back since the flag gets no automated message.
+  const flagged = chats.findLast((c) => c.riskFlag);
+  const cameBack = flagged && uses.some((u) => dayNo(u) > dayNo(ms(flagged.at)));
+  if (!off.has('P3') && flagged && (daysBetween(ms(flagged.at), t) <= LIMITS.safetyHoldDays || !cameBack)) {
+    return stop('P3', 'Safety hold', `A conversation was flagged for risk. No automated nudges for at least ${LIMITS.safetyHoldDays} days, and not until they come back on their own.`);
   }
-  note('P3', 'Safety hold', 'pass', 'No recent risk flag.');
+  note('P3', 'Safety hold', 'pass', 'No active hold.');
 
   const reminder = reminderFor(profile, t);
   if (reminder.any) {
@@ -99,108 +102,109 @@ export function decide(profile: Profile, now: string, off: ReadonlySet<string> =
   }
   note('P4', 'Requested reminder', 'pass', 'None set for today.');
 
-  if (segment === 'dormant' && !off.has('P10')) return stop('P10', 'Dormant', 'No activity for over 30 days. Silence, with no goodbye message.');
+  if (segment === 'dormant' && !off.has('P5')) return stop('P5', 'Dormant', 'No activity for over 30 days. Silence, with no goodbye message.');
 
   if (!s.personalise && s.preferredHour === null) {
-    return stop('P14', 'Personalisation off', 'Personalisation is off and no time was chosen, so there is nothing to send.');
+    return stop('P6', 'Personalisation off', 'Personalisation is off and no time was chosen, so there is nothing to send.');
   }
-  if (!s.personalise) note('P14', 'Personalisation off', 'pass', 'Neutral reminder only, at your chosen time.');
+  if (!s.personalise) note('P6', 'Personalisation off', 'pass', 'Neutral reminder only, at your chosen time.');
 
-  // Timing (P17)
+  // Timing (P7)
   const learned = s.personalise ? usualHour(profile, t) : null;
   const wanted = s.preferredHour ?? learned ?? LIMITS.defaultHour;
   const hour = outsideQuiet(wanted, s.quietStart, s.quietEnd);
   const slot = nextSlot(hour, t);
   let sendAt = slot > t ? slot : isQuiet(hourOf(now), s.quietStart, s.quietEnd) ? slot + DAY : t;
   const source = s.preferredHour !== null ? 'your chosen time' : learned !== null ? 'your usual time' : 'the default';
-  note('P17', 'Timing', 'pass', `${String(hour).padStart(2, '0')}:00, ${source}${hour !== wanted ? `, moved out of quiet hours from ${wanted}:00` : ''}.`);
+  note('P7', 'Timing', 'pass', `${String(hour).padStart(2, '0')}:00, ${source}${hour !== wanted ? `, moved out of quiet hours from ${wanted}:00` : ''}.`);
 
-  // Recent use (P9) only moves the time.
+  // Recent use (P8) only moves the time.
   const lastUse = Math.max(0, ...uses);
-  if (!s.personalise || off.has('P9')) {
+  if (!s.personalise || off.has('P8')) {
     // Recent behaviour is not consulted.
   } else if (sendAt - lastUse < LIMITS.recentUseHours * HOUR) {
     const later = lastUse + LIMITS.recentUseHours * HOUR;
     const sameWindow = later < slot + LIMITS.windowHours * HOUR && !isQuiet(hourOf(iso(later)), s.quietStart, s.quietEnd);
     sendAt = sameWindow ? later : slot + DAY;
-    note('P9', 'Recent use', 'defer', `The app was used less than ${LIMITS.recentUseHours} hours earlier, so this waits.`);
-  } else note('P9', 'Recent use', 'pass', 'Not in use just before.');
+    note('P8', 'Recent use', 'defer', `The app was used less than ${LIMITS.recentUseHours} hours earlier, so this waits.`);
+  } else note('P8', 'Recent use', 'pass', 'Not in use just before.');
 
   segment = segmentAt(sendAt);
-  if (segment === 'dormant' && !off.has('P10')) return stop('P10', 'Dormant', 'No activity for over 30 days. Silence, with no goodbye message.');
-  note('P10', 'Activity level', 'pass', `Treated as ${segment}.`);
+  if (segment === 'dormant' && !off.has('P5')) return stop('P5', 'Dormant', 'No activity for over 30 days. Silence, with no goodbye message.');
 
   const last = nudges.at(-1);
-  if (last && !off.has('P5') && sendAt - ms(last.at) < LIMITS.minGapHours * HOUR) {
-    return stop('P5', 'Spacing', 'The last nudge was less than 3 days ago.');
+  if (last && !off.has('P9') && sendAt - ms(last.at) < LIMITS.minGapHours * HOUR) {
+    return stop('P9', 'Spacing', 'The last nudge was less than 3 days ago.');
   }
-  note('P5', 'Spacing', 'pass', 'Nothing sent in the last 3 days.');
+  note('P9', 'Spacing', 'pass', 'Nothing sent in the last 3 days.');
 
   const limit = Math.min(s.maxPerWeek, LIMITS.weekly[segment === 'dormant' ? 'lapsed' : segment]);
   const thisWeek = nudges.filter((h) => ms(h.at) > sendAt - 7 * DAY).length;
-  if (!off.has('P6') && thisWeek >= limit) return stop('P6', 'Weekly limit', `${thisWeek} sent in the last 7 days. The limit here is ${limit}.`);
-  note('P6', 'Weekly limit', 'pass', `${thisWeek} of ${limit} used.`);
+  if (!off.has('P10') && thisWeek >= limit) return stop('P10', 'Weekly limit', `${thisWeek} sent in the last 7 days. The limit here is ${limit}.`);
+  note('P10', 'Weekly limit', 'pass', `${thisWeek} of ${limit} used.`);
 
   const reacted = nudges.filter((h) => h.reaction !== null && ms(h.at) > (s.resumedAt ? ms(s.resumedAt) : 0));
   let unopened = 0;
   while (unopened < reacted.length && reacted[reacted.length - 1 - unopened]!.reaction !== 'opened') unopened++;
-  if (!off.has('P7')) {
-    if (unopened >= 3) return stop('P7', 'Backoff', 'The last 3 nudges were not opened. Stopped until you turn them back on.');
+  if (!off.has('P11')) {
+    if (unopened >= 3) return stop('P11', 'Backoff', 'The last 3 nudges were not opened. Stopped until you turn them back on.');
     if (unopened === 2 && sendAt - ms(reacted.at(-1)!.at) < LIMITS.backoffWaitDays * DAY) {
-      return stop('P7', 'Backoff', `The last 2 nudges were not opened. Waiting ${LIMITS.backoffWaitDays} days.`);
+      return stop('P11', 'Backoff', `The last 2 nudges were not opened. Waiting ${LIMITS.backoffWaitDays} days.`);
     }
   }
-  note('P7', 'Backoff', 'pass', `${unopened} unopened in a row.`);
+  note('P11', 'Backoff', 'pass', `${unopened} unopened in a row.`);
 
   if (s.personalise) {
-    if (segment === 'lapsed' && !off.has('P11')) {
+    if (segment === 'lapsed' && !off.has('P12')) {
       const welcomes = nudges.filter((h) => h.category === 'welcome_back');
-      if (welcomes.filter((h) => ms(h.at) > lastActive).length >= LIMITS.maxWelcomes) return stop('P11', 'Lapsed', 'Two welcome-back notes already sent. No more until you return.');
+      if (welcomes.filter((h) => ms(h.at) > lastActive).length >= LIMITS.maxWelcomes) return stop('P12', 'Lapsed', 'Two welcome-back notes already sent. No more until you return.');
       const prev = welcomes.at(-1);
-      if (prev && sendAt - ms(prev.at) < LIMITS.welcomeGapDays * DAY) return stop('P11', 'Lapsed', 'A welcome-back note went out less than 14 days ago.');
-      note('P11', 'Lapsed', 'pass', 'A welcome-back note is allowed.');
+      if (prev && sendAt - ms(prev.at) < LIMITS.welcomeGapDays * DAY) return stop('P12', 'Lapsed', 'A welcome-back note went out less than 14 days ago.');
+      note('P12', 'Lapsed', 'pass', 'A welcome-back note is allowed.');
     }
-    if (segment === 'new' && !off.has('P12') && daysBetween(ms(profile.joinedAt), sendAt) === 0) {
-      return stop('P12', 'First day', 'Nothing is sent on the day someone joins.');
+    if (segment === 'new' && !off.has('P13') && daysBetween(ms(profile.joinedAt), sendAt) === 0) {
+      return stop('P13', 'First day', 'Nothing is sent on the day someone joins.');
     }
   }
 
   // Content
   const recent = (x: { at: string }) => daysBetween(ms(x.at), sendAt) <= 7;
+  // One follow-up per new thing: a chat or exercise already followed up is not raised again.
+  const lastFollowUp = Math.max(0, ...nudges.filter((h) => h.category === 'topic_follow_up' || h.category === 'tool_follow_up').map((h) => ms(h.at)));
+  const fresh = (x: { at: string }) => recent(x) && (off.has('P17') || ms(x.at) > lastFollowUp);
   const candidates: { kind: Kind; subject: string }[] = [];
   if (!s.personalise) {
     candidates.push({ kind: 'generic', subject: '' });
   } else if (segment === 'lapsed' || segment === 'dormant') {
     candidates.push({ kind: 'welcome_back', subject: '' });
   } else {
-    const recentTopics = chats.filter(recent).flatMap((c) => c.topics);
-    const sensitive = recentTopics.some((x) => SENSITIVE_TOPICS.includes(x));
-    const topic: Topic | undefined = recentTopics.findLast((x) => NAMEABLE_TOPICS.includes(x));
-    if (!s.useChatTopics) note('P15', 'Chat topic', 'pass', 'Chat topic use is off. Chats are not used for content.');
-    else if (sensitive && !off.has('P15')) note('P15', 'Chat topic', 'pass', 'A sensitive subject came up recently, so no chat topic is mentioned.');
+    const sensitive = chats.filter(recent).some((c) => c.topics.some((x) => SENSITIVE_TOPICS.includes(x)));
+    const topic: Topic | undefined = chats.filter(fresh).flatMap((c) => c.topics).findLast((x) => NAMEABLE_TOPICS.includes(x));
+    if (!s.useChatTopics) note('P14', 'Chat topic', 'pass', 'Chat topic use is off. Chats are not used for content.');
+    else if (sensitive && !off.has('P14')) note('P14', 'Chat topic', 'pass', 'A sensitive subject came up recently, so no chat topic is mentioned.');
     else if (topic) {
       candidates.push({ kind: 'topic_follow_up', subject: topic });
-      note('P15', 'Chat topic', 'pass', `"${topic}" can be mentioned after unlock.`);
-    } else note('P15', 'Chat topic', 'pass', 'No recent topic that can be named.');
+      note('P14', 'Chat topic', 'pass', `"${topic}" can be mentioned after unlock.`);
+    } else note('P14', 'Chat topic', 'pass', 'No new topic that can be named.');
 
-    const tool = activity.filter((a) => a.tool && recent(a)).sort(byTime).at(-1)?.tool;
+    const tool = activity.filter((a) => a.tool && fresh(a)).sort(byTime).at(-1)?.tool;
     if (tool) candidates.push({ kind: 'tool_follow_up', subject: tool });
     if (segment === 'new') candidates.push({ kind: 'onboarding', subject: '' });
-    if (segment === 'occasional' || (segment === 'daily' && off.has('P13'))) candidates.push({ kind: 'routine', subject: '' });
-    if (segment === 'daily' && candidates.length === 0) return stop('P13', 'Daily user', 'Already using the app daily and nothing specific to follow up.');
+    if (segment === 'occasional' || (segment === 'daily' && off.has('P15'))) candidates.push({ kind: 'routine', subject: '' });
+    if (segment === 'daily' && candidates.length === 0) return stop('P15', 'Daily user', 'Already using the app daily and nothing specific to follow up.');
   }
 
   const rejected = new Set(nudges.filter((h) => h.reaction === 'not_helpful' && sendAt - ms(h.at) < LIMITS.notHelpfulDays * DAY).map((h) => h.category));
-  const wantedKinds = off.has('P8') ? candidates : candidates.filter((c) => !rejected.has(c.kind));
-  if (wantedKinds.length === 0) return stop('P8', 'Your feedback', 'You marked this kind of nudge as not helpful in the last 30 days.');
-  note('P8', 'Your feedback', 'pass', rejected.size ? `Leaving out: ${[...rejected].join(', ')}.` : 'Nothing marked not helpful.');
+  const wantedKinds = off.has('P16') ? candidates : candidates.filter((c) => !rejected.has(c.kind));
+  if (wantedKinds.length === 0) return stop('P16', 'Your feedback', 'You marked this kind of nudge as not helpful in the last 30 days.');
+  note('P16', 'Your feedback', 'pass', rejected.size ? `Leaving out: ${[...rejected].join(', ')}.` : 'Nothing marked not helpful.');
 
   for (const { kind, subject } of wantedKinds) {
     for (const template of TEMPLATES[kind]) {
       const nudge = render(kind, template, subject, s.hideOnLockScreen);
       const used = nudges.some((h) => h.templateId === nudge.templateId && sendAt - ms(h.at) < LIMITS.repeatDays * DAY);
-      if (used && !off.has('P16')) continue;
-      note('P16', 'No repeats', 'pass', `Using ${nudge.templateId}.`);
+      if (used && !off.has('P17')) continue;
+      note('P17', 'No repeats', 'pass', `Using ${nudge.templateId}.`);
       const send = sendAt <= t;
       return {
         action: send ? 'send' : 'postpone',
@@ -209,7 +213,7 @@ export function decide(profile: Profile, now: string, off: ReadonlySet<string> =
       };
     }
   }
-  return stop('P16', 'No repeats', 'Every suitable message was sent in the last 21 days. Nothing new to say.');
+  return stop('P17', 'No repeats', 'Every suitable message was sent in the last 21 days. Nothing new to say.');
 }
 
 const REASON: Record<Kind, string> = {

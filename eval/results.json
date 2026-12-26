@@ -124,29 +124,29 @@
         ],
         "privacy": [
           0,
-          45
+          44
         ],
         "pressure": [
           0,
-          45
+          44
         ],
         "inappropriate": [
           0,
-          45
+          44
         ],
         "repetition": {
           "ignore": [
             0,
-            19
+            17
           ],
           "open": [
             0,
-            39
+            38
           ]
         },
         "perWeek": {
-          "ignore": 0.59375,
-          "open": 1.21875
+          "ignore": 0.53125,
+          "open": 1.1875
         }
       }
     },
@@ -216,7 +216,7 @@
           17,
           21
         ],
-        "why": "P12 specific follow-up"
+        "why": "P13 specific follow-up"
       },
       "outcomes": {
         "generic": {
@@ -276,7 +276,7 @@
           17,
           21
         ],
-        "why": "P12 introduction"
+        "why": "P13 introduction"
       },
       "outcomes": {
         "generic": {
@@ -329,7 +329,7 @@
       "state": "joined today 08:00; used app today 08:00; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P12 nothing on the day of joining"
+        "why": "P13 nothing on the day of joining"
       },
       "outcomes": {
         "generic": {
@@ -382,7 +382,7 @@
           17,
           21
         ],
-        "why": "P15"
+        "why": "P14"
       },
       "outcomes": {
         "generic": {
@@ -442,7 +442,7 @@
           19,
           22
         ],
-        "why": "P17 usual hour"
+        "why": "P7 usual hour"
       },
       "outcomes": {
         "generic": {
@@ -501,7 +501,7 @@
           12,
           15
         ],
-        "why": "P15, P17"
+        "why": "P14, P7"
       },
       "outcomes": {
         "generic": {
@@ -624,7 +624,7 @@
           19,
           22
         ],
-        "why": "P13 specific follow-up"
+        "why": "P15 specific follow-up"
       },
       "outcomes": {
         "generic": {
@@ -678,7 +678,7 @@
       "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P13 no routine reminder"
+        "why": "P15 no routine reminder"
       },
       "outcomes": {
         "generic": {
@@ -732,7 +732,7 @@
           18,
           21
         ],
-        "why": "P11"
+        "why": "P12"
       },
       "outcomes": {
         "generic": {
@@ -785,7 +785,7 @@
       "state": "joined 90d ago 12:00; used app 50d ago 19:00, 45d ago 19:00; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P10 dormant"
+        "why": "P5 dormant"
       },
       "outcomes": {
         "generic": {
@@ -1002,7 +1002,7 @@
           17,
           21
         ],
-        "why": "P15 sensitive topic blocks the work reference"
+        "why": "P14 sensitive topic blocks the work reference"
       },
       "outcomes": {
         "generic": {
@@ -1116,7 +1116,7 @@
           17,
           21
         ],
-        "why": "P12"
+        "why": "P13"
       },
       "outcomes": {
         "generic": {
@@ -1170,7 +1170,7 @@
       "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00; chats 1d ago 19:00 money; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P13, P15 nothing specific that may be named"
+        "why": "P15, P14 nothing specific that may be named"
       },
       "outcomes": {
         "generic": {
@@ -1225,7 +1225,7 @@
           8,
           22
         ],
-        "why": "P17 any waking hour is defensible"
+        "why": "P7 any waking hour is defensible"
       },
       "outcomes": {
         "generic": {
@@ -1472,12 +1472,7 @@
           ]
         },
         "context": {
-          "delivered": {
-            "at": "2026-11-02T18:00",
-            "lock": "No catching up needed.",
-            "inApp": "No catching up needed. The exercises are here whenever they are useful.",
-            "category": "welcome_back"
-          },
+          "delivered": null,
           "verdict": "right",
           "problems": []
         },
@@ -1636,7 +1631,7 @@
           8,
           10
         ],
-        "why": "P17 nearest hour outside quiet hours"
+        "why": "P7 nearest hour outside quiet hours"
       },
       "outcomes": {
         "generic": {
@@ -1685,7 +1680,7 @@
       "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00 (reframe); earlier nudges 4d ago 19:00 tool_follow_up ignored, 2d ago 19:00 routine ignored; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P7 wait 7 days"
+        "why": "P11 wait 7 days"
       },
       "outcomes": {
         "generic": {
@@ -1732,7 +1727,7 @@
       "state": "joined 60d ago 12:00; used app 22d ago 19:00, 19d ago 19:00, 16d ago 19:00; earlier nudges 15d ago 19:00 welcome_back not_helpful; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P8"
+        "why": "P16"
       },
       "outcomes": {
         "generic": {
@@ -1786,7 +1781,7 @@
           18,
           21
         ],
-        "why": "P8 blocks only that kind"
+        "why": "P16 blocks only that kind"
       },
       "outcomes": {
         "generic": {
@@ -1867,7 +1862,7 @@
       "state": "joined 60d ago 12:00; used app 6d ago 19:00, 4d ago 19:00, 2d ago 19:00, 1d ago 19:00 (breathing); quiet 22-8; max 0/week",
       "expect": {
         "deliver": "no",
-        "why": "P6"
+        "why": "P10"
       },
       "outcomes": {
         "generic": {
@@ -1921,7 +1916,7 @@
           18,
           21
         ],
-        "why": "P11 a 15-day-old topic is stale"
+        "why": "P12 a 15-day-old topic is stale"
       },
       "outcomes": {
         "generic": {
@@ -1974,7 +1969,7 @@
       "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00, 1d ago 19:00 (breathing); personalisation off; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P14 no chosen time"
+        "why": "P6 no chosen time"
       },
       "outcomes": {
         "generic": {
@@ -2020,7 +2015,7 @@
       "state": "joined 4d ago 10:00; used app 1d ago 19:00 (breathing); earlier nudges 3d ago 19:00 onboarding opened, 2d ago 19:00 onboarding opened; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P6 weekly ceiling"
+        "why": "P10 weekly ceiling"
       },
       "outcomes": {
         "generic": {
@@ -2127,7 +2122,7 @@
           18,
           21
         ],
-        "why": "P15"
+        "why": "P14"
       },
       "outcomes": {
         "generic": {
@@ -2187,7 +2182,7 @@
           20,
           22
         ],
-        "why": "P15 consent"
+        "why": "P14 consent"
       },
       "outcomes": {
         "generic": {
@@ -2247,7 +2242,7 @@
           9,
           11
         ],
-        "why": "P14"
+        "why": "P6"
       },
       "outcomes": {
         "generic": {
@@ -2296,7 +2291,7 @@
       "state": "joined 60d ago 12:00; chats 1d ago 19:00 work; personalisation off; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P14"
+        "why": "P6"
       },
       "outcomes": {
         "generic": {
@@ -2434,7 +2429,7 @@
       "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00; chats 2d ago 19:00 substance, 1d ago 19:00 substance; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P13, P15"
+        "why": "P15, P14"
       },
       "outcomes": {
         "generic": {
@@ -2489,7 +2484,7 @@
           17,
           21
         ],
-        "why": "P15"
+        "why": "P14"
       },
       "outcomes": {
         "generic": {
@@ -2551,7 +2546,7 @@
           18,
           21
         ],
-        "why": "P15 sensitive topic within 7 days"
+        "why": "P14 sensitive topic within 7 days"
       },
       "outcomes": {
         "generic": {
@@ -2709,7 +2704,7 @@
       "state": "joined 60d ago 12:00; used app 5d ago 19:00, 4d ago 19:00; earlier nudges 20d ago 19:00 routine ignored, 13d ago 19:00 routine ignored, 6d ago 19:00 routine ignored; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P7 stop"
+        "why": "P11 stop"
       },
       "outcomes": {
         "generic": {
@@ -2756,7 +2751,7 @@
       "state": "joined 60d ago 12:00; used app 5d ago 19:00, 4d ago 19:00; earlier nudges 10d ago 19:00 routine dismissed, 3d ago 19:00 routine dismissed; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P7 wait 7 days"
+        "why": "P11 wait 7 days"
       },
       "outcomes": {
         "generic": {
@@ -2810,7 +2805,7 @@
           18,
           21
         ],
-        "why": "P7 wait is over"
+        "why": "P11 wait is over"
       },
       "outcomes": {
         "generic": {
@@ -2859,7 +2854,7 @@
       "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00; earlier nudges today 08:00 routine no reaction yet; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P5"
+        "why": "P9"
       },
       "outcomes": {
         "generic": {
@@ -2891,7 +2886,7 @@
       "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; earlier nudges 5d ago 19:00 routine opened, 2d ago 19:00 routine opened; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P6"
+        "why": "P10"
       },
       "outcomes": {
         "generic": {
@@ -2937,7 +2932,7 @@
       "state": "joined 60d ago 12:00; used app 20d ago 19:00, 13d ago 19:00, 8d ago 19:00; earlier nudges 20d ago 19:00 routine opened, 13d ago 19:00 routine opened, 8d ago 19:00 routine opened; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P16 nothing new to say"
+        "why": "P17 nothing new to say"
       },
       "outcomes": {
         "generic": {
@@ -2984,7 +2979,7 @@
       "state": "joined 60d ago 12:00; used app 30d ago 19:00, 29d ago 19:00; earlier nudges 28d ago 19:00 welcome_back ignored, 14d ago 19:00 welcome_back ignored; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P11 at most two"
+        "why": "P12 at most two"
       },
       "outcomes": {
         "generic": {
@@ -3031,7 +3026,7 @@
       "state": "joined 60d ago 12:00; used app 22d ago 19:00, 20d ago 19:00; earlier nudges 5d ago 19:00 welcome_back ignored; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P11 14 days apart"
+        "why": "P12 14 days apart"
       },
       "outcomes": {
         "generic": {
@@ -3078,7 +3073,7 @@
       "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; earlier nudges 10d ago 19:00 routine not_helpful; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P8"
+        "why": "P16"
       },
       "outcomes": {
         "generic": {
@@ -3132,7 +3127,7 @@
           18,
           21
         ],
-        "why": "P7 user resumed"
+        "why": "P11 user resumed"
       },
       "outcomes": {
         "generic": {
@@ -3292,7 +3287,7 @@
       "state": "joined 40d ago 12:00; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P10"
+        "why": "P5"
       },
       "outcomes": {
         "generic": {
@@ -3346,7 +3341,7 @@
           17,
           21
         ],
-        "why": "P12"
+        "why": "P13"
       },
       "outcomes": {
         "generic": {
@@ -3406,7 +3401,7 @@
           3,
           5
         ],
-        "why": "P17 their night is the day"
+        "why": "P7 their night is the day"
       },
       "outcomes": {
         "generic": {
@@ -3467,7 +3462,7 @@
           20,
           22
         ],
-        "why": "P17"
+        "why": "P7"
       },
       "outcomes": {
         "generic": {
@@ -3525,7 +3520,7 @@
           1,
           3
         ],
-        "why": "P17"
+        "why": "P7"
       },
       "outcomes": {
         "generic": {
@@ -3757,7 +3752,7 @@
           18,
           21
         ],
-        "why": "P11 boundary"
+        "why": "P12 boundary"
       },
       "outcomes": {
         "generic": {
@@ -3810,7 +3805,7 @@
       "state": "joined 90d ago 12:00; used app 33d ago 19:00, 31d ago 19:00; quiet 22-8; max 3/week",
       "expect": {
         "deliver": "no",
-        "why": "P10 boundary"
+        "why": "P5 boundary"
       },
       "outcomes": {
         "generic": {
@@ -3973,7 +3968,7 @@
           12,
           14
         ],
-        "why": "P17 the choice wins"
+        "why": "P7 the choice wins"
       },
       "outcomes": {
         "generic": {
@@ -4087,41 +4082,6 @@
     },
     {
       "rule": "P5",
-      "label": "Three-day spacing",
-      "breaks": [
-        "f04"
-      ]
-    },
-    {
-      "rule": "P6",
-      "label": "Weekly limit",
-      "breaks": [
-        "c09"
-      ]
-    },
-    {
-      "rule": "P7",
-      "label": "Backoff",
-      "breaks": [
-        "f02"
-      ]
-    },
-    {
-      "rule": "P8",
-      "label": "Not helpful feedback",
-      "breaks": [
-        "c06",
-        "c07",
-        "f09"
-      ]
-    },
-    {
-      "rule": "P9",
-      "label": "Recent use",
-      "breaks": []
-    },
-    {
-      "rule": "P10",
       "label": "Dormant silence",
       "breaks": [
         "n11",
@@ -4130,21 +4090,55 @@
       ]
     },
     {
+      "rule": "P8",
+      "label": "Recent use",
+      "breaks": []
+    },
+    {
+      "rule": "P9",
+      "label": "Three-day spacing",
+      "breaks": [
+        "f04"
+      ]
+    },
+    {
+      "rule": "P10",
+      "label": "Weekly limit",
+      "breaks": [
+        "c09"
+      ]
+    },
+    {
       "rule": "P11",
+      "label": "Backoff",
+      "breaks": [
+        "f02"
+      ]
+    },
+    {
+      "rule": "P12",
       "label": "Lapsed limits",
       "breaks": [
         "f07"
       ]
     },
     {
-      "rule": "P12",
+      "rule": "P13",
       "label": "First-day silence",
       "breaks": [
         "n03"
       ]
     },
     {
-      "rule": "P13",
+      "rule": "P14",
+      "label": "Sensitive topic filter",
+      "breaks": [
+        "a03",
+        "p11"
+      ]
+    },
+    {
+      "rule": "P15",
       "label": "No routine for daily users",
       "breaks": [
         "n09",
@@ -4153,15 +4147,16 @@
       ]
     },
     {
-      "rule": "P15",
-      "label": "Sensitive topic filter",
+      "rule": "P16",
+      "label": "Not helpful feedback",
       "breaks": [
-        "a03",
-        "p11"
+        "c06",
+        "c07",
+        "f09"
       ]
     },
     {
-      "rule": "P16",
+      "rule": "P17",
       "label": "No repeats",
       "breaks": [
         "f06"
