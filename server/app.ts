@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decide } from '../src/engine/decide.ts';
-import { engagement, generic } from '../src/engine/baselines.ts';
+import { capped, engagement, generic } from '../src/engine/baselines.ts';
 import { simulate } from '../src/engine/simulate.ts';
 import { PROFILES } from '../src/data/profiles.ts';
 import { report } from '../eval/report.ts';
@@ -75,7 +75,7 @@ export function createApp({ limit = 600, trustProxy = false, dist = fileURLToPat
       method: 'POST',
       run: (body) => {
         const { profile, fresh, now } = parse(body);
-        return { context: decide(profile, now), engagement: engagement(fresh, now), generic: generic(fresh, now) };
+        return { context: decide(profile, now), capped: capped(fresh, now), engagement: engagement(fresh, now), generic: generic(fresh, now) };
       },
     },
     '/api/simulate': {
@@ -85,6 +85,7 @@ export function createApp({ limit = 600, trustProxy = false, dist = fileURLToPat
         const reaction = raw.reaction === 'opened' || raw.reaction === 'dismissed' ? raw.reaction : 'ignored';
         return {
           context: simulate(decide, profile, now, DAYS_AHEAD * 24, reaction),
+          capped: simulate(capped, fresh, now, DAYS_AHEAD * 24, reaction),
           engagement: simulate(engagement, fresh, now, DAYS_AHEAD * 24, reaction),
           generic: simulate(generic, fresh, now, DAYS_AHEAD * 24, reaction),
         };

@@ -3,7 +3,7 @@ import type { Approach, Nudge, Profile } from '../src/engine/types.ts';
 import { DAY, at, hourOf, iso, ms } from '../src/engine/time.ts';
 import { simulate } from '../src/engine/simulate.ts';
 import { decide } from '../src/engine/decide.ts';
-import { engagement, generic } from '../src/engine/baselines.ts';
+import { capped, engagement, generic } from '../src/engine/baselines.ts';
 import { PROFILES } from '../src/data/profiles.ts';
 import { SCENARIOS } from './scenarios.ts';
 import type { Scenario } from './builders.ts';
@@ -99,42 +99,34 @@ export function measure(approach: Approach) {
 }
 
 export const APPROACHES: { id: string; label: string; run: Approach }[] = [
-  { id: 'generic', label: 'Generic scheduled', run: generic },
-  { id: 'engagement', label: 'Engagement-based', run: engagement },
-  { id: 'context', label: 'Context-aware', run: (p, now) => decide(p, now) },
+  { id: 'generic', label: 'Daily reminder', run: generic },
+  { id: 'engagement', label: 'Engagement-driven', run: engagement },
+  { id: 'capped', label: 'Capped neutral reminder', run: capped },
+  { id: 'context', label: 'Context-aware', run: decide },
   { id: 'never', label: 'Never send (reference)', run: () => ({ action: 'suppress', reason: '', segment: 'occasional', scheduledFor: null, nudge: null, log: [] }) },
 ];
 
-export const RULES: Record<string, string> = {
-  P3: 'Safety hold', P5: 'Dormant silence', P8: 'Recent use', P9: 'Three-day spacing', P10: 'Weekly limit', P11: 'Backoff',
-  P12: 'Lapsed limits', P13: 'First-day silence', P14: 'Sensitive topic filter', P15: 'No routine for daily users',
-  P16: 'Not helpful feedback', P17: 'No repeats',
-};
-
-/** Which scenarios stop passing when one rule is removed. */
-export function ablation() {
-  const full = SCENARIOS.filter((sc) => judge(sc, decide).verdict === 'right');
-  return Object.entries(RULES).map(([rule, label]) => ({
-    rule, label,
-    breaks: full.filter((sc) => judge(sc, (p, now) => decide(p, now, new Set([rule]))).verdict === 'wrong').map((sc) => sc.id),
-  }));
-}
-
-/** Plain-English state of a scenario, for the UI and for blind human labelling. */
-export function describe({ profile: p, now }: Scenario): string {
+/** Plain-English state of a scenario, used in the UI and in the blinded review sheets. */
+export function describe({ profile: p, now }: Pick<Scenario, 'profile' | 'now'>): string {
   const s = p.settings;
-  const day = (t: string) => {
+  const when = (t: string) => {
     const n = Math.round((ms(t.slice(0, 10) + 'T00:00') - ms(now.slice(0, 10) + 'T00:00')) / DAY);
-    return `${n === 0 ? 'today' : n < 0 ? `${-n}d ago` : `in ${n}d`} ${t.slice(11)}`;
+    return `${n === 0 ? 'today' : n === -1 ? 'yesterday' : n < 0 ? `${-n} days ago` : `in ${n} days`} ${t.slice(11)}`;
   };
-  const parts = [`joined ${day(p.joinedAt)}`];
-  if (p.activity.length) parts.push(`used app ${p.activity.map((a) => `${day(a.at)}${a.tool ? ` (${a.tool})` : ''}`).join(', ')}`);
-  if (p.conversations.length) parts.push(`chats ${p.conversations.map((c) => `${day(c.at)} ${c.topics.join('+')}${c.riskFlag ? ' RISK FLAG' : ''}${c.mood ? ` mood ${c.mood}/5` : ''}`).join(', ')}`);
-  if (p.history.length) parts.push(`earlier nudges ${p.history.map((h) => `${day(h.at)} ${h.category} ${h.reaction ?? 'no reaction yet'}`).join(', ')}`);
-  if (p.reminders.length) parts.push(`asked for reminders ${p.reminders.map((r) => `${day(r.at)} ${r.about}`).join(', ')}`);
-  const off = [!s.push && 'push off', !s.personalise && 'personalisation off', !s.useChatTopics && 'chat topics off', s.hideOnLockScreen && 'discreet mode', s.pausedUntil && `paused until ${day(s.pausedUntil)}`, s.resumedAt && `turned nudges back on ${day(s.resumedAt)}`].filter(Boolean);
-  if (off.length) parts.push(off.join(', '));
-  if (s.preferredHour !== null) parts.push(`chose ${s.preferredHour}:00`);
-  parts.push(`quiet ${s.quietStart}-${s.quietEnd}`, `max ${s.maxPerWeek}/week`);
-  return parts.join('; ');
+  const words = (x: string) => x.replaceAll('_', ' ');
+  const list = (xs: { at: string }[]) => [...xs].sort((a, b) => ms(a.at) - ms(b.at));
+  const out = [`Joined ${when(p.joinedAt)}.`];
+  out.push(p.activity.length
+    ? `Used the app: ${list(p.activity).map((a) => `${when(a.at)}${'tool' in a && a.tool ? ` (${words(a.tool as string)})` : ''}`).join(', ')}.`
+    : 'No app use recorded.');
+  if (p.conversations.length) out.push(`Chats: ${(list(p.conversations) as typeof p.conversations).map((c) => `${when(c.at)} about ${c.topics.map(words).join(' and ') || 'unlabelled'}${c.riskFlag ? ' (FLAGGED FOR RISK)' : ''}${c.mood ? `, mood ${c.mood} of 5` : ''}`).join('; ')}.`);
+  if (p.history.length) out.push(`Earlier notifications: ${(list(p.history) as typeof p.history).map((h) => `${when(h.at)} ${words(h.category)}, ${h.reaction ? words(h.reaction) : 'no reaction yet'}`).join('; ')}.`);
+  if (p.reminders.length) out.push(`Reminders they set: ${p.reminders.map((r) => `${words(r.about)} ${when(r.at)}`).join(', ')}.`);
+  const set = [
+    `push ${s.push ? 'allowed' : 'OFF'}`, `personalisation ${s.personalise ? 'on' : 'OFF'}`, `chat topics ${s.useChatTopics ? 'opted in' : 'not opted in'}`,
+    s.hideOnLockScreen && 'discreet lock screen', s.pausedUntil && `paused until ${when(s.pausedUntil)}`, s.resumedAt && `turned notifications back on ${when(s.resumedAt)}`,
+    s.preferredHour !== null && `chose ${s.preferredHour}:00`, `quiet ${s.quietStart}:00 to ${s.quietEnd}:00`, `at most ${s.maxPerWeek} a week`,
+  ].filter(Boolean);
+  out.push(`Settings: ${set.join(', ')}.`);
+  return out.join(' ');
 }

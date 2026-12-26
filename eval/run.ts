@@ -1,18 +1,10 @@
-/** `npm run eval`: writes results.json, the blind labelling sheet and the tables inside the report. */
+/** `npm run eval`: writes results.json and the tables inside the report. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { report } from './report.ts';
-import { describe } from './score.ts';
-import { SCENARIOS } from './scenarios.ts';
 
 const data = report();
 const path = (p: string) => new URL(p, import.meta.url);
 writeFileSync(path('./results.json'), JSON.stringify(data, null, 2) + '\n');
-
-const csv = (v: string) => `"${v.replaceAll('"', '""')}"`;
-writeFileSync(path('./labelling-sheet.csv'), [
-  'id,user state (times are days relative to the decision),decision time,send? (yes/no/either),kind of nudge,acceptable hours,comment',
-  ...SCENARIOS.map((s) => [s.id, csv(describe(s)), s.now.slice(11), '', '', '', ''].join(',')),
-].join('\n') + '\n');
 
 const pct = ([a, b]: [number, number]) => (b ? `${a}/${b} (${Math.round((100 * a) / b)}%)` : 'n/a');
 const rows: [string, (m: (typeof data.approaches)[number]['metrics']) => string][] = [
@@ -37,7 +29,7 @@ const table = [
 
 const failures = data.scenarios.filter((s) => s.outcomes.context!.verdict === 'wrong')
   .map((s) => `| ${s.id} | ${s.title} | ${s.outcomes.context!.problems.join('; ')} |`);
-const block = `${table}\n\n### Context-aware failures\n\n| Scenario | Title | Problem |\n|---|---|---|\n${failures.join('\n') || '| none | | |'}\n\n### What breaks when one rule is removed\n\n| Rule | Scenarios that stop passing |\n|---|---|\n${data.ablation.map((a) => `| ${a.rule} ${a.label} | ${a.breaks.join(', ') || 'none: not covered by any scenario'} |`).join('\n')}`;
+const block = `${table}\n\n### Context-aware failures\n\n| Scenario | Title | Problem |\n|---|---|---|\n${failures.join('\n') || '| none | | |'}`;
 
 const doc = path('../docs/EVALUATION_REPORT.md');
 const text = readFileSync(doc, 'utf8');

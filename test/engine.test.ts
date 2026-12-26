@@ -7,10 +7,10 @@ import { TOPICS, type Profile, type Reaction, type Tool } from '../src/engine/ty
 import { SENSITIVE_TOPICS } from '../src/engine/templates.ts';
 import { judge, privacyProblems, measure, APPROACHES } from '../eval/score.ts';
 import { SCENARIOS } from '../eval/scenarios.ts';
-import { chat, opens, used, user } from '../eval/builders.ts';
+import { chat, opens, sent, used, user } from '../eval/builders.ts';
 
-/** f10 is a documented conflict between its label and the no-repeat rule. See docs/EVALUATION_REPORT.md. */
-const KNOWN_FAILURES = ['f10'];
+/** f10 passes since turning nudges back on clears repeat memory. That change was made after seeing it fail. */
+const KNOWN_FAILURES: string[] = [];
 
 test('scenario set: size, unique ids, every group', () => {
   assert.ok(SCENARIOS.length >= 50);
@@ -65,6 +65,19 @@ test('one chat is followed up once', () => {
   const kinds = simulate(decide, p, at(0, 0), 7 * 24, 'opened').map((x) => x.nudge.category);
   assert.equal(kinds.filter((k) => k === 'topic_follow_up').length, 1);
   assert.ok(kinds.length > 1);
+});
+
+test('sleep content is raised only before quiet hours', () => {
+  const morning = user({ activity: [...opens([-9, -6], 9), used(-1, 9, 'wind_down')], conversations: [chat(-1, ['sleep'])] });
+  assert.equal(decide(morning, at(0, 9)).nudge!.category, 'routine');
+  const evening = user({ activity: opens([-9, -6, -3], 20), conversations: [chat(-1, ['sleep'])] });
+  assert.equal(decide(evening, at(0, 20)).nudge!.category, 'topic_follow_up');
+});
+
+test('turning nudges back on is followed by a nudge even if every message was used recently', () => {
+  const history = [-20, -13, -10].map((d, i) => sent(d, `routine_${'abc'[i]}`, 'routine', 'ignored'));
+  const base = { activity: opens([-5, -2], 19), history };
+  assert.equal(decide(user({ ...base, settings: { resumedAt: at(-2, 12) } }), at(0, 19)).action, 'send');
 });
 
 test('turning chat topics off keeps chat content out', () => {

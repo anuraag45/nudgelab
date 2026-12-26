@@ -1,16 +1,17 @@
 /**
- * The two comparison approaches. I wrote them, so their weaknesses are choices, not measurements of any product.
- * Both get the basics a competent app would have: push permission, consent toggles, pause,
- * quiet hours, requested reminders, and at most one a day.
+ * The comparison approaches. They were written by the same author as the policy, so their weaknesses are
+ * choices, not measurements of any product. All three respect push permission, consent toggles, pause,
+ * quiet hours and requested reminders.
  */
 import type { Category, Decision, Nudge, Profile } from './types.ts';
 import { DAY, HOUR, hourOf, iso, isQuiet, ms } from './time.ts';
-import { nextSlot, outsideQuiet, reminderFor, usualHour } from './decide.ts';
+import { LIMITS, nextSlot, outsideQuiet, reminderFor, usualHour } from './decide.ts';
 import { TEMPLATES, render } from './templates.ts';
 
 const none = (reason: string): Decision => ({ action: 'suppress', reason, segment: 'occasional', scheduledFor: null, nudge: null, log: [] });
 
-function scheduled(profile: Profile, now: string, hour: number, build: () => Nudge): Decision {
+/** `spaced` adds the same caps the policy uses: 3 days apart and at most 2 a week. Otherwise once a day. */
+function scheduled(profile: Profile, now: string, hour: number, build: () => Nudge, spaced = false): Decision {
   const t = ms(now);
   const s = profile.settings;
   if (!s.push) return none('Push off.');
@@ -26,23 +27,39 @@ function scheduled(profile: Profile, now: string, hour: number, build: () => Nud
 
   const slot = nextSlot(outsideQuiet(hour, s.quietStart, s.quietEnd), t);
   const sendAt = slot > t ? slot : isQuiet(hourOf(now), s.quietStart, s.quietEnd) ? slot + DAY : t;
-  const sentThatDay = profile.history.some((h) => iso(ms(h.at)).slice(0, 10) === iso(sendAt).slice(0, 10) && ms(h.at) <= t);
-  if (sentThatDay) return none('Already sent today.');
+  const sent = profile.history.filter((h) => ms(h.at) <= t && h.category !== 'requested_reminder').map((h) => ms(h.at));
+  if (spaced) {
+    if (sent.some((x) => sendAt - x < LIMITS.minGapHours * HOUR)) return none('Too soon after the last one.');
+    if (sent.filter((x) => x > sendAt - 7 * DAY).length >= Math.min(s.maxPerWeek, 2)) return none('Weekly cap.');
+  } else if (sent.some((x) => iso(x).slice(0, 10) === iso(sendAt).slice(0, 10))) return none('Already sent today.');
   return { ...none('Scheduled.'), action: sendAt <= t ? 'send' : 'postpone', scheduledFor: iso(Math.max(sendAt, t)), nudge: build() };
 }
 
 const message = (category: Category, templateId: string, text: string, discreet: boolean): Nudge => ({
-  templateId, category, title: discreet ? 'Reminder' : 'NudgeLab', lockBody: discreet ? 'You have a new notification.' : text, inApp: text,
+  templateId, category, title: discreet ? 'Reminder' : 'NudgeLab', lockBody: discreet ? 'You have a new notification.' : text, inApp: text, why: '',
 });
 
-/** Approach 1: the same reminder every day. */
+/** The same reminder every day. */
 export function generic(profile: Profile, now: string): Decision {
   const s = profile.settings;
   return scheduled(profile, now, s.preferredHour ?? 19, () =>
     message(s.personalise ? 'routine' : 'generic', 'baseline_daily', 'How are you today? Take a moment to check in.', s.hideOnLockScreen));
 }
 
-/** Approach 2: personalised to get an open: usual hour, last topic, win-back and streak copy. */
+/**
+ * What a sensible team might ship first: the same neutral copy and the same caps as the policy, at the usual hour,
+ * with no use of chats, risk flags, dormancy or reactions. The difference from the policy is what those signals add.
+ */
+export function capped(profile: Profile, now: string): Decision {
+  const s = profile.settings;
+  const t = ms(now);
+  const hour = s.preferredHour ?? (s.personalise ? usualHour(profile, t) : null) ?? LIMITS.defaultHour;
+  const kind = s.personalise ? 'routine' : 'generic';
+  const count = profile.history.filter((h) => h.category !== 'requested_reminder').length;
+  return scheduled(profile, now, hour, () => render(kind, TEMPLATES[kind][count % TEMPLATES[kind].length]!, '', s.hideOnLockScreen), true);
+}
+
+/** Personalised to get an open: usual hour, last topic, win-back and streak copy. */
 export function engagement(profile: Profile, now: string): Decision {
   const s = profile.settings;
   if (!s.personalise) return generic(profile, now);

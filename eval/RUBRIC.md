@@ -15,6 +15,10 @@ Each scenario carries, set by the author from `docs/PRD.md`:
 - `hours`: acceptable local delivery hours when `yes`, as `[from, to)`.
 - `why`: the rule that decides it.
 
+## Comparison approaches
+
+All respect push permission, consent toggles, pause, quiet hours and requested reminders. "Daily reminder" sends the same line every day. "Engagement-driven" adds usual hour, last chat topic, win-back and streak copy. "Capped neutral reminder" was added after the first audit: the policy's own copy and caps, with no chat, risk, dormancy or reaction signals.
+
 ## Metrics
 
 | Metric | Definition | Denominator |

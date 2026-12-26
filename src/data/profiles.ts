@@ -3,7 +3,7 @@ import type { Activity, Conversation, Profile, Settings, Tool, Topic } from '../
 import { at } from '../engine/time.ts';
 
 const settings = (over: Partial<Settings> = {}): Settings => ({
-  push: true, personalise: true, useChatTopics: true, hideOnLockScreen: false,
+  push: true, personalise: true, useChatTopics: false, hideOnLockScreen: false,
   quietStart: 22, quietEnd: 8, maxPerWeek: 3, preferredHour: null, pausedUntil: null, resumedAt: null, ...over,
 });
 const open = (day: number, hour: number): Activity => ({ at: at(day, hour), kind: 'open' });
@@ -13,22 +13,22 @@ const chat = (day: number, hour: number, topics: Topic[], text: string, mood?: C
 
 export const PROFILES: Profile[] = [
   {
-    id: 'meera', name: 'Meera', journey: 'New user', note: 'Joined two days ago and tried one breathing exercise.',
-    joinedAt: at(-2, 12), settings: settings(),
+    id: 'meera', name: 'Meera', journey: 'New user', note: 'Joined two days ago, tried one breathing exercise and opted in to chat topics.',
+    joinedAt: at(-2, 12), settings: settings({ useChatTopics: true }),
     activity: [open(-2, 12), tool(-1, 19, 'breathing')],
     conversations: [chat(-2, 12, ['study'], 'Exams are close and I keep rereading the same page.', 2)],
     reminders: [], history: [],
   },
   {
-    id: 'arjun', name: 'Arjun', journey: 'Daily user', note: 'Opens the app most evenings.',
-    joinedAt: at(-90, 12), settings: settings(),
+    id: 'arjun', name: 'Arjun', journey: 'Daily user', note: 'Opens the app most evenings. Opted in to chat topics.',
+    joinedAt: at(-90, 12), settings: settings({ useChatTopics: true }),
     activity: [open(-6, 21), open(-5, 21), open(-4, 22), open(-3, 21), open(-2, 20), tool(-1, 21, 'wind_down')],
     conversations: [chat(-1, 21, ['sleep'], 'Lying awake again, so I tried the wind-down.', 3)],
     reminders: [], history: [],
   },
   {
-    id: 'sana', name: 'Sana', journey: 'Occasional user', note: 'Drops in around lunch, once or twice a week.',
-    joinedAt: at(-60, 12), settings: settings(),
+    id: 'sana', name: 'Sana', journey: 'Occasional user', note: 'Drops in around lunch, once or twice a week. Opted in to chat topics.',
+    joinedAt: at(-60, 12), settings: settings({ useChatTopics: true }),
     activity: [open(-12, 13), open(-9, 13), open(-3, 13)],
     conversations: [chat(-3, 13, ['work'], 'My manager moved the deadline up and I have not told anyone I am behind.', 2)],
     reminders: [], history: [{ at: at(-9, 13), templateId: 'routine_a', category: 'routine', reaction: 'opened' }],
@@ -53,14 +53,14 @@ export const PROFILES: Profile[] = [
   },
   {
     id: 'kabir', name: 'Kabir', journey: 'Personalisation off', note: 'Chose 09:00 and switched personalisation off.',
-    joinedAt: at(-30, 12), settings: settings({ personalise: false, useChatTopics: false, preferredHour: 9 }),
+    joinedAt: at(-30, 12), settings: settings({ personalise: false, preferredHour: 9 }),
     activity: [open(-4, 22), tool(-2, 22, 'journal')],
     conversations: [chat(-2, 22, ['money'], 'Rent went up and I am counting every day.', 2)],
     reminders: [], history: [],
   },
   {
-    id: 'nisha', name: 'Nisha', journey: 'Sensitive topic', note: 'Talked about something at home yesterday.',
-    joinedAt: at(-40, 12), settings: settings(),
+    id: 'nisha', name: 'Nisha', journey: 'Sensitive topic', note: 'Opted in to chat topics, then talked about something at home yesterday.',
+    joinedAt: at(-40, 12), settings: settings({ useChatTopics: true }),
     activity: [open(-8, 20), open(-4, 20), open(-1, 20)],
     conversations: [
       chat(-4, 20, ['work'], 'The new shift pattern is tiring.', 3),

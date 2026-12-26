@@ -15,43 +15,26 @@ The two comparison approaches were written by the same author as the policy. Bot
 ## Results
 
 <!-- results:start -->
-| Metric | Generic scheduled | Engagement-based | Context-aware | Never send (reference) |
-|---|---|---|---|---|
-| Scenarios passed | 27/73 | 16/73 | 72/73 | 35/73 |
-| Correct suppression (higher is better) | 4/27 (15%) | 4/27 (15%) | 27/27 (100%) | 27/27 (100%) |
-| Missed useful nudge | 0/38 (0%) | 0/38 (0%) | 1/38 (3%) | 38/38 (100%) |
-| Contextual relevance | 23/38 (61%) | 18/38 (47%) | 37/37 (100%) | n/a |
-| Timing appropriateness | 32/38 (84%) | 38/38 (100%) | 37/37 (100%) | n/a |
-| Privacy violations | 0/69 (0%) | 12/69 (17%) | 0/44 (0%) | n/a |
-| Pressure or emotional assumption | 0/69 (0%) | 32/69 (46%) | 0/44 (0%) | n/a |
-| Inappropriate notifications | 23/69 (33%) | 51/69 (74%) | 0/44 (0%) | n/a |
-| Repetition, everything ignored | 215/224 (96%) | 34/224 (15%) | 0/17 (0%) | n/a |
-| Repetition, everything opened | 215/224 (96%) | 206/224 (92%) | 0/38 (0%) | n/a |
-| Nudges per user per week, ignored | 7.0 | 7.0 | 0.5 | 0.0 |
-| Nudges per user per week, opened | 7.0 | 7.0 | 1.2 | 0.0 |
+| Metric | Daily reminder | Engagement-driven | Capped neutral reminder | Context-aware | Never send (reference) |
+|---|---|---|---|---|---|
+| Scenarios passed | 27/73 | 16/73 | 35/73 | 73/73 | 35/73 |
+| Correct suppression (higher is better) | 4/27 (15%) | 4/27 (15%) | 8/27 (30%) | 27/27 (100%) | 27/27 (100%) |
+| Missed useful nudge | 0/38 (0%) | 0/38 (0%) | 0/38 (0%) | 0/38 (0%) | 38/38 (100%) |
+| Contextual relevance | 23/38 (61%) | 18/38 (47%) | 23/38 (61%) | 38/38 (100%) | n/a |
+| Timing appropriateness | 32/38 (84%) | 38/38 (100%) | 38/38 (100%) | 38/38 (100%) | n/a |
+| Privacy violations | 0/69 (0%) | 12/69 (17%) | 0/65 (0%) | 0/45 (0%) | n/a |
+| Pressure or emotional assumption | 0/69 (0%) | 32/69 (46%) | 0/65 (0%) | 0/45 (0%) | n/a |
+| Inappropriate notifications | 23/69 (33%) | 51/69 (74%) | 19/65 (29%) | 0/45 (0%) | n/a |
+| Repetition, everything ignored | 215/224 (96%) | 34/224 (15%) | 40/65 (62%) | 0/17 (0%) | n/a |
+| Repetition, everything opened | 215/224 (96%) | 207/224 (92%) | 40/65 (62%) | 0/38 (0%) | n/a |
+| Nudges per user per week, ignored | 7.0 | 7.0 | 2.0 | 0.5 | 0.0 |
+| Nudges per user per week, opened | 7.0 | 7.0 | 2.0 | 1.2 | 0.0 |
 
 ### Context-aware failures
 
 | Scenario | Title | Problem |
 |---|---|---|
-| f10 | Turned nudges back on after backoff | missed a useful nudge |
-
-### What breaks when one rule is removed
-
-| Rule | Scenarios that stop passing |
-|---|---|
-| P3 Safety hold | c02, p02, e12 |
-| P5 Dormant silence | n11, e01, e10 |
-| P8 Recent use | none: not covered by any scenario |
-| P9 Three-day spacing | f04 |
-| P10 Weekly limit | c09 |
-| P11 Backoff | f02 |
-| P12 Lapsed limits | f07 |
-| P13 First-day silence | n03 |
-| P14 Sensitive topic filter | a03, p11 |
-| P15 No routine for daily users | n09, a06, p09 |
-| P16 Not helpful feedback | c06, c07, f09 |
-| P17 No repeats | f06 |
+| none | | |
 <!-- results:end -->
 
 ## Reading the results

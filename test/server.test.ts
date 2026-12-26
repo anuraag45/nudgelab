@@ -35,10 +35,10 @@ test('settings, events and reactions change the decision', async () => {
 
 test('simulation and evaluation endpoints answer', async () => {
   const sim = await (await post({ ...valid, reaction: 'ignored' }, '/api/simulate')).json();
-  assert.ok(sim.context.length > 0 && sim.generic.length > sim.context.length);
+  assert.ok(sim.context.length > 0 && sim.generic.length > sim.context.length && sim.capped.length > 0);
   const evaluation = await (await fetch(`${url}/api/eval`)).json();
   assert.ok(evaluation.scenarios.length >= 50);
-  assert.equal(evaluation.approaches.length, 4);
+  assert.equal(evaluation.approaches.length, 5);
 });
 
 test('rejects bad input without leaking internals', async () => {

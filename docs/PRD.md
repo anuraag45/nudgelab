@@ -36,10 +36,10 @@ Rules are applied in this order. The first rule that blocks settles the decision
 | P11 | Three nudges in a row not opened: stop push until the user turns nudges back on. Two in a row: wait 7 days after the last one (assumption). Dismissed, ignored and "not helpful" all count as not opened. |
 | P12 | Lapsed (14 to 30 days without activity): only a welcome-back note, at most 2 since the last activity, at least 14 days apart. |
 | P13 | New user (joined less than 7 days ago): nothing on the day of joining. Afterwards a specific follow-up if there is one, else an introduction. |
-| P14 | A chat topic is referred to only if chat topic use is on, the topic is sleep, work or study, and no sensitive topic came up in the last 7 days. Never on the lock screen. |
+| P14 | A chat topic is referred to only if chat topic use is on, the topic is sleep, work or study, and no sensitive topic came up in the last 7 days. Never on the lock screen. Chat topic use is opt-in. Sleep and wind-down follow-ups go out only in the 4 hours before quiet hours. |
 | P15 | Daily user (active on 5 or more of the previous 7 days): only a follow-up tied to something specific. No routine reminder. |
 | P16 | "Not helpful" on a nudge blocks that kind of nudge for 30 days. |
-| P17 | A message sent in the last 21 days is not sent again. A follow-up is only about a chat or exercise that happened after the last follow-up. If nothing is left, send nothing. |
+| P17 | A message sent in the last 21 days is not sent again. A follow-up is only about a chat or exercise that happened after the last follow-up. Turning nudges back on clears the 21-day memory. If nothing is left, send nothing. |
 
 Content priority when several are allowed: chat topic follow-up, then tool follow-up, then introduction (new) or routine reminder (occasional). Tool and topic follow-ups use the last 7 days.
 
@@ -61,7 +61,7 @@ Repeated dismissal and personalisation off are states that apply on top of any s
 
 | Journey | Flow |
 |---|---|
-| New | Ask for push permission after the first useful exercise, not at install. Day 1 to 6: up to 2 nudges. Offer a preferred time. |
+| New | Ask for push permission after the first useful exercise, not at install, with nothing ticked in advance. Day 1 to 6: up to 2 nudges. Offer a preferred time. |
 | Daily | Normally silent. A follow-up if they tried a tool or raised a nameable topic. |
 | Occasional | Up to 2 a week at their usual hour. |
 | Lapsed | One welcome-back, another 14 days later at most, then silence. |

@@ -2,7 +2,7 @@ export const TOPICS = ['sleep', 'work', 'study', 'relationships', 'family', 'gri
 export type Topic = (typeof TOPICS)[number];
 export type Tool = 'breathing' | 'journal' | 'reframe' | 'wind_down' | 'grounding';
 export type Reaction = 'opened' | 'dismissed' | 'ignored' | 'not_helpful';
-export type Category = 'requested_reminder' | 'topic_follow_up' | 'tool_follow_up' | 'onboarding' | 'routine' | 'welcome_back' | 'generic' | 'engagement';
+export type Category = 'requested_reminder' | 'topic_follow_up' | 'tool_follow_up' | 'onboarding' | 'routine' | 'welcome_back' | 'generic';
 export type Segment = 'new' | 'daily' | 'occasional' | 'lapsed' | 'dormant';
 
 export interface Settings {
@@ -37,7 +37,7 @@ export interface Profile {
   history: Delivered[];
 }
 
-export interface Nudge { templateId: string; category: Category; title: string; lockBody: string; inApp: string }
+export interface Nudge { templateId: string; category: Category; title: string; lockBody: string; inApp: string; why: string }
 export interface Check { rule: string; label: string; outcome: 'pass' | 'stop' | 'defer'; detail: string }
 
 export interface Decision {

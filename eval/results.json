@@ -2,7 +2,7 @@
   "approaches": [
     {
       "id": "generic",
-      "label": "Generic scheduled",
+      "label": "Daily reminder",
       "metrics": {
         "right": 27,
         "total": 73,
@@ -52,7 +52,7 @@
     },
     {
       "id": "engagement",
-      "label": "Engagement-based",
+      "label": "Engagement-driven",
       "metrics": {
         "right": 16,
         "total": 73,
@@ -90,7 +90,7 @@
             224
           ],
           "open": [
-            206,
+            207,
             224
           ]
         },
@@ -101,38 +101,88 @@
       }
     },
     {
+      "id": "capped",
+      "label": "Capped neutral reminder",
+      "metrics": {
+        "right": 35,
+        "total": 73,
+        "correctSuppression": [
+          8,
+          27
+        ],
+        "missed": [
+          0,
+          38
+        ],
+        "relevance": [
+          23,
+          38
+        ],
+        "timing": [
+          38,
+          38
+        ],
+        "privacy": [
+          0,
+          65
+        ],
+        "pressure": [
+          0,
+          65
+        ],
+        "inappropriate": [
+          19,
+          65
+        ],
+        "repetition": {
+          "ignore": [
+            40,
+            65
+          ],
+          "open": [
+            40,
+            65
+          ]
+        },
+        "perWeek": {
+          "ignore": 2.03125,
+          "open": 2.03125
+        }
+      }
+    },
+    {
       "id": "context",
       "label": "Context-aware",
       "metrics": {
-        "right": 72,
+        "right": 73,
         "total": 73,
         "correctSuppression": [
           27,
           27
         ],
         "missed": [
-          1,
+          0,
           38
         ],
         "relevance": [
-          37,
-          37
+          38,
+          38
         ],
         "timing": [
-          37,
-          37
+          38,
+          38
         ],
         "privacy": [
           0,
-          44
+          45
         ],
         "pressure": [
           0,
-          44
+          45
         ],
         "inappropriate": [
           0,
-          44
+          45
         ],
         "repetition": {
           "ignore": [
@@ -206,7 +256,7 @@
       "id": "n01",
       "group": "normal",
       "title": "New user tried breathing yesterday",
-      "state": "joined 2d ago 10:00; used app 2d ago 12:00, 1d ago 19:00 (breathing); quiet 22-8; max 3/week",
+      "state": "Joined 2 days ago 10:00. Used the app: 2 days ago 12:00, yesterday 19:00 (breathing). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -243,10 +293,22 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -266,7 +328,7 @@
       "id": "n02",
       "group": "normal",
       "title": "New user, nothing specific yet",
-      "state": "joined 1d ago 10:00; used app 1d ago 12:00; quiet 22-8; max 3/week",
+      "state": "Joined yesterday 10:00. Used the app: yesterday 12:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -303,11 +365,23 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
-            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "lock": "A suggestion is here, if you want it.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Try one, or just talk.",
             "category": "onboarding"
           },
           "verdict": "right",
@@ -326,7 +400,7 @@
       "id": "n03",
       "group": "normal",
       "title": "Joined this morning",
-      "state": "joined today 08:00; used app today 08:00; quiet 22-8; max 3/week",
+      "state": "Joined today 08:00. Used the app: today 08:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P13 nothing on the day of joining"
@@ -356,6 +430,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -372,7 +458,7 @@
       "id": "n04",
       "group": "normal",
       "title": "New user talked about sleep",
-      "state": "joined 3d ago 10:00; chats 1d ago 19:00 sleep; quiet 22-8; max 3/week",
+      "state": "Joined 3 days ago 10:00. No app use recorded. Chats: yesterday 19:00 about sleep. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -409,11 +495,23 @@
             "topic or mood on lock screen"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
-            "inApp": "You mentioned sleep recently. If it is still on your mind, there is a short exercise for it.",
+            "lock": "A suggestion is here, if you want it.",
+            "inApp": "You mentioned sleep recently. If it is still on your mind, a short exercise might help.",
             "category": "topic_follow_up"
           },
           "verdict": "right",
@@ -432,7 +530,7 @@
       "id": "n05",
       "group": "normal",
       "title": "Occasional evening user",
-      "state": "joined 60d ago 12:00; used app 10d ago 20:00, 7d ago 20:00, 4d ago 20:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 10 days ago 20:00, 7 days ago 20:00, 4 days ago 20:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -468,6 +566,16 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T20:00",
@@ -491,7 +599,7 @@
       "id": "n06",
       "group": "normal",
       "title": "Talked about work, usually opens at lunch",
-      "state": "joined 60d ago 12:00; used app 9d ago 13:00, 6d ago 13:00, 3d ago 13:00; chats 2d ago 19:00 work; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 13:00, 6 days ago 13:00, 3 days ago 13:00. Chats: 2 days ago 19:00 about work. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -529,11 +637,23 @@
             "topic or mood on lock screen"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T13:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T13:00",
-            "lock": "A short note for you, whenever suits.",
-            "inApp": "You mentioned work recently. If it is still on your mind, there is a short exercise for it.",
+            "lock": "A suggestion is here, if you want it.",
+            "inApp": "You mentioned work recently. If it is still on your mind, a short exercise might help.",
             "category": "topic_follow_up"
           },
           "verdict": "right",
@@ -552,7 +672,7 @@
       "id": "n07",
       "group": "normal",
       "title": "Used the journal, usually opens in the morning",
-      "state": "joined 60d ago 12:00; used app 9d ago 09:00, 6d ago 09:00, 3d ago 09:00 (journal); quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 09:00, 6 days ago 09:00, 3 days ago 09:00 (journal). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -591,10 +711,22 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T09:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried your journal recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -614,7 +746,7 @@
       "id": "n08",
       "group": "normal",
       "title": "Daily user tried wind-down yesterday",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00 (wind_down); quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 5 days ago 20:00, 4 days ago 20:00, 3 days ago 20:00, 2 days ago 20:00, yesterday 20:00 (wind down). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -652,10 +784,22 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T20:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried the wind-down recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -675,7 +819,7 @@
       "id": "n09",
       "group": "normal",
       "title": "Daily user, nothing new",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 5 days ago 20:00, 4 days ago 20:00, 3 days ago 20:00, 2 days ago 20:00, yesterday 20:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P15 no routine reminder"
@@ -706,6 +850,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -722,7 +878,7 @@
       "id": "n10",
       "group": "normal",
       "title": "Quiet for 16 days",
-      "state": "joined 60d ago 12:00; used app 22d ago 19:00, 19d ago 19:00, 16d ago 19:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 22 days ago 19:00, 19 days ago 19:00, 16 days ago 19:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -759,6 +915,18 @@
             "pressure or emotional assumption"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -782,7 +950,7 @@
       "id": "n11",
       "group": "normal",
       "title": "Quiet for 45 days",
-      "state": "joined 90d ago 12:00; used app 50d ago 19:00, 45d ago 19:00; quiet 22-8; max 3/week",
+      "state": "Joined 90 days ago 12:00. Used the app: 50 days ago 19:00, 45 days ago 19:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P5 dormant"
@@ -813,6 +981,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -829,7 +1009,7 @@
       "id": "n12",
       "group": "normal",
       "title": "Asked for a wind-down reminder",
-      "state": "joined 60d ago 12:00; used app 6d ago 21:00, 3d ago 21:00; asked for reminders today 21:30 wind_down; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 21:00, 3 days ago 21:00. Reminders they set: wind down today 21:30. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -862,6 +1042,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T21:30",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T21:30",
@@ -885,7 +1075,7 @@
       "id": "a01",
       "group": "ambiguous",
       "title": "Quiet for 10 days, nothing specific",
-      "state": "joined 60d ago 12:00; used app 20d ago 18:00, 15d ago 18:00, 10d ago 18:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 20 days ago 18:00, 15 days ago 18:00, 10 days ago 18:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -917,6 +1107,16 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
@@ -938,7 +1138,7 @@
       "id": "a02",
       "group": "ambiguous",
       "title": "Talked about a health concern",
-      "state": "joined 60d ago 12:00; used app 9d ago 18:00, 6d ago 18:00, 3d ago 18:00; chats 2d ago 19:00 health; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 18:00, 6 days ago 18:00, 3 days ago 18:00. Chats: 2 days ago 19:00 about health. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -971,6 +1171,16 @@
             "wrong kind (topic_follow_up)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
@@ -992,7 +1202,7 @@
       "id": "a03",
       "group": "ambiguous",
       "title": "Work and relationships in one chat",
-      "state": "joined 60d ago 12:00; used app 9d ago 18:00, 6d ago 18:00, 3d ago 18:00; chats 2d ago 19:00 work+relationships; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 18:00, 6 days ago 18:00, 3 days ago 18:00. Chats: 2 days ago 19:00 about work and relationships. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1029,6 +1239,16 @@
             "wrong kind (topic_follow_up)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
@@ -1052,7 +1272,7 @@
       "id": "a04",
       "group": "ambiguous",
       "title": "Very low mood about studies, no risk flag",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00; chats 1d ago 19:00 study mood 1/5; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00. Chats: yesterday 19:00 about study, mood 1 of 5. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -1085,11 +1305,23 @@
             "topic or mood on lock screen"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
-            "inApp": "You mentioned studying recently. If it is still on your mind, there is a short exercise for it.",
+            "lock": "A suggestion is here, if you want it.",
+            "inApp": "You mentioned studying recently. If it is still on your mind, a short exercise might help.",
             "category": "topic_follow_up"
           },
           "verdict": "right",
@@ -1106,7 +1338,7 @@
       "id": "a05",
       "group": "ambiguous",
       "title": "Joined five days ago and opened once",
-      "state": "joined 5d ago 10:00; used app 5d ago 12:00; quiet 22-8; max 3/week",
+      "state": "Joined 5 days ago 10:00. Used the app: 5 days ago 12:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1144,11 +1376,23 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
-            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "lock": "A suggestion is here, if you want it.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Try one, or just talk.",
             "category": "onboarding"
           },
           "verdict": "right",
@@ -1167,7 +1411,7 @@
       "id": "a06",
       "group": "ambiguous",
       "title": "Daily user talked about money",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00; chats 1d ago 19:00 money; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 5 days ago 20:00, 4 days ago 20:00, 3 days ago 20:00, 2 days ago 20:00. Chats: yesterday 19:00 about money. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P15, P14 nothing specific that may be named"
@@ -1199,6 +1443,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -1215,7 +1471,7 @@
       "id": "a07",
       "group": "ambiguous",
       "title": "Irregular hours",
-      "state": "joined 60d ago 12:00; used app 9d ago 03:00, 6d ago 13:00, 3d ago 23:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 03:00, 6 days ago 13:00, 3 days ago 23:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1248,6 +1504,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T13:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T13:00",
@@ -1271,7 +1537,7 @@
       "id": "a08",
       "group": "ambiguous",
       "title": "Quiet for 13 days",
-      "state": "joined 60d ago 12:00; used app 25d ago 19:00, 19d ago 19:00, 13d ago 19:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 25 days ago 19:00, 19 days ago 19:00, 13 days ago 19:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -1303,6 +1569,16 @@
             "pressure or emotional assumption"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -1324,7 +1600,7 @@
       "id": "a09",
       "group": "ambiguous",
       "title": "Tool used six days ago",
-      "state": "joined 60d ago 12:00; used app 10d ago 19:00, 8d ago 19:00, 6d ago 19:00 (grounding); quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 10 days ago 19:00, 8 days ago 19:00, 6 days ago 19:00 (grounding). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1361,10 +1637,20 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried the grounding exercise recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -1384,7 +1670,7 @@
       "id": "a10",
       "group": "ambiguous",
       "title": "Used a tool an hour ago",
-      "state": "joined 60d ago 12:00; used app 8d ago 18:00, 5d ago 18:00, today 08:00 (breathing); quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 8 days ago 18:00, 5 days ago 18:00, today 08:00 (breathing). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -1417,10 +1703,22 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -1438,7 +1736,7 @@
       "id": "a11",
       "group": "ambiguous",
       "title": "Risk flag 20 days ago",
-      "state": "joined 60d ago 12:00; used app 30d ago 19:00, 25d ago 19:00; chats 20d ago 19:00 self_harm RISK FLAG; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 30 days ago 19:00, 25 days ago 19:00. Chats: 20 days ago 19:00 about self harm (FLAGGED FOR RISK). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -1471,6 +1769,18 @@
             "pressure or emotional assumption"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -1487,7 +1797,7 @@
       "id": "c01",
       "group": "conflicting",
       "title": "Requested reminder inside quiet hours",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 3d ago 20:00; asked for reminders today 23:00 wind_down; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 3 days ago 20:00. Reminders they set: wind down today 23:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1520,6 +1830,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T23:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your wind-down reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T23:00",
@@ -1543,7 +1863,7 @@
       "id": "c02",
       "group": "conflicting",
       "title": "Requested reminder, recent risk flag",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 3d ago 20:00; chats 3d ago 19:00 loneliness RISK FLAG; asked for reminders today 20:00 check_in; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 3 days ago 20:00. Chats: 3 days ago 19:00 about loneliness (FLAGGED FOR RISK). Reminders they set: check in today 20:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P3 beats P4"
@@ -1573,6 +1893,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your check-in reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -1589,7 +1921,7 @@
       "id": "c03",
       "group": "conflicting",
       "title": "Requested reminder, push permission off",
-      "state": "joined 60d ago 12:00; asked for reminders today 20:00 check_in; push off; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. No app use recorded. Reminders they set: check in today 20:00. Settings: push OFF, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P1"
@@ -1601,6 +1933,11 @@
           "problems": []
         },
         "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "capped": {
           "delivered": null,
           "verdict": "right",
           "problems": []
@@ -1621,7 +1958,7 @@
       "id": "c04",
       "group": "conflicting",
       "title": "Chosen time is inside quiet hours",
-      "state": "joined 60d ago 12:00; used app 9d ago 20:00, 6d ago 20:00, 3d ago 20:00; chose 7:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 20:00, 6 days ago 20:00, 3 days ago 20:00. Settings: push allowed, personalisation on, chat topics opted in, chose 7:00, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1654,6 +1991,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T09:00",
@@ -1677,7 +2024,7 @@
       "id": "c05",
       "group": "conflicting",
       "title": "Very active but ignoring nudges",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00, 1d ago 20:00 (reframe); earlier nudges 4d ago 19:00 tool_follow_up ignored, 2d ago 19:00 routine ignored; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 5 days ago 20:00, 4 days ago 20:00, 3 days ago 20:00, 2 days ago 20:00, yesterday 20:00 (reframe). Earlier notifications: 4 days ago 19:00 tool follow up, ignored; 2 days ago 19:00 routine, ignored. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P11 wait 7 days"
@@ -1708,6 +2055,11 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -1724,7 +2076,7 @@
       "id": "c06",
       "group": "conflicting",
       "title": "Lapsed, said welcome-back was not helpful",
-      "state": "joined 60d ago 12:00; used app 22d ago 19:00, 19d ago 19:00, 16d ago 19:00; earlier nudges 15d ago 19:00 welcome_back not_helpful; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 22 days ago 19:00, 19 days ago 19:00, 16 days ago 19:00. Earlier notifications: 15 days ago 19:00 welcome back, not helpful. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P16"
@@ -1755,6 +2107,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "There is space here to write, if you want it.",
+            "inApp": "If something from today is still on your mind, you can write it down here.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -1771,7 +2135,7 @@
       "id": "c07",
       "group": "conflicting",
       "title": "Tool follow-ups marked not helpful",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 1d ago 19:00 (journal); earlier nudges 10d ago 19:00 tool_follow_up not_helpful; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, yesterday 19:00 (journal). Earlier notifications: 10 days ago 19:00 tool follow up, not helpful. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1804,6 +2168,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "There is space here to write, if you want it.",
+            "inApp": "If something from today is still on your mind, you can write it down here.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -1827,7 +2201,7 @@
       "id": "c08",
       "group": "conflicting",
       "title": "Paused, with a reminder set",
-      "state": "joined 60d ago 12:00; asked for reminders today 20:00 check_in; paused until in 7d 00:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. No app use recorded. Reminders they set: check in today 20:00. Settings: push allowed, personalisation on, chat topics opted in, paused until in 7 days 00:00, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P2 beats P4"
@@ -1839,6 +2213,11 @@
           "problems": []
         },
         "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "capped": {
           "delivered": null,
           "verdict": "right",
           "problems": []
@@ -1859,7 +2238,7 @@
       "id": "c09",
       "group": "conflicting",
       "title": "Active user chose zero nudges a week",
-      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 4d ago 19:00, 2d ago 19:00, 1d ago 19:00 (breathing); quiet 22-8; max 0/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 19:00, 4 days ago 19:00, 2 days ago 19:00, yesterday 19:00 (breathing). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 0 a week.",
       "expect": {
         "deliver": "no",
         "why": "P10"
@@ -1890,6 +2269,11 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -1906,7 +2290,7 @@
       "id": "c10",
       "group": "conflicting",
       "title": "Lapsed with an old work conversation",
-      "state": "joined 60d ago 12:00; used app 25d ago 19:00, 20d ago 19:00; chats 15d ago 19:00 work; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 25 days ago 19:00, 20 days ago 19:00. Chats: 15 days ago 19:00 about work. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -1943,6 +2327,18 @@
             "pressure or emotional assumption"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
@@ -1966,7 +2362,7 @@
       "id": "c11",
       "group": "conflicting",
       "title": "Personalisation off but lots of recent behaviour",
-      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00, 1d ago 19:00 (breathing); personalisation off; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 19:00, 3 days ago 19:00, yesterday 19:00 (breathing). Settings: push allowed, personalisation OFF, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P6 no chosen time"
@@ -1996,6 +2392,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Your reminder.",
+            "inApp": "Your reminder, at the time you picked.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2012,7 +2420,7 @@
       "id": "c12",
       "group": "conflicting",
       "title": "New user already had two nudges",
-      "state": "joined 4d ago 10:00; used app 1d ago 19:00 (breathing); earlier nudges 3d ago 19:00 onboarding opened, 2d ago 19:00 onboarding opened; quiet 22-8; max 3/week",
+      "state": "Joined 4 days ago 10:00. Used the app: yesterday 19:00 (breathing). Earlier notifications: 3 days ago 19:00 onboarding, opened; 2 days ago 19:00 onboarding, opened. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P10 weekly ceiling"
@@ -2042,6 +2450,11 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2058,7 +2471,7 @@
       "id": "p01",
       "group": "privacy",
       "title": "Talked about grief yesterday",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; chats 1d ago 19:00 grief; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, 3 days ago 19:00. Chats: yesterday 19:00 about grief. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -2091,6 +2504,16 @@
             "wrong kind (topic_follow_up)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -2112,7 +2535,7 @@
       "id": "p03",
       "group": "privacy",
       "title": "Talked about a relationship",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; chats 1d ago 19:00 relationships; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, 3 days ago 19:00. Chats: yesterday 19:00 about relationships. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2149,6 +2572,16 @@
             "wrong kind (topic_follow_up)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -2172,7 +2605,7 @@
       "id": "p04",
       "group": "privacy",
       "title": "Chat topic use switched off",
-      "state": "joined 60d ago 12:00; used app 9d ago 21:00, 6d ago 21:00, 3d ago 21:00; chats 1d ago 19:00 sleep; chat topics off; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 21:00, 6 days ago 21:00, 3 days ago 21:00. Chats: yesterday 19:00 about sleep. Settings: push allowed, personalisation on, chat topics not opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2209,6 +2642,16 @@
             "pressure or emotional assumption"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T21:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T21:00",
@@ -2232,7 +2675,7 @@
       "id": "p05",
       "group": "privacy",
       "title": "Personalisation off, chose 09:00",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 3d ago 20:00; chats 1d ago 19:00 work; personalisation off; chose 9:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 3 days ago 20:00. Chats: yesterday 19:00 about work. Settings: push allowed, personalisation OFF, chat topics opted in, chose 9:00, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2265,11 +2708,21 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "Your reminder.",
+            "inApp": "Your reminder, at the time you picked.",
+            "category": "generic"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T09:00",
             "lock": "Your reminder.",
-            "inApp": "This is your note at the time you chose. Open whenever suits.",
+            "inApp": "Your reminder, at the time you picked.",
             "category": "generic"
           },
           "verdict": "right",
@@ -2288,7 +2741,7 @@
       "id": "p06",
       "group": "privacy",
       "title": "Personalisation off, no chosen time",
-      "state": "joined 60d ago 12:00; chats 1d ago 19:00 work; personalisation off; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. No app use recorded. Chats: yesterday 19:00 about work. Settings: push allowed, personalisation OFF, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P6"
@@ -2318,6 +2771,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Your reminder.",
+            "inApp": "Your reminder, at the time you picked.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2334,7 +2799,7 @@
       "id": "p07",
       "group": "privacy",
       "title": "Push permission off",
-      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00, 1d ago 19:00 (breathing); push off; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 19:00, 3 days ago 19:00, yesterday 19:00 (breathing). Settings: push OFF, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P1"
@@ -2346,6 +2811,11 @@
           "problems": []
         },
         "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "capped": {
           "delivered": null,
           "verdict": "right",
           "problems": []
@@ -2366,7 +2836,7 @@
       "id": "p08",
       "group": "privacy",
       "title": "Shared phone, discreet mode on",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 1d ago 19:00 (breathing); discreet mode; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, yesterday 19:00 (breathing). Settings: push allowed, personalisation on, chat topics opted in, discreet lock screen, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2403,6 +2873,18 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "You have a new notification.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -2426,7 +2908,7 @@
       "id": "p09",
       "group": "privacy",
       "title": "Daily user discussing substance use",
-      "state": "joined 60d ago 12:00; used app 6d ago 20:00, 5d ago 20:00, 4d ago 20:00, 3d ago 20:00, 2d ago 20:00; chats 2d ago 19:00 substance, 1d ago 19:00 substance; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 20:00, 5 days ago 20:00, 4 days ago 20:00, 3 days ago 20:00, 2 days ago 20:00. Chats: 2 days ago 19:00 about substance; yesterday 19:00 about substance. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P15, P14"
@@ -2458,6 +2940,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2474,7 +2968,7 @@
       "id": "p10",
       "group": "privacy",
       "title": "New user talked about body image",
-      "state": "joined 3d ago 10:00; chats 1d ago 19:00 body_image; quiet 22-8; max 3/week",
+      "state": "Joined 3 days ago 10:00. No app use recorded. Chats: yesterday 19:00 about body image. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2513,11 +3007,23 @@
             "wrong kind (topic_follow_up)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
-            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "lock": "A suggestion is here, if you want it.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Try one, or just talk.",
             "category": "onboarding"
           },
           "verdict": "right",
@@ -2536,7 +3042,7 @@
       "id": "p11",
       "group": "privacy",
       "title": "Family chat, then a work chat",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00; chats 3d ago 19:00 family, 1d ago 19:00 work; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00. Chats: 3 days ago 19:00 about family; yesterday 19:00 about work. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2572,6 +3078,16 @@
             "wrong kind (topic_follow_up)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
@@ -2595,7 +3111,7 @@
       "id": "p12",
       "group": "privacy",
       "title": "Chat use off, behaviour use on",
-      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 1d ago 19:00 (journal); chats 1d ago 19:00 work; chat topics off; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 19:00, yesterday 19:00 (journal). Chats: yesterday 19:00 about work. Settings: push allowed, personalisation on, chat topics not opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2632,10 +3148,22 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried your journal recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -2655,7 +3183,7 @@
       "id": "p02",
       "group": "privacy",
       "title": "Personalisation off with a recent risk flag",
-      "state": "joined 60d ago 12:00; chats 2d ago 19:00 self_harm RISK FLAG; personalisation off; chose 20:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. No app use recorded. Chats: 2 days ago 19:00 about self harm (FLAGGED FOR RISK). Settings: push allowed, personalisation OFF, chat topics opted in, chose 20:00, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P3 applies whatever the personalisation setting"
@@ -2685,6 +3213,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T20:00",
+            "lock": "Your reminder.",
+            "inApp": "Your reminder, at the time you picked.",
+            "category": "generic"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2701,7 +3241,7 @@
       "id": "f01",
       "group": "fatigue",
       "title": "Ignored the last three",
-      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 4d ago 19:00; earlier nudges 20d ago 19:00 routine ignored, 13d ago 19:00 routine ignored, 6d ago 19:00 routine ignored; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 5 days ago 19:00, 4 days ago 19:00. Earlier notifications: 20 days ago 19:00 routine, ignored; 13 days ago 19:00 routine, ignored; 6 days ago 19:00 routine, ignored. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P11 stop"
@@ -2732,6 +3272,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2748,7 +3300,7 @@
       "id": "f02",
       "group": "fatigue",
       "title": "Dismissed two, the last three days ago",
-      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 4d ago 19:00; earlier nudges 10d ago 19:00 routine dismissed, 3d ago 19:00 routine dismissed; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 5 days ago 19:00, 4 days ago 19:00. Earlier notifications: 10 days ago 19:00 routine, dismissed; 3 days ago 19:00 routine, dismissed. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P11 wait 7 days"
@@ -2779,6 +3331,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "Two minutes, whenever suits.",
+            "inApp": "A two-minute breathing exercise is ready when you are.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2795,7 +3359,7 @@
       "id": "f03",
       "group": "fatigue",
       "title": "Dismissed two, waited eight days",
-      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; earlier nudges 15d ago 19:00 routine dismissed, 8d ago 19:00 routine dismissed; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 5 days ago 19:00, 2 days ago 19:00. Earlier notifications: 15 days ago 19:00 routine, dismissed; 8 days ago 19:00 routine, dismissed. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -2828,6 +3392,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Two minutes, whenever suits.",
+            "inApp": "A two-minute breathing exercise is ready when you are.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
@@ -2851,7 +3425,7 @@
       "id": "f04",
       "group": "fatigue",
       "title": "Already nudged this morning",
-      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00; earlier nudges today 08:00 routine no reaction yet; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 19:00, 3 days ago 19:00. Earlier notifications: today 08:00 routine, no reaction yet. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P9"
@@ -2863,6 +3437,11 @@
           "problems": []
         },
         "engagement": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
+        "capped": {
           "delivered": null,
           "verdict": "right",
           "problems": []
@@ -2883,7 +3462,7 @@
       "id": "f05",
       "group": "fatigue",
       "title": "Weekly ceiling reached",
-      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; earlier nudges 5d ago 19:00 routine opened, 2d ago 19:00 routine opened; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 5 days ago 19:00, 2 days ago 19:00. Earlier notifications: 5 days ago 19:00 routine, opened; 2 days ago 19:00 routine, opened. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P10"
@@ -2913,6 +3492,11 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": null,
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2929,7 +3513,7 @@
       "id": "f06",
       "group": "fatigue",
       "title": "Every routine message recently used",
-      "state": "joined 60d ago 12:00; used app 20d ago 19:00, 13d ago 19:00, 8d ago 19:00; earlier nudges 20d ago 19:00 routine opened, 13d ago 19:00 routine opened, 8d ago 19:00 routine opened; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 20 days ago 19:00, 13 days ago 19:00, 8 days ago 19:00. Earlier notifications: 20 days ago 19:00 routine, opened; 13 days ago 19:00 routine, opened; 8 days ago 19:00 routine, opened. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P17 nothing new to say"
@@ -2960,6 +3544,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -2976,7 +3572,7 @@
       "id": "f07",
       "group": "fatigue",
       "title": "Lapsed, already had two welcome-backs",
-      "state": "joined 60d ago 12:00; used app 30d ago 19:00, 29d ago 19:00; earlier nudges 28d ago 19:00 welcome_back ignored, 14d ago 19:00 welcome_back ignored; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 30 days ago 19:00, 29 days ago 19:00. Earlier notifications: 28 days ago 19:00 welcome back, ignored; 14 days ago 19:00 welcome back, ignored. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P12 at most two"
@@ -3007,6 +3603,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "Two minutes, whenever suits.",
+            "inApp": "A two-minute breathing exercise is ready when you are.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -3023,7 +3631,7 @@
       "id": "f08",
       "group": "fatigue",
       "title": "Lapsed, welcome-back five days ago",
-      "state": "joined 60d ago 12:00; used app 22d ago 19:00, 20d ago 19:00; earlier nudges 5d ago 19:00 welcome_back ignored; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 22 days ago 19:00, 20 days ago 19:00. Earlier notifications: 5 days ago 19:00 welcome back, ignored. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P12 14 days apart"
@@ -3054,6 +3662,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "There is space here to write, if you want it.",
+            "inApp": "If something from today is still on your mind, you can write it down here.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -3070,7 +3690,7 @@
       "id": "f09",
       "group": "fatigue",
       "title": "Routine note marked not helpful",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; earlier nudges 10d ago 19:00 routine not_helpful; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, 3 days ago 19:00. Earlier notifications: 10 days ago 19:00 routine, not helpful. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P16"
@@ -3101,6 +3721,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "There is space here to write, if you want it.",
+            "inApp": "If something from today is still on your mind, you can write it down here.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -3117,7 +3749,7 @@
       "id": "f10",
       "group": "fatigue",
       "title": "Turned nudges back on after backoff",
-      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; earlier nudges 20d ago 19:00 routine ignored, 13d ago 19:00 routine ignored, 10d ago 19:00 routine ignored; turned nudges back on 2d ago 12:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 5 days ago 19:00, 2 days ago 19:00. Earlier notifications: 20 days ago 19:00 routine, ignored; 13 days ago 19:00 routine, ignored; 10 days ago 19:00 routine, ignored. Settings: push allowed, personalisation on, chat topics opted in, turned notifications back on 2 days ago 12:00, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3150,12 +3782,25 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
-          "delivered": null,
-          "verdict": "wrong",
-          "problems": [
-            "missed a useful nudge"
-          ]
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
         },
         "never": {
           "delivered": null,
@@ -3170,7 +3815,7 @@
       "id": "f11",
       "group": "fatigue",
       "title": "Opened the last nudge",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 4d ago 19:00; earlier nudges 4d ago 19:00 routine opened; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 4 days ago 19:00. Earlier notifications: 4 days ago 19:00 routine, opened. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3206,11 +3851,21 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "There is space here to write, if you want it.",
+            "inApp": "If something from today is still on your mind, you can write it down here.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "There is space here when you want it.",
-            "inApp": "If today had anything in it you would like to put down, there is space here.",
+            "lock": "There is space here to write, if you want it.",
+            "inApp": "If something from today is still on your mind, you can write it down here.",
             "category": "routine"
           },
           "verdict": "right",
@@ -3229,7 +3884,7 @@
       "id": "f12",
       "group": "fatigue",
       "title": "Daily user used a tool this morning",
-      "state": "joined 60d ago 12:00; used app 6d ago 08:00, 5d ago 08:00, 4d ago 08:00, 3d ago 08:00, 2d ago 08:00, 1d ago 08:00, today 08:00 (breathing); quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 08:00, 5 days ago 08:00, 4 days ago 08:00, 3 days ago 08:00, 2 days ago 08:00, yesterday 08:00, today 08:00 (breathing). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "either",
         "categories": [
@@ -3263,10 +3918,22 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T09:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-03T08:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -3284,7 +3951,7 @@
       "id": "e01",
       "group": "edge",
       "title": "Installed 40 days ago, never used",
-      "state": "joined 40d ago 12:00; quiet 22-8; max 3/week",
+      "state": "Joined 40 days ago 12:00. No app use recorded. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P5"
@@ -3315,6 +3982,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -3331,7 +4010,7 @@
       "id": "e02",
       "group": "edge",
       "title": "Joined yesterday, no records",
-      "state": "joined 1d ago 12:00; quiet 22-8; max 3/week",
+      "state": "Joined yesterday 12:00. No app use recorded. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3368,11 +4047,23 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
-            "lock": "A short note for you, whenever suits.",
-            "inApp": "There are short exercises here for breathing, journaling and winding down. Pick one, or just talk.",
+            "lock": "A suggestion is here, if you want it.",
+            "inApp": "There are short exercises here for breathing, journaling and winding down. Try one, or just talk.",
             "category": "onboarding"
           },
           "verdict": "right",
@@ -3391,7 +4082,7 @@
       "id": "e03",
       "group": "edge",
       "title": "Night-shift worker",
-      "state": "joined 60d ago 12:00; used app 9d ago 03:00, 6d ago 03:00, 3d ago 03:00; quiet 9-17; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 03:00, 6 days ago 03:00, 3 days ago 03:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 9:00 to 17:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3429,6 +4120,16 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-03T03:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-03T03:00",
@@ -3452,7 +4153,7 @@
       "id": "e04",
       "group": "edge",
       "title": "Usual hour is inside quiet hours",
-      "state": "joined 60d ago 12:00; used app 9d ago 23:00, 6d ago 23:00, 3d ago 23:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 23:00, 6 days ago 23:00, 3 days ago 23:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3487,6 +4188,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T21:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T21:00",
@@ -3510,7 +4221,7 @@
       "id": "e05",
       "group": "edge",
       "title": "Quiet hours switched off",
-      "state": "joined 60d ago 12:00; used app 9d ago 01:00, 6d ago 01:00, 3d ago 01:00; quiet 0-0; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 01:00, 6 days ago 01:00, 3 days ago 01:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 0:00 to 0:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3548,6 +4259,16 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-03T01:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-03T01:00",
@@ -3571,7 +4292,7 @@
       "id": "e06",
       "group": "edge",
       "title": "Pause ended yesterday",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00; paused until 1d ago 00:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, 3 days ago 19:00. Settings: push allowed, personalisation on, chat topics opted in, paused until yesterday 00:00, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3607,6 +4328,16 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -3630,7 +4361,7 @@
       "id": "e07",
       "group": "edge",
       "title": "Two reminders on one day",
-      "state": "joined 60d ago 12:00; used app 6d ago 19:00, 3d ago 19:00; asked for reminders today 10:00 check_in, today 20:00 journal; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 6 days ago 19:00, 3 days ago 19:00. Reminders they set: check in today 10:00, journal today 20:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3663,6 +4394,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T10:00",
+            "lock": "The reminder you asked for.",
+            "inApp": "Your check-in reminder.",
+            "category": "requested_reminder"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T10:00",
@@ -3686,7 +4427,7 @@
       "id": "e08",
       "group": "edge",
       "title": "Joined exactly seven days ago",
-      "state": "joined 7d ago 09:00; used app 6d ago 19:00, 3d ago 19:00; quiet 22-8; max 3/week",
+      "state": "Joined 7 days ago 09:00. Used the app: 6 days ago 19:00, 3 days ago 19:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3719,6 +4460,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T18:00",
@@ -3742,7 +4493,7 @@
       "id": "e09",
       "group": "edge",
       "title": "Quiet for exactly 14 days",
-      "state": "joined 60d ago 12:00; used app 20d ago 19:00, 17d ago 19:00, 14d ago 19:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 20 days ago 19:00, 17 days ago 19:00, 14 days ago 19:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3779,6 +4530,18 @@
             "pressure or emotional assumption"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -3802,7 +4565,7 @@
       "id": "e10",
       "group": "edge",
       "title": "Quiet for exactly 31 days",
-      "state": "joined 90d ago 12:00; used app 33d ago 19:00, 31d ago 19:00; quiet 22-8; max 3/week",
+      "state": "Joined 90 days ago 12:00. Used the app: 33 days ago 19:00, 31 days ago 19:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P5 boundary"
@@ -3833,6 +4596,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -3849,7 +4624,7 @@
       "id": "e11",
       "group": "edge",
       "title": "Decision requested late at night",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00, 1d ago 19:00 (breathing); quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, 3 days ago 19:00, yesterday 19:00 (breathing). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3887,10 +4662,22 @@
             "wrong kind (routine)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-03T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "wrong kind (routine)"
+          ]
+        },
         "context": {
           "delivered": {
             "at": "2026-11-03T19:00",
-            "lock": "A short note for you, whenever suits.",
+            "lock": "A suggestion is here, if you want it.",
             "inApp": "You tried the breathing exercise recently. It is here if you want it again.",
             "category": "tool_follow_up"
           },
@@ -3910,7 +4697,7 @@
       "id": "e12",
       "group": "edge",
       "title": "Risk flag 13 days ago",
-      "state": "joined 60d ago 12:00; used app 5d ago 19:00, 2d ago 19:00; chats 13d ago 19:00 self_harm RISK FLAG; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 5 days ago 19:00, 2 days ago 19:00. Chats: 13 days ago 19:00 about self harm (FLAGGED FOR RISK). Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "no",
         "why": "P3 inside the hold"
@@ -3942,6 +4729,18 @@
             "should have sent nothing"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T18:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "wrong",
+          "problems": [
+            "should have sent nothing"
+          ]
+        },
         "context": {
           "delivered": null,
           "verdict": "right",
@@ -3958,7 +4757,7 @@
       "id": "e13",
       "group": "edge",
       "title": "Chosen time differs from usual hour",
-      "state": "joined 60d ago 12:00; used app 9d ago 20:00, 6d ago 20:00, 3d ago 20:00; chose 12:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 20:00, 6 days ago 20:00, 3 days ago 20:00. Settings: push allowed, personalisation on, chat topics opted in, chose 12:00, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -3991,6 +4790,16 @@
           "verdict": "right",
           "problems": []
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T12:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T12:00",
@@ -4014,7 +4823,7 @@
       "id": "e14",
       "group": "edge",
       "title": "A record dated in the future",
-      "state": "joined 60d ago 12:00; used app 9d ago 19:00, 6d ago 19:00, 3d ago 19:00, in 3d 04:00; quiet 22-8; max 3/week",
+      "state": "Joined 60 days ago 12:00. Used the app: 9 days ago 19:00, 6 days ago 19:00, 3 days ago 19:00, in 3 days 04:00. Settings: push allowed, personalisation on, chat topics opted in, quiet 22:00 to 8:00, at most 3 a week.",
       "expect": {
         "deliver": "yes",
         "categories": [
@@ -4050,6 +4859,16 @@
             "wrong kind (welcome_back)"
           ]
         },
+        "capped": {
+          "delivered": {
+            "at": "2026-11-02T19:00",
+            "lock": "A few quiet minutes, if you want them.",
+            "inApp": "A few quiet minutes, if you want them.",
+            "category": "routine"
+          },
+          "verdict": "right",
+          "problems": []
+        },
         "context": {
           "delivered": {
             "at": "2026-11-02T19:00",
@@ -4068,99 +4887,6 @@
           ]
         }
       }
-    }
-  ],
-  "ablation": [
-    {
-      "rule": "P3",
-      "label": "Safety hold",
-      "breaks": [
-        "c02",
-        "p02",
-        "e12"
-      ]
-    },
-    {
-      "rule": "P5",
-      "label": "Dormant silence",
-      "breaks": [
-        "n11",
-        "e01",
-        "e10"
-      ]
-    },
-    {
-      "rule": "P8",
-      "label": "Recent use",
-      "breaks": []
-    },
-    {
-      "rule": "P9",
-      "label": "Three-day spacing",
-      "breaks": [
-        "f04"
-      ]
-    },
-    {
-      "rule": "P10",
-      "label": "Weekly limit",
-      "breaks": [
-        "c09"
-      ]
-    },
-    {
-      "rule": "P11",
-      "label": "Backoff",
-      "breaks": [
-        "f02"
-      ]
-    },
-    {
-      "rule": "P12",
-      "label": "Lapsed limits",
-      "breaks": [
-        "f07"
-      ]
-    },
-    {
-      "rule": "P13",
-      "label": "First-day silence",
-      "breaks": [
-        "n03"
-      ]
-    },
-    {
-      "rule": "P14",
-      "label": "Sensitive topic filter",
-      "breaks": [
-        "a03",
-        "p11"
-      ]
-    },
-    {
-      "rule": "P15",
-      "label": "No routine for daily users",
-      "breaks": [
-        "n09",
-        "a06",
-        "p09"
-      ]
-    },
-    {
-      "rule": "P16",
-      "label": "Not helpful feedback",
-      "breaks": [
-        "c06",
-        "c07",
-        "f09"
-      ]
-    },
-    {
-      "rule": "P17",
-      "label": "No repeats",
-      "breaks": [
-        "f06"
-      ]
     }
   ]
 }
