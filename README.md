@@ -1,6 +1,8 @@
 # NudgeLab
 
-NudgeLab is a working prototype for **Problem 2, Personalised Nudges**, in Wysa's Product & Insights Internship brief. It decides whether a synthetic wellbeing-app user should receive a notification now, later, or at all. The simulator shows what the person sees and why the policy made its decision.
+NudgeLab is an independent product research project about when a wellbeing app should send a notification or stay quiet. The simulator shows what a synthetic user would see and why the policy chose to send, postpone or suppress it.
+
+The project was developed in response to **Problem 2, Personalised Nudges**, in Wysa's Product & Insights Internship assessment. It has no affiliation with Wysa.
 
 [Two-page case study](docs/CASE_STUDY.pdf) · [Two-minute walkthrough](docs/DEMO_SCRIPT.md) · [AI disclosure](docs/AI_USAGE.md)
 
@@ -33,4 +35,4 @@ npm run test:e2e
 
 The browser suite needs Chrome or Edge. Set `BROWSER_CHANNEL=msedge` to use Edge. The repository includes a [Render Blueprint](render.yaml) for a Docker web service. Connect the GitHub repository in Render and select the Blueprint. The Docker image listens on `PORT` (default `8787`) and exposes `/api/health`.
 
-NudgeLab uses synthetic data and simulated delivery. It is independent work and has no affiliation with Wysa.
+NudgeLab uses synthetic data and simulated delivery.
