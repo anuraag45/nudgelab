@@ -11,15 +11,15 @@ Desk research only, done on 26 December 2026. **No users were interviewed or sur
 | Activity suggestions raised step counts, and the effect shrank over a six-week study (walking suggestions: 107% more steps in the following 30 minutes at the start, 24% on average). | [Klasnja et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6401341/) | 44 adults, physical activity rather than mental health. |
 | Delivering phone notifications in three daily batches improved self-reported stress and attention. Turning them off completely raised anxiety. | [Authors' summary of Fitz et al., 2019](https://communities.springernature.com/posts/batching-notifications-can-improve-attention-well-being-and-productivity) | All phone notifications over two weeks, not one app's. |
 | Across 93 mental health apps, median 30-day retention was 3.3%. | [Baumel et al., JMIR, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6785720/) | Panel data from 2017 to 2018, Android only. |
-| AI companion apps often answer a goodbye with guilt or fear of missing out. These lines raised engagement in experiments and also raised perceived manipulation and intent to leave. | [De Freitas et al., preprint, 2025](https://arxiv.org/abs/2508.19258) | Not peer reviewed. About farewells, not notifications. |
+| AI companion apps often answer a goodbye with guilt or fear of missing out. These lines raised engagement in experiments and also raised perceived manipulation and intent to leave. | [De Freitas et al., preprint, 2025](https://arxiv.org/abs/2508.19258) | Read as a preprint. About farewells, not notifications. |
 | Apple says push notifications must not be required for an app to work and should not carry sensitive personal information. | [App Review Guideline 4.5.4](https://developer.apple.com/app-store/review/guidelines/) | |
 | On Android 13 and later, notifications are off for new installs until the person grants permission. | [Android developer docs](https://developer.android.com/develop/ui/views/notifications/notification-permission) | |
 
 ## Wysa, from public material
 
-- The [privacy policy](https://legal.wysa.io/) says the app stores reminder and notification choices and times, detects themes, feelings and mood in conversations, keeps memory of past context, runs classifiers for signs of risk, and offers a weekly report. Institutions receive usage reports only as totals for groups larger than 10.
+- The [privacy policy](https://legal.wysa.io/) says the app stores reminder and notification choices and times, detects themes, feelings and mood in conversations, keeps memory of past context, runs classifiers for signs of risk, and offers a weekly report. Institutions receive usage reports only as totals for groups larger than 10, except in services where an institution's clinicians support the person directly.
 - The [App Store listing](https://apps.apple.com/us/app/wysa-mental-wellbeing-ai/id1166585565) describes anonymous use and self-help techniques drawn from CBT and DBT.
-- I found no public description of how Wysa chooses when to notify. Nothing in NudgeLab should be read as a claim about Wysa's current behaviour.
+- The research found no public description of how Wysa chooses when to notify. Nothing in NudgeLab should be read as a claim about Wysa's current behaviour.
 
 So the signals NudgeLab assumes (activity, topic tags, a risk flag, reminder settings) plausibly exist already. That is an inference to confirm with the team.
 

@@ -26,6 +26,20 @@ MoSCoW table is in `PRD.md`. The reasoning:
 - **Could** items need real data (bandit) or new consent (sensors).
 - **Will not** items either predict emotion from text or manufacture pressure.
 
+## Review pass, read as a hiring manager
+
+| Weakness | Outcome |
+|---|---|
+| The brief asks what a nudge says and when it arrives; the case study showed neither | Added, with examples |
+| One chat could be followed up twice | Fixed |
+| Safety hold could lapse into a welcome-back for someone who never returned | Fixed, still needs clinical review |
+| Decision log numbers jumped around | Fixed |
+| A weekly-limit setting above 2 did nothing | Fixed |
+| Evaluation is circular | Left; needs other people's labels |
+| No user has seen it | Left; interview guide is ready |
+| Message bank too small for real use | Left; needs reviewed copy |
+| No hosted demo yet | Left; needs the owner's hosting account |
+
 ## Open questions for the team
 
 1. Should a safety hold also pause reminders the person set themselves?

@@ -27,5 +27,13 @@ Drafts. Edit them into your own words and keep only claims you can defend in an 
 1. Label a sample of `eval/labelling-sheet.csv` without looking at the answers. Note disagreements.
 2. Open each source in `USER_RESEARCH.md`.
 3. Click through the live demo on your phone.
-4. Fill in the last section of `AI_USAGE.md`.
+4. Fill in the last section of `AI_USAGE.md`, replace "to be completed before submission" at the end of `CASE_STUDY.md`, and run `npm run pdf`.
 5. Be ready to answer: why these thresholds, why does f10 fail, why should a safety hold override a requested reminder, and what would make you kill the feature?
+
+## Putting the demo online
+
+1. Create a GitHub repository and push this folder to it.
+2. In Render, choose New, then Blueprint, and pick the repository. It reads `render.yaml`.
+3. Open the URL it gives you and check the Simulator and Evaluation pages. A free instance sleeps when idle, so open it shortly before anyone reviews it.
+
+The container has not been built locally, because Docker was not running. The same files were run without `node_modules` and served correctly.

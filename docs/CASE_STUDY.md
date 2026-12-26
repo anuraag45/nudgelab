@@ -1,36 +1,55 @@
 # NudgeLab: deciding when a wellbeing app should stay quiet
 
-Independent product research on Problem 2, Personalised Nudges. Not affiliated with Wysa. Synthetic data only. Not clinically validated.
+Anuraag Sharma. Independent product research on Problem 2, Personalised Nudges. Not affiliated with Wysa. Synthetic data only. Not clinically validated.
 
 ## The problem
 
-A nudge can bring someone back to support when it would help. It can also interrupt, show a bystander that they use a mental health app, or sound disappointed in them. Opens are an unreliable guide: in a trial of an alcohol-reduction app, a notification made opening in the next hour [3.5 times as likely](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337295/), while time to disengagement did not differ between notification policies.
+A nudge can bring someone back to support when it would help. It can also interrupt, show a bystander that they use a mental health app, or sound disappointed in them. Opens are a poor guide. In a [trial of an alcohol-reduction app](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337295/), a notification made opening in the next hour 3.5 times as likely, while time to disengagement did not differ between notification policies.
 
-So the question I set was not "what should we send?" but "should this person hear from us now?"
+The product question is therefore "should this person hear from us now?" Every answer is **send, postpone or suppress**, from ordered rules that can be read aloud.
 
-## The design
+## Signals
 
-Every decision is **send, postpone or suppress**, made by ordered rules that can be read aloud.
+**Used:** when the app was opened and which exercise was tried; topic tags from chats (with separate consent); the risk flag (only to stop messages); reactions to earlier nudges; the person's settings.
 
-- **Consent first.** No permission, no message. Personalisation and chat-topic use are separate switches.
-- **Safety stops everything.** A conversation flagged for risk pauses automated nudges, including reminders the person asked for.
-- **Neutral lock screen.** Detail appears after unlock. Only sleep, work and study can be named, and not in a week when something sensitive came up.
-- **Silence is earned by signals.** Daily users get only specific follow-ups. Two unopened nudges mean a week's wait, three mean stop and ask inside the app. After 30 days away, nothing, with no goodbye message.
+**Left alone:** message text, mood scores, location, sensors, demographics, anything from an employer.
+
+## What a nudge says
+
+The lock screen never names a topic or mood. Detail appears after unlock.
+
+| Situation | Lock screen | After unlock |
+|---|---|---|
+| Talked about work | A short note for you, whenever suits. | You mentioned work recently. If it is still on your mind, there is a short exercise for it. |
+| Tried breathing | A short note for you, whenever suits. | You tried the breathing exercise recently. It is here if you want it again. |
+| Talked about family | A few quiet minutes, if you want them. | A few quiet minutes, if you want them. |
+| Away for two weeks | No catching up needed. | No catching up needed. The exercises are here whenever they are useful. |
+
+Only sleep, work and study are ever named, and none of them in a week when something sensitive came up. There is no guilt, streak or claim about how someone feels.
+
+## When it arrives, and when it does not
+
+- At the hour the person chose, else their usual hour of use, else 18:00. Never in quiet hours, unless they set a reminder for that time.
+- At least 3 days apart and at most 2 a week. One follow-up per chat or exercise. No message repeated within 21 days.
+- Two unopened: wait a week. Three: stop, and ask inside the app. "Not helpful" switches that kind off for 30 days.
+- A conversation flagged for risk stops all automated messages for at least 14 days, and until the person comes back on their own.
+
+## Daily users and people who went quiet
 
 | Person | What happens |
 |---|---|
 | New | Nothing on day one, then a follow-up to what they tried |
-| Daily | Usually nothing |
-| Occasional | At most two a week, at their usual hour |
-| Drifted away | One "no catching up needed", one more two weeks later, then silence |
-| Keeps dismissing | Longer gap, then stop |
+| Daily | Nothing unless there is something specific; no habit reminder |
+| Occasional | A follow-up or a short neutral note, at their usual hour |
+| Quiet for 14 to 30 days | One "no catching up needed", at most one more two weeks later |
+| Quiet for over 30 days | Nothing, and no goodbye message |
 | Personalisation off | A neutral note at the time they chose, or nothing |
 
-## What I built
+## The prototype
 
-A React and TypeScript web app over a small Node server. You pick one of eight synthetic people, drag the time across a day, change their settings, add something they just did, or dismiss a nudge, and see the decision and every rule behind it. It compares three approaches side by side, over one moment and over 14 days. No paid API, database or model.
+A React and TypeScript web app over a small Node server. Pick one of eight synthetic people, drag the time across a day, change their consent, add something they just did, or dismiss a nudge, and see the decision with every rule behind it. It compares three approaches side by side, at one moment and over 14 days. No paid API, database or language model.
 
-## Evaluation
+## Offline evaluation
 
 73 synthetic moments, scored against a rubric committed before the engine was written.
 
@@ -39,23 +58,29 @@ A React and TypeScript web app over a small Node server. You pick one of eight s
 | Stayed quiet when it should (27) | 4 | 4 | 27 |
 | Inappropriate, of those sent | 33% | 74% | 0% |
 | Useful nudges missed (38) | 0 | 0 | 1 |
-| Nudges per person per week | 7.0 | 7.0 | 0.6 to 1.2 |
+| Nudges per person per week | 7.0 | 7.0 | 0.5 to 1.2 |
 
-Read this carefully. I wrote the policy, the labels and the two comparisons, so 72 of 73 passing shows the code does what the spec says, not that the spec is right. A product that never sends anything passes 35.
+**This is weaker than it looks.** One author wrote the policy, the labels and both comparison approaches. 72 of 73 passing shows the code does what the spec says, not that the spec is right. A product that never sends anything passes 35.
 
-The one failure is instructive. Someone turns nudges back on and still hears nothing, because every suitable message was used recently. The copy bank is too small for the no-repeat rule. I left it failing.
+The one failure: someone turns nudges back on and still hears nothing, because every suitable message was used recently. The message bank is too small for the no-repeat rule. It is left failing.
 
-## How I would find out if it helps
+## Helping or annoying?
 
-A three-arm experiment with a no-nudge holdout. The primary measure is weeks with a session the person rates helpful, however that session started, so moving people from one door to another does not count. Guardrails: permission revoked, dismissals, "felt intrusive", and zero sends during a safety hold. About 3,564 people per arm to detect 20% to 23%, with a placeholder baseline.
+A three-arm experiment with a holdout that gets no unsolicited nudges. The primary measure is weeks with a session the person rates helpful, however it started, so moving people from one entry point to another does not count. Guardrails: permission revoked, dismissals, "felt intrusive", and zero sends during a safety hold. About 3,564 people per arm would detect a rise from 20% to 23% (the 20% baseline is a placeholder).
 
-## What I would do next
+## Assumptions to check
 
-1. Ask two people and a clinician to label the scenarios blind, and publish where they disagree with me.
-2. Interview five to eight app users about lock screens and follow-ups. None have been interviewed yet.
-3. Have the safety hold, topic list and copy reviewed clinically.
-4. Confirm with engineering which signals already exist, then run stage 0 internally.
+- Activity events, topic tags and a risk flag can be read by a notification service. Wysa's privacy policy suggests they exist; engineering must confirm, and the flag's reliability needs clinical data.
+- Spacing, caps, segment boundaries and the 14-day hold are guesses.
+- Naming work, sleep or study after unlock feels helpful rather than watchful.
+- Users are adults, read English, and can be reached by push.
 
-## AI use
+## Next
 
-An AI agent (Kiro with Claude) did the research, code and drafting from my brief. The repository records what was checked, corrected and rejected.
+Blind labels from two people and a clinician; five to eight user interviews about lock screens and follow-ups; clinical review of the copy and safety hold. None of these have happened yet.
+
+## How AI was used
+
+An AI agent (Kiro, running Claude) did the research, design, code, scenarios and drafting from my brief. Testing and review of the build changed it: the first spacing rule let ignored users get nudges two days running, one chat could be followed up twice, and the safety hold expired even for someone who never returned. Rejected: LLM-written live messages, a timing bandit, and a vendor blog's restatement of a trial.
+
+**My own checks:** to be completed before submission.

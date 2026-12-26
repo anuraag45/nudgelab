@@ -24,6 +24,7 @@ For development run `npm run dev:api` and `npm run dev` in two terminals.
 npm test           # policy, 1,500 random users, server input handling
 npm run eval       # regenerates the evaluation tables
 npm run test:e2e   # browser test; needs Chrome (or set BROWSER_CHANNEL=msedge)
+npm run pdf        # case study PDF; same browser requirement
 ```
 
 ## Try this
@@ -31,7 +32,7 @@ npm run test:e2e   # browser test; needs Chrome (or set BROWSER_CHANNEL=msedge)
 1. **Meera.** Press "Jump to send time". Compare the lock screen with the text after unlock.
 2. **Nisha.** Compare the three approaches after a family argument.
 3. **Rohan.** A requested reminder meets a safety hold.
-4. **Priya.** Look at the 14-day strips, then dismiss until the question moves into the app.
+4. **Priya.** Look at the 14-day strips. Then press "Next day" four times, jump to the send time and dismiss. The question moves inside the app.
 5. **Evaluation.** Open square f10, the case that fails.
 
 ## What is here
@@ -46,7 +47,7 @@ npm run test:e2e   # browser test; needs Chrome (or set BROWSER_CHANNEL=msedge)
 
 ## Documents
 
-[Case study](docs/CASE_STUDY.md) ·
+[Case study](docs/CASE_STUDY.md) ([PDF](docs/CASE_STUDY.pdf)) ·
 [Product brief](docs/PRODUCT_BRIEF.md) ·
 [User research](docs/USER_RESEARCH.md) ·
 [PRD](docs/PRD.md) ·

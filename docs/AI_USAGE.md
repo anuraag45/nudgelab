@@ -8,10 +8,11 @@ This project was produced by an AI agent (Kiro, running Claude Sonnet 5.6) from 
 
 ## Checks the agent ran
 
-- Read the cited pages or their abstracts, or search extracts where a page could not be fetched (the DPDP citations).
+- Read the cited pages or their abstracts, or search extracts where a page was not fetched (the DPDP citations and the Wysa terms).
 - Committed the rubric and labels before writing the engine.
 - Automated tests, including 1,500 randomly generated users.
 - A browser test on the built app at desktop and 360px widths, and a visual review of its screenshots.
+- A clean clone installed and built, and the runtime files served without `node_modules`. The Docker image itself was not built.
 
 ## Corrected along the way
 
@@ -23,6 +24,15 @@ This project was produced by an AI agent (Kiro, running Claude Sonnet 5.6) from 
 | "Ask in the app after three unopened" was specified but not built | Added the in-app card |
 | Postpone reason showed a raw ISO date; one line of copy was awkward | Rewritten |
 | Phone layout wrapped the navigation badly; quiet-hour shading had a square corner | Fixed |
+| One ignored chat was followed up twice | A follow-up now needs a newer chat or exercise |
+| The safety hold expired after 14 days even if the person never returned | It now also waits for them to return |
+| Rule numbers did not match the order the code runs them | Renumbered |
+| The PRD said recent use sends nothing; the code delays | PRD corrected |
+| The weekly-limit control offered values that had no effect | Options limited to 0 to 2 |
+| The evaluation was computed on the first visitor's request and blocked the server | Computed at startup |
+| The worst accepted request took 125 ms to simulate | Cached timestamp parsing; 23 ms |
+| A browser-test assertion expected backoff where spacing blocks first | Test corrected |
+| The case study claimed Anuraag wrote the labels, and showed no example nudge | Rewritten |
 
 ## Rejected
 

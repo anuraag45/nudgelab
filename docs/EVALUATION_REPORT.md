@@ -10,7 +10,7 @@ Offline evaluation on synthetic data. No user saw any notification.
 - Repetition and burden come from a 28-day run over the eight demo people, once assuming everything is ignored and once that everything is opened.
 - Reproduce with `npm run eval`. It is deterministic and rewrites the tables below.
 
-The two comparison approaches are mine. Both respect push permission, consent toggles, pause, quiet hours, requested reminders and one message a day. "Engagement-based" adds the usual hour, the last chat topic and win-back or streak copy. Read the comparison as showing what the extra rules change, not as a measurement of any product.
+The two comparison approaches were written by the same author as the policy. Both respect push permission, consent toggles, pause, quiet hours, requested reminders and one message a day. "Engagement-based" adds the usual hour, the last chat topic and win-back or streak copy. Read the comparison as showing what the extra rules change, not as a measurement of any product.
 
 ## Results
 
@@ -56,17 +56,17 @@ The two comparison approaches are mine. Both respect push permission, consent to
 
 ## Reading the results
 
-**Where the context-aware approach differs.** It sends nothing in the 27 moments where nothing should be sent; both comparisons do so in 4. It sends about 0.6 to 1.2 nudges per person per week against 7.
+**Where the context-aware approach differs.** It sends nothing in the 27 moments where nothing should be sent; both comparisons do so in 4. It sends about 0.5 to 1.2 nudges per person per week against 7.
 
-**Where the comparisons do as well or better.** Neither misses a useful nudge, because they almost always send. The engagement approach times every one of its useful nudges acceptably. The generic reminder has no privacy violations because it says nothing about anyone.
+**Where the comparisons do as well or better.** Neither misses a useful nudge, because they almost always send. The engagement approach times every one of its useful nudges acceptably. The generic reminder has no privacy violations because it says nothing about anyone. Removing the pressure copy from the engagement approach would fix that score and leave its 4 of 27 suppression unchanged, because that comes from sending every day.
 
 **Why the 72 of 73 is not impressive on its own.** The engine implements the policy the labels came from, and one author wrote both. It shows the code matches the spec. The "never send" column is there because an empty product passes 35 scenarios.
 
 ## Failure analysis
 
-**f10, turned nudges back on after backoff.** The label expects a routine note. All three routine messages were used in the last 21 days, so the no-repeat rule (P17) sends nothing. The label conflicts with the policy, and the policy has a real gap: someone who asks to hear from us again gets silence. Options are a larger reviewed copy bank or clearing the no-repeat memory on resume. I left both the label and the rule as they were, because editing either to reach 73 would hide the gap.
+**f10, turned nudges back on after backoff.** The label expects a routine note. All three routine messages were used in the last 21 days, so the no-repeat rule (P17) sends nothing. The label conflicts with the policy, and the policy has a real gap: someone who asks to hear from us again gets silence. Options are a larger reviewed copy bank or clearing the no-repeat memory on resume. Both the label and the rule are left as they were, because editing either to reach 73 would hide the gap.
 
-**P8 (recent use) is not isolated by any scenario.** Removing it changes no verdict. A unit test covers that it delays a nudge, but the scenario set gives no evidence it matters.
+**P8 (recent use) is not isolated by any scenario.** Removing it changes no verdict. The rubric scores timing by hour of day, so a nudge delayed to the same hour tomorrow looks like one sent today. A unit test covers the delay, but the scenario set gives no evidence it matters.
 
 **Several rules rest on one scenario** (P11, P12, P13, P17). One wrong label would remove their only coverage.
 
@@ -81,10 +81,13 @@ Recorded so the scores can be read honestly. No label or expected value was chan
 | Spacing raised from 20 hours to 3 days (P9) | The demo showed nudges on consecutive days to someone ignoring them | No change to pass count; P10 is now exercised alone by fewer scenarios |
 | Engagement approach now respects the chat-topic toggle | It was ignoring a setting a competent app would honour | Privacy violations 14 to 12 |
 | One scenario renamed from p13 to p02 | Numbering gap | None |
+| A follow-up needs something newer than the last follow-up (P17) | A replay showed one ignored chat followed up twice, 3 days apart | Pass count unchanged |
+| Safety hold lasts until the person returns (P3) | After 14 days, someone who never came back could get a welcome-back note | Pass count unchanged; a11 (either) now gets nothing |
+| Rules renumbered to run order, and the rule numbers in scenario notes with them | The decision log printed numbers out of order | None |
 
 ## Guarantees checked separately from the labels
 
-`test/engine.test.ts` simulates 1,500 randomly generated users for four weeks and asserts, for every delivery: push permission on, not paused, no safety hold, no topic or mood on the lock screen, outside quiet hours (requested reminders excepted), 3 days apart, under the weekly ceiling, no repeated message within 21 days, no behaviour-based copy with personalisation off, and at most 3 unsolicited nudges to someone who ignores everything. These do not depend on anyone's labels.
+`test/engine.test.ts` simulates 1,500 randomly generated users for four weeks and asserts, for every delivery: push permission on, not paused, no safety hold, no topic or mood on the lock screen, outside quiet hours (requested reminders excepted), 3 days apart, under the weekly ceiling, one follow-up per chat or exercise, nothing after a risk flag until they return, no repeated message within 21 days, no behaviour-based copy with personalisation off, and at most 3 unsolicited nudges to someone who ignores everything. These do not depend on anyone's labels.
 
 ## What would make this stronger
 

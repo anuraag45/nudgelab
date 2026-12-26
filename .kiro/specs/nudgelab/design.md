@@ -26,6 +26,7 @@ React (Vite)  --JSON-->  node:http server  -->  pure TypeScript engine
 | `src/data/profiles.ts` | Synthetic users |
 | `eval/` | Rubric, scenarios, scorer, results |
 | `server/` | HTTP, validation, rate limit, headers |
+| `scripts/pdf.ts` | Case study to PDF |
 | `src/web/` | Simulator and results views |
 
 ## API
@@ -33,8 +34,8 @@ React (Vite)  --JSON-->  node:http server  -->  pure TypeScript engine
 | Route | Input | Output |
 |---|---|---|
 | `GET /api/profiles` | none | profiles |
-| `POST /api/decide` | profile id, time, settings, reactions | decision |
-| `POST /api/simulate` | same, plus days and behaviour | delivered nudges per day |
+| `POST /api/decide` | profile id, time, settings, events, reactions | decision from each approach |
+| `POST /api/simulate` | same, plus how the person reacts | 14 days of delivered nudges from each approach |
 | `GET /api/eval` | none | scores and per-scenario outcomes |
 | `GET /api/health` | none | `{ok:true}` |
 

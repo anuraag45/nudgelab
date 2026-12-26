@@ -45,7 +45,7 @@ export function App() {
         {route === 'evaluation' ? <Evaluation /> : route === 'rules' ? <Rules /> : <Simulator onHour={setHour} />}
       </main>
       <footer>
-        Independent product research by Anuraag Sharma. Not affiliated with or endorsed by Wysa. All people and conversations are
+        Independent product research by Anuraag Sharma, built with AI assistance. Not affiliated with or endorsed by Wysa. All people and conversations are
         synthetic. Not a medical device and not clinically validated.
       </footer>
     </>

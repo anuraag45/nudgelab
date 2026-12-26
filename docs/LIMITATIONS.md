@@ -7,7 +7,7 @@
 - All thresholds are guesses.
 
 **Product**
-- Seventeen messages is too few for real use. The no-repeat rule then caps reach.
+- Fifteen message templates are too few for real use. The no-repeat rule then caps reach.
 - No onboarding or permission screens are built; they are described only.
 - "Ignored" is treated as disinterest, although someone may benefit from reading a lock screen.
 - The segments are blunt. A person who visits only in bad weeks looks "lapsed" in good ones.

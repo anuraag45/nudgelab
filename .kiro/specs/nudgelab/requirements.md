@@ -22,7 +22,7 @@ User story: as a product reviewer, I want to see one decision per moment with it
 ### 3. Protect privacy and safety
 1. The system SHALL NOT put a topic, mood or anything from a chat in lock screen text.
 2. The system SHALL NOT name a sensitive topic anywhere in a notification or in-app card.
-3. IF a conversation carries a risk flag in the last 14 days THEN the system SHALL send no automated nudge.
+3. IF a conversation is flagged for risk THEN the system SHALL send no automated nudge for at least 14 days, and not until the person has returned.
 4. The system SHALL NOT use guilt, urgency, streak pressure or claims about how the user feels.
 
 ### 4. Limit burden
