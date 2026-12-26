@@ -6,4 +6,9 @@ My recommendation is to start with the rules that control when the app stays qui
 
 I provided the project brief and used Kiro and Codex for research, prototyping, testing and drafting. I personally checked the Drink Less citation and made five blinded send decisions. The frozen policy matched three. I chose send in the two cases it held under the spacing or weekly cap. In one case where we agreed, I specified a neutral reminder at 21:00 without mentioning sensitive chat history. AI-assisted review dropped live LLM copy and added spacing after consecutive-day sends were observed.
 
-[Two-page case study](CASE_STUDY.pdf) · [AI usage disclosure](AI_USAGE.md) · [Run the prototype](../README.md)
+## Reviewer links
+
+- [Public GitHub repository and local run instructions](https://github.com/anuraag45/nudgelab)
+- [Two-page case study PDF](https://github.com/anuraag45/nudgelab/blob/main/docs/CASE_STUDY.pdf)
+- [AI usage disclosure](https://github.com/anuraag45/nudgelab/blob/main/docs/AI_USAGE.md)
+- [Two-minute demo script](https://github.com/anuraag45/nudgelab/blob/main/docs/DEMO_SCRIPT.md)
