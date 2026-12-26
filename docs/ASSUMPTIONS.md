@@ -3,6 +3,9 @@
 | Assumption | How to check | If wrong |
 |---|---|---|
 | Activity events, topic tags and a risk flag already exist and can be read by a notification service | Ask engineering | Follow-ups and the safety hold cannot ship |
+| Topic tags are accurate, including for sensitive subjects | Measure against human labels | A wrong subject is named, or a sensitive one missed |
+| Enough people opt in to chat topics for follow-ups to matter | Opt-in rate in stage 1 | Drop topic follow-ups |
+| Reminders repeat daily in the real product; here each is one-off | Product check | Spacing and reminder-day rules need review |
 | The risk classifier is reliable enough to gate messaging | Clinical safety data on missed cases | A missed flag means an automated nudge after a risky conversation |
 | Push is the channel | Usage data on permission rates | Many people are unreachable; design in-app surfaces |
 | Users are adults | Age gate | Under-18 rules differ, and Wysa's [terms](https://legal.wysa.io/terms) restrict AI chat for ages 13 to 17 in the self-download app |

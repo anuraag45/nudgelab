@@ -8,10 +8,11 @@ This project was produced by an AI agent (Kiro, running Claude Sonnet 5.6) from 
 
 ## Checks the agent ran
 
-- Read the cited pages or their abstracts, or search extracts where a page was not fetched (the DPDP citations and the Wysa terms).
+- Checked every citation against the original (`CITATIONS.md`).
 - Committed the rubric and labels before writing the engine.
 - Automated tests, including 1,500 randomly generated users.
-- A browser test on the built app at desktop and 360px widths, and a visual review of its screenshots.
+- A browser test on the built app at desktop and 320px widths, with an axe accessibility scan, and a visual review of its screenshots.
+- A random holdout, labelled by the same AI before running it. These are not human labels.
 - A clean clone installed and built, and the runtime files served without `node_modules`. The Docker image itself was not built.
 
 ## Corrected along the way
@@ -33,12 +34,20 @@ This project was produced by an AI agent (Kiro, running Claude Sonnet 5.6) from 
 | The worst accepted request took 125 ms to simulate | Cached timestamp parsing; 23 ms |
 | A browser-test assertion expected backoff where spacing blocks first | Test corrected |
 | The case study claimed Anuraag wrote the labels, and showed no example nudge | Rewritten |
+| Comparisons were straw men | Added a capped neutral reminder |
+| Sleep follow-ups could arrive at 09:00 | Only before quiet hours |
+| "Turn nudges back on" could be followed by days of silence | Clears repeat memory |
+| Chat topics were on by default | Opt-in |
+| The recipient had no consent ask, explanation or controls | Added |
+| A trial result was overstated; two sources were second-hand | Corrected from originals |
+| Accessibility and 320px faults | Fixed |
 
 ## Rejected
 
 - A vendor blog restating a trial result, in favour of the paper.
 - Review-site claims about competitor notifications.
 - A runtime LLM for copy, and a bandit for timing (see `DECISIONS.md`).
+- A keyword-based topic detector: it would look like chat understanding and not be it.
 - Copying any part of Wysa's interface or branding.
 
 ## To complete by hand
@@ -46,7 +55,7 @@ This project was produced by an AI agent (Kiro, running Claude Sonnet 5.6) from 
 Do not fill this in with anything you have not done.
 
 - [ ] Sources I opened and checked:
-- [ ] Scenarios I labelled myself before seeing the answers, and where I disagreed:
+- [ ] Blinded sheets I filled (`eval/review/`), and where I disagreed:
 - [ ] Rules or copy I changed, and why:
 - [ ] Code I read and can explain:
 - [ ] People I spoke to:

@@ -1,29 +1,56 @@
 # Pre-submission audit
 
-Audited against the Problem 2 brief. Findings were written before any fix; see git history. Severity: **Critical** would sink the application or harm a person, **High** a reviewer would notice and mark down, **Medium** and **Low** are smaller.
+Audited against the Problem 2 brief. Findings 1 to 21 were committed before any fix (commit "Audit findings"). **Critical** would sink the application or harm a person; **High** a reviewer would mark down.
+
+## Against the brief
+
+| The brief asks | Verdict |
+|---|---|
+| Personalised notification experience | Now present: consent ask (preview), message, why, controls. Earlier it was only a debugger |
+| Based on chats and engagement | Engagement yes. Chats only as pre-tagged topics; no classifier |
+| Which signals, what it says, when | Answered |
+| Not intrusive or repetitive | Answered in rules; unproven with people |
+| Quiet against daily users | Answered. Daily-user push timing is still weak (14) |
+| Help against annoyance | Plan only; nothing measured |
+| Something that runs | Yes, locally. Not hosted |
+| Where AI helped, what you checked, revised, rejected | AI part recorded. **Your part is empty** |
 
 ## Findings
 
-| # | Severity | Weakness | Evidence | Plan |
-|---|---|---|---|---|
-| 1 | Critical | Nothing has been checked by the applicant, and the brief asks what you checked and rejected | Case study ends "to be completed" | Owner only |
-| 2 | Critical | The evaluation is circular. One author wrote the rules, the labels, both comparisons and the scorer | 72 of 73 passes by construction | Frozen rules, random holdout, blinded sheets |
-| 3 | Critical | The comparisons are straw men. Both send daily; one puts topics, streaks and "we miss you" on the lock screen, and the scorer's patterns were written to catch that copy | 27 against 4 mostly measures "sends every day" | Add a sensible reminder with the same caps and consent |
-| 4 | Critical | There is no experience for the person receiving nudges: no consent ask, no "why am I getting this", no controls on the message | The app is a reviewer's debugger | Build the in-app card and the consent ask |
-| 5 | High | A sleep or wind-down follow-up can arrive at 09:00 | Reproduced for a morning-only user | Fix |
-| 6 | High | "Turn nudges back on" is followed by silence (scenario f10) | Three routine messages, all used within 21 days; turning back on did not clear that | Fix |
-| 7 | High | Chat-topic use is on in the demo and code defaults, while the safety document says off until accepted | DPDP s.6(1) requires a clear affirmative action | Present as opt-in everywhere |
-| 8 | High | A risk flag silently cancels reminders the person set, for as long as they stay away | P3 runs before P4 | Owner and clinician decide |
-| 9 | High | "Based on chats" is assumed. Topics are hand-tagged and there is no classifier | A misread sensitive topic would be named | State it up front |
-| 10 | High | Citations: one trial result overstated, one paper cited through a blog, one date from a secondary site | See the table below | Fix |
-| 11 | High | No user has been spoken to | | Owner only |
-| 12 | High | The case study reads like a specification and hides the product decisions | | Rewrite |
-| 13 | Medium | Weak copy: "A short note for you" sounds like a person wrote; "there is a short exercise for it" overclaims; two neutral reminders read oddly | `src/engine/templates.ts` | Rewrite |
-| 14 | Medium | Daily users get a push at the hour they would probably open anyway | P7 uses their usual hour | Owner decides |
-| 15 | Medium | On a phone, a changed setting's result is two screens away; 14-day detail exists only as hover text; 25px sideways scroll at 320px | Measured | Fix |
-| 16 | Medium | Pass and fail shown by colour alone; 20px targets; table not reachable by keyboard; heading order wrong | axe and manual check | Fix |
-| 17 | Medium | Rule-removal machinery adds 12 test switches to the live decision function and a panel nobody asked for | `decide(..., off)` | Delete |
-| 18 | Medium | "Pause for 7 days" also cancels reminders the person set, without saying so | | Say so |
-| 19 | Low | Fifteen messages is too small a bank and none is clinically reviewed | | Owner and clinician |
-| 20 | Low | Local times only, no time zones or daylight saving | | State it |
-| 21 | Low | Not deployed; container never built | Docker was not running | Owner |
+| # | Severity | Weakness | Outcome |
+|---|---|---|---|
+| 1 | Critical | Nothing checked by the applicant | **Open, yours** |
+| 2 | Critical | Circular evaluation | Reduced: frozen rules, random holdout, blinded sheets. Labels still the AI's |
+| 3 | Critical | Straw-man comparisons | Capped neutral reminder added. The gap shrank to 27 against 23, possibly chance |
+| 4 | Critical | No experience for the recipient | Fixed: why, controls, consent preview |
+| 5 | High | Sleep follow-ups at 09:00 | Fixed |
+| 6 | High | Silence after "turn nudges back on" (f10) | Fixed. The gap was one day in f10, up to about 11 |
+| 7 | High | Chat topics on by default | Fixed: opt-in |
+| 8 | High | Risk flag cancels requested reminders | **Open, yours and a clinician's** |
+| 9 | High | "Based on chats" assumed | Stated in case study and docs; not built |
+| 10 | High | Three weak citations | Fixed, see `CITATIONS.md` |
+| 11 | High | No users | **Open, yours** |
+| 12 | High | Case study read like a spec | Rewritten: recommendation, order of shipping, kill rule |
+| 13 | Medium | Weak copy | Rewritten; not clinically reviewed |
+| 14 | Medium | Daily users pushed when they would open anyway | **Open, yours** |
+| 15 | Medium | Phone usability | Fixed: summary bar, text list, 320px |
+| 16 | Medium | Accessibility faults | Fixed; axe scan now in the browser test. No assistive technology testing |
+| 17 | Medium | Rule-removal machinery | Deleted |
+| 18 | Medium | Pause silently covered reminders | Button now says "Pause everything" |
+| 19 | Low | Message bank too small, unreviewed | **Open** |
+| 20 | Low | No time zones | **Open**, stated |
+| 21 | Low | Not deployed, container not built | **Open, yours** |
+
+## Found during the work
+
+| # | Severity | Weakness | Outcome |
+|---|---|---|---|
+| 22 | High | The case study implied follow-ups drove the result; the test never touched them | Said plainly |
+| 23 | Medium | A routine note has nothing new to say, so it is a capped generic reminder. The holdout disagreed once for this reason | **Open**: test whether occasional users should get it at all |
+| 24 | Medium | Seeded reminders are one-off; real ones repeat | **Open**, stated |
+
+## As a product manager
+
+- The strongest idea is restraint, and it is cheap to ship. The weakest is chat follow-up: most sensitive, least evidenced, dependent on a classifier nobody has measured. Ship order now reflects that.
+- 17 ordered rules are a lot to explain to a clinician and to keep consistent. Before building for real, try to cut to the ones an experiment can justify.
+- Success depends on people rating sessions. If few do, the primary measure fails; agree a fallback first.

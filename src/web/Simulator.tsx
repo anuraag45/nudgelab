@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import type { Decision, Profile, Reaction, Settings } from '../engine/types.ts';
 import type { Sent } from '../engine/simulate.ts';
 import { DAY, at, dayOf, hourOf, iso, ms } from '../engine/time.ts';
-import { call, type Changes, type SimEvent, type Three } from './api.ts';
+import { call, type Changes, type Compared, type SimEvent } from './api.ts';
 import { DayStrip } from './DayStrip.tsx';
 
 const START = at(0, 9);
 const NONE: Changes = { settings: {}, events: [], history: [] };
-const APPROACH_NAMES = { context: 'Context-aware', engagement: 'Engagement-based', generic: 'Generic scheduled' } as const;
+const APPROACHES = [
+  ['context', 'Context-aware'], ['capped', 'Capped neutral reminder'], ['engagement', 'Engagement-driven'], ['generic', 'Daily reminder'],
+] as const;
 const VERB = { send: 'Send', postpone: 'Postpone', suppress: 'Suppress' } as const;
 const weekday = (t: string) => new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' }).format(ms(t));
 const dayOffset = (t: string) => Math.round((ms(`${dayOf(t)}T00:00`) - ms(at(0, 0))) / DAY);
@@ -21,10 +23,11 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
   const [id, setId] = useState('meera');
   const [now, setNow] = useState(START);
   const [changes, setChanges] = useState<Changes>(NONE);
-  const [result, setResult] = useState<Three<Decision> | null>(null);
-  const [ahead, setAhead] = useState<Three<Sent[]> | null>(null);
+  const [result, setResult] = useState<Compared<Decision> | null>(null);
+  const [ahead, setAhead] = useState<Compared<Sent[]> | null>(null);
   const [reaction, setReaction] = useState<'ignored' | 'opened' | 'dismissed'>('ignored');
   const [error, setError] = useState('');
+  const [wide] = useState(() => matchMedia('(min-width: 721px)').matches);
 
   useEffect(() => { call<Profile[]>('/api/profiles').then(setProfiles).catch((e: Error) => setError(e.message)); }, []);
   useEffect(() => { onHour(hourOf(now)); }, [now, onHour]);
@@ -34,8 +37,8 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
     const body = { profileId: id, now, ...changes };
     const timer = setTimeout(() => {
       Promise.all([
-        call<Three<Decision>>('/api/decide', body, abort.signal),
-        call<Three<Sent[]>>('/api/simulate', { ...body, reaction }, abort.signal),
+        call<Compared<Decision>>('/api/decide', body, abort.signal),
+        call<Compared<Sent[]>>('/api/simulate', { ...body, reaction }, abort.signal),
       ]).then(([d, s]) => { setResult(d); setAhead(s); setError(''); })
         .catch((e: Error) => { if (e.name !== 'AbortError') setError(e.message); });
     }, 90);
@@ -47,15 +50,15 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
 
   const settings: Settings = { ...profile.settings, ...changes.settings };
   const decision = result?.context;
+  const nudge = decision?.nudge;
   const choose = (next: string) => { setId(next); setNow(START); setChanges(NONE); setResult(null); setAhead(null); };
   const set = (patch: Partial<Settings>) => setChanges((c) => ({ ...c, settings: { ...c.settings, ...patch } }));
   const addEvent = (e: Omit<SimEvent, 'at'>) => setChanges((c) => ({ ...c, events: [...c.events, { ...e, at: now }].slice(-50) }));
   const react = (r: Reaction) => {
-    const n = decision?.nudge;
-    if (!n) return;
+    if (!nudge) return;
     setChanges((c) => ({
       ...c,
-      history: [...c.history, { at: now, templateId: n.templateId, category: n.category, reaction: r }].slice(-100),
+      history: [...c.history, { at: now, templateId: nudge.templateId, category: nudge.category, reaction: r }].slice(-100),
       events: r === 'opened' ? [...c.events, { type: 'open' as const, at: now }].slice(-50) : c.events,
     }));
   };
@@ -73,12 +76,13 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
     .filter((h) => h.category !== 'requested_reminder' && h.reaction !== null && ms(h.at) <= ms(now) && ms(h.at) > (settings.resumedAt ? ms(settings.resumedAt) : 0))
     .slice(0, 3);
   const stopped = lastThree.length === 3 && lastThree.every((h) => h.reaction !== 'opened');
+  const until = decision?.action === 'postpone' ? ` until ${decision.scheduledFor!.slice(11)}` : '';
 
   return (
     <>
       <section className="intro">
         <h1>Should this person hear from us now?</h1>
-        <p>Pick someone, drag the day, and change what they allow. Every answer comes with the rules that produced it.</p>
+        <p>Pick someone, drag the day, and change what they allow. The card under the phone is what the person would see; the rest shows why.</p>
       </section>
 
       <div className="people" role="group" aria-label="Simulated people">
@@ -107,14 +111,15 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
       </div>
 
       <div className="bench">
-        <section className="phone" aria-label="Notification preview">
+        <section className="phone">
+          <h2 className="sr">What {profile.name} would see</h2>
           <div className="glass">
             <p className="glass-time">{now.slice(11)}</p>
             <p className="glass-date">{weekday(now)}</p>
-            {decision?.action === 'send' && decision.nudge ? (
-              <div className="note" key={`${decision.nudge.templateId}-${now}`}>
-                <b>{decision.nudge.title}</b>
-                <p>{decision.nudge.lockBody}</p>
+            {decision?.action === 'send' && nudge ? (
+              <div className="note" key={`${nudge.templateId}-${now}`}>
+                <b>{nudge.title}</b>
+                <p>{nudge.lockBody}</p>
               </div>
             ) : (
               <p className="quietly">{decision?.action === 'postpone' ? `Nothing yet. Due ${relative(decision.scheduledFor!, now)}.` : 'No notification.'}</p>
@@ -129,43 +134,61 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
             </div>
           )}
           {stopped && (
-            <div className="unlocked">
+            <div className="inapp">
               <h3>Shown inside the app, not pushed</h3>
-              <p>The last few notes went unopened, so we stopped sending them. Want them back?</p>
-              <button type="button" onClick={() => set({ pausedUntil: null, resumedAt: now })}>Turn nudges back on</button>
+              <p>You have not opened the last few, so we stopped sending them. Want them back?</p>
+              <button type="button" onClick={() => set({ pausedUntil: null, resumedAt: now })}>Start sending them again</button>
             </div>
           )}
-          {decision?.nudge && (
-            <div className="unlocked">
+          {nudge && (
+            <div className="inapp">
               <h3>{decision.action === 'send' ? 'After unlock' : 'What is waiting, after unlock'}</h3>
-              <p>{decision.nudge.inApp}</p>
+              <p>{nudge.inApp}</p>
+              <details>
+                <summary>Why am I seeing this?</summary>
+                <p>{nudge.why}</p>
+              </details>
+              {nudge.category !== 'requested_reminder' && (
+                <div className="row">
+                  {nudge.category === 'topic_follow_up' && <button type="button" onClick={() => set({ useChatTopics: false })}>Stop using my chats</button>}
+                  <button type="button" onClick={() => set({ maxPerWeek: 0 })}>Stop suggestions</button>
+                </div>
+              )}
+            </div>
+          )}
+          {changes.settings.maxPerWeek === 0 && (
+            <div className="inapp" role="status">
+              <p>Suggestions are off. Reminders you set still arrive.</p>
+              <button type="button" onClick={() => set({ maxPerWeek: 2 })}>Turn suggestions back on</button>
             </div>
           )}
         </section>
 
-        <section className="verdict" aria-label="Decision and reasons">
+        <section className="verdict" id="verdict" aria-label="Decision and reasons">
           <div aria-live="polite">
             <h2 className={decision?.action ?? ''} key={decision?.action}>{decision ? VERB[decision.action] : 'Deciding'}</h2>
             <p>{decision?.reason}</p>
           </div>
           <p className="segment">Counted as: <b>{decision?.segment}</b></p>
-          <h3>Checks, in order</h3>
-          <ol className="log" key={id}>
-            {decision?.log.map((c, i) => (
-              <li key={`${c.rule}-${i}`} className={c.outcome} style={{ animationDelay: `${i * 35}ms` }}>
-                <span className="rule">{c.rule}</span>
-                <span><b>{c.label}</b> {c.detail}</span>
-                <span className="outcome">{c.outcome === 'stop' ? 'stops here' : c.outcome === 'defer' ? 'waits' : 'passes'}</span>
-              </li>
-            ))}
-          </ol>
+          <details className="checks" open={wide}>
+            <summary>{decision?.log.length ?? 0} checks, in the order they ran</summary>
+            <ol className="log" key={id}>
+              {decision?.log.map((c, i) => (
+                <li key={`${c.rule}-${i}`} className={c.outcome} style={{ animationDelay: `${i * 35}ms` }}>
+                  <span className="rule">{c.rule}</span>
+                  <span><b>{c.label}</b> {c.detail}</span>
+                  <span className="outcome">{c.outcome === 'stop' ? 'stops here' : c.outcome === 'defer' ? 'waits' : 'passes'}</span>
+                </li>
+              ))}
+            </ol>
+          </details>
         </section>
 
         <section className="controls" aria-label="Consent and signals">
           <h3>What {profile.name} allows</h3>
-          {([['push', 'Push notifications'], ['personalise', 'Personalisation'], ['useChatTopics', 'Use chat topics'], ['hideOnLockScreen', 'Discreet lock screen']] as const).map(([key, label]) => (
+          {([['push', 'Push notifications'], ['personalise', 'Personalisation'], ['useChatTopics', 'Use chat topics (opt-in)'], ['hideOnLockScreen', 'Discreet lock screen']] as const).map(([key, label]) => (
             <label key={key} className="switch">
-              <input type="checkbox" role="switch" checked={settings[key]} onChange={(e) => set({ [key]: e.target.checked })} />
+              <input type="checkbox" role="switch" checked={settings[key]} disabled={key === 'useChatTopics' && !settings.personalise} onChange={(e) => set({ [key]: e.target.checked })} />
               <span>{label}</span>
             </label>
           ))}
@@ -193,7 +216,7 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
             </label>
           </div>
           <div className="row">
-            <button type="button" onClick={() => set({ pausedUntil: iso(ms(now) + 7 * DAY) })}>Pause for 7 days</button>
+            <button type="button" onClick={() => set({ pausedUntil: iso(ms(now) + 7 * DAY) })}>Pause everything for 7 days</button>
             <button type="button" onClick={() => set({ pausedUntil: null, resumedAt: now })}>Turn nudges back on</button>
           </div>
 
@@ -208,13 +231,13 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
       </div>
 
       <section className="compare">
-        <h2>The same moment, three approaches</h2>
+        <h2>The same moment, four approaches</h2>
         <div className="three">
-          {(['context', 'engagement', 'generic'] as const).map((key) => {
+          {APPROACHES.map(([key, name]) => {
             const d = result?.[key];
             return (
               <article key={key}>
-                <h3>{APPROACH_NAMES[key]}</h3>
+                <h3>{name}</h3>
                 <p className={`tag ${d?.action ?? ''}`}>{d ? VERB[d.action] : ''}{d?.action === 'postpone' && ` until ${d.scheduledFor!.slice(11)}`}</p>
                 <p>{d?.nudge ? `Lock screen: "${d.nudge.lockBody}"` : 'Nothing on the lock screen.'}</p>
               </article>
@@ -235,20 +258,31 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
           ))}
         </fieldset>
         <div className="runs">
-          {(['context', 'engagement', 'generic'] as const).map((key) => (
+          {APPROACHES.map(([key, name]) => (
             <div className="run" key={key}>
-              <p><b>{APPROACH_NAMES[key]}</b> {ahead?.[key].length ?? 0} sent</p>
-              <ul>
+              <p><b>{name}</b> {ahead?.[key].length ?? 0} sent</p>
+              <ul aria-hidden="true">
                 {Array.from({ length: 14 }, (_, i) => {
                   const day = dayOf(iso(ms(now) + i * DAY));
-                  const sent = ahead?.[key].filter((s) => dayOf(s.at) === day) ?? [];
-                  const summary = sent.length ? sent.map((s) => `${s.at.slice(11)} ${s.nudge.inApp}`).join(' | ') : 'nothing';
-                  return <li key={day} className={sent.length ? 'on' : ''} title={`${weekday(`${day}T00:00`)}: ${summary}`}><span className="sr">Day {i + 1}: {summary}</span></li>;
+                  return <li key={day} className={ahead?.[key].some((s) => dayOf(s.at) === day) ? 'on' : ''} />;
                 })}
               </ul>
             </div>
           ))}
         </div>
+        <details>
+          <summary>Read what each one would send</summary>
+          <div className="three">
+            {APPROACHES.map(([key, name]) => (
+              <article key={key}>
+                <h3>{name}</h3>
+                {ahead?.[key].length ? (
+                  <ul>{ahead[key].map((s) => <li key={s.at}>{weekday(s.at).slice(0, 3)} {s.at.slice(8, 10)}, {s.at.slice(11)}: {s.nudge.inApp}</li>)}</ul>
+                ) : <p>Nothing.</p>}
+              </article>
+            ))}
+          </div>
+        </details>
       </section>
 
       <section className="histories">
@@ -256,7 +290,7 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
           <h2>Synthetic conversations</h2>
           <p className="hint">The nudge engine reads topic tags and the risk flag. It never reads the words.</p>
           {chats.length === 0 && <p>None yet.</p>}
-          <ul>
+          <ul tabIndex={0} aria-label="Synthetic conversations">
             {chats.map((c, i) => (
               <li key={`${c.at}-${i}`}>
                 <small>{relative(c.at, now)}</small>
@@ -270,7 +304,7 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
         <div>
           <h2>Engagement and nudge history</h2>
           <p className="hint">App use in the last 14 days, and every nudge on record.</p>
-          <ul>
+          <ul tabIndex={0} aria-label="Engagement and nudge history">
             {sentBefore.map((h, i) => (
               <li key={`${h.at}-${i}`}><small>{relative(h.at, now)}</small><p>Nudge ({h.category.replaceAll('_', ' ')}): {h.reaction?.replace('_', ' ') ?? 'no reaction yet'}</p></li>
             ))}
@@ -280,6 +314,13 @@ export function Simulator({ onHour }: { onHour: (h: number) => void }) {
           </ul>
         </div>
       </section>
+
+      {decision && (
+        <button type="button" className="peek" onClick={() => document.getElementById('verdict')?.scrollIntoView()}>
+          <span>{profile.name}: <b className={decision.action}>{VERB[decision.action]}</b>{until}</span>
+          <span>See why</span>
+        </button>
+      )}
     </>
   );
 }

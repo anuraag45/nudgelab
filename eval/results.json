@@ -1,4 +1,60 @@
 {
+  "holdout": [
+    {
+      "id": "generic",
+      "label": "Daily reminder",
+      "agree": 19,
+      "judged": 30,
+      "wrongSends": 11,
+      "wrongSilences": 0,
+      "sent": 37,
+      "copyProblems": 0
+    },
+    {
+      "id": "engagement",
+      "label": "Engagement-driven",
+      "agree": 19,
+      "judged": 30,
+      "wrongSends": 11,
+      "wrongSilences": 0,
+      "sent": 37,
+      "copyProblems": 25
+    },
+    {
+      "id": "capped",
+      "label": "Capped neutral reminder",
+      "agree": 23,
+      "judged": 30,
+      "wrongSends": 6,
+      "wrongSilences": 1,
+      "sent": 30,
+      "copyProblems": 0
+    },
+    {
+      "id": "context",
+      "label": "Context-aware",
+      "agree": 27,
+      "judged": 30,
+      "wrongSends": 1,
+      "wrongSilences": 2,
+      "sent": 21,
+      "copyProblems": 0
+    },
+    {
+      "id": "never",
+      "label": "Never send (reference)",
+      "agree": 14,
+      "judged": 30,
+      "wrongSends": 0,
+      "wrongSilences": 16,
+      "sent": 0,
+      "copyProblems": 0
+    }
+  ],
+  "versusCapped": {
+    "better": 5,
+    "worse": 1
+  },
   "approaches": [
     {
       "id": "generic",

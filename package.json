@@ -15,6 +15,9 @@
     "test:e2e": "node test/e2e.ts",
     "eval": "node eval/run.ts",
     "pdf": "node scripts/pdf.ts",
+    "holdout": "node eval/holdout/run.ts",
+    "review:sheets": "node eval/review/make.ts",
+    "review": "node eval/review/score.ts",
     "check": "npm run build && npm test && npm run eval"
   },
   "dependencies": {

@@ -2,7 +2,7 @@
 
 ## Question
 
-Do context-aware nudges help people, compared with no unsolicited nudges and with a scheduled reminder?
+Do context-aware nudges help people, compared with no unsolicited nudges and with a capped neutral reminder?
 
 ## Metrics
 
@@ -27,11 +27,13 @@ If opens rise and helpful weeks do not, the result is a failure.
 
 ## Design
 
-- Arms: holdout, scheduled reminder, context-aware. Requested reminders and safety rules apply in all three.
+- Arms: holdout, capped neutral reminder, context-aware. Requested reminders, consent and safety rules apply in all three.
 - Randomise by person, stratified by segment. Adults only.
 - Four weeks, plus four weeks of follow-up.
 - Sample size: 3,564 per arm to detect 20% to 23% on a binary weekly helpful-session rate, with 80% power and two-sided alpha 0.025 (two comparisons with the context-aware arm). The 20% baseline is a placeholder. At 20% to 22% it becomes 7,884.
 - Fix the analysis plan before launch. Do not stop early on opens.
+- Decision: keep context-aware only if helpful weeks beat the capped reminder by the agreed margin and no guardrail is worse. Otherwise ship the simpler one.
+- Before launch, confirm which dismiss events each platform reports. Backoff needs only "opened or not"; in one [trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337295/), swipes were not recorded.
 - Later, inside the winning arm, run a micro-randomised trial on time and copy.
 
 ## Event schema

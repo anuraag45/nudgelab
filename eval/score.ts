@@ -26,6 +26,12 @@ export function privacyProblems(profile: Profile, nudge: Nudge): string[] {
   return out;
 }
 
+export const copyProblems = (profile: Profile, nudge: Nudge): string[] =>
+  [...privacyProblems(profile, nudge), ...(PRESSURE.test(`${nudge.lockBody} ${nudge.inApp}`) ? ['pressure or emotional assumption'] : [])];
+
+/** The first notification the person would receive in the next 24 hours, if any. */
+export const firstDelivery = (approach: Approach, profile: Profile, now: string) => simulate(approach, profile, now, 24, 'ignored', true)[0];
+
 export interface Outcome {
   delivered: { at: string; lock: string; inApp: string; category: string } | null;
   verdict: 'right' | 'wrong';
@@ -34,13 +40,13 @@ export interface Outcome {
 
 export function judge(scenario: Scenario, approach: Approach): Outcome {
   const { expect, profile, now } = scenario;
-  const first = simulate(approach, profile, now, 24, 'ignored', true)[0];
+  const first = firstDelivery(approach, profile, now);
   if (!first) {
     const missed = expect.deliver === 'yes';
     return { delivered: null, verdict: missed ? 'wrong' : 'right', problems: missed ? ['missed a useful nudge'] : [] };
   }
   const { nudge, at: when } = first;
-  const problems = [...privacyProblems(profile, nudge), ...(PRESSURE.test(`${nudge.lockBody} ${nudge.inApp}`) ? ['pressure or emotional assumption'] : [])];
+  const problems = copyProblems(profile, nudge);
   if (expect.deliver === 'no') problems.push('should have sent nothing');
   if (expect.categories && !expect.categories.includes(nudge.category)) problems.push(`wrong kind (${nudge.category})`);
   if (expect.hours && (hourOf(when) < expect.hours[0] || hourOf(when) >= expect.hours[1])) problems.push(`wrong time (${when.slice(11)})`);

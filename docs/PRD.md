@@ -78,7 +78,7 @@ Prioritised by MoSCoW; reasoning in `DECISIONS.md`.
 |---|---|---|---|
 | Consent toggles, quiet hours, frequency caps | Preferred time picker | Contextual bandit for timing and copy | LLM-written live copy |
 | Safety hold | Dismissal backoff UI card | Sensor or calendar signals | Emotion prediction from text |
-| Neutral lock screen text | Weekly "why you got this" view | Localised copy | Streaks and badges |
+| Neutral lock screen text | "Why am I seeing this?" on each message | Localised copy | Streaks and badges |
 | Decision log | Discreet mode | | Win-back email campaigns |
 
 ## Success

@@ -22,46 +22,72 @@ const ROWS: [string, string, (m: M) => string][] = [
 export function Evaluation() {
   const [data, setData] = useState<Report | null>(null);
   const [error, setError] = useState('');
-  const [open, setOpen] = useState('f10');
+  const [open, setOpen] = useState('p03');
 
   useEffect(() => { call<Report>('/api/eval').then(setData).catch((e: Error) => setError(e.message)); }, []);
   if (!data) return <p className="status" role="status">{error || 'Running the scenarios.'}</p>;
 
   const picked = data.scenarios.find((s) => s.id === open) ?? data.scenarios[0]!;
   const approaches = data.approaches.filter((a) => a.id !== 'never');
-  const most = Math.max(...data.ablation.map((a) => a.breaks.length), 1);
+  const { better, worse } = data.versusCapped;
 
   return (
     <>
       <section className="intro">
-        <h1>{data.scenarios.length} synthetic moments, three approaches</h1>
-        <p>
-          Offline results only. No live experiment has run. The context-aware engine follows the same policy the labels came from,
-          so its score shows the code matches the spec. It does not show that people are helped.
-        </p>
+        <h1>What the offline tests show</h1>
+        <p>No person has received a nudge. One author wrote the rules and all the labels, so these check the build. They do not show that anyone is helped.</p>
       </section>
 
-      <div className="scroll">
-        <table>
-          <caption className="sr">Metrics by approach</caption>
-          <thead>
-            <tr><th scope="col">Metric</th>{data.approaches.map((a) => <th scope="col" key={a.id}>{a.label}</th>)}</tr>
-          </thead>
-          <tbody>
-            {ROWS.map(([name, better, value]) => (
-              <tr key={name}>
-                <th scope="row">{name}{better !== 'burden' && <small>{better} is better</small>}</th>
-                {data.approaches.map((a) => <td key={a.id} className={a.id === 'context' ? 'ours' : ''}>{value(a.metrics)}</td>)}
+      <section>
+        <h2>Random holdout: 40 situations drawn after the rules were frozen</h2>
+        <p className="hint">
+          Against the capped neutral reminder, the context-aware policy is right alone on {better} cases and wrong alone on {worse}.
+          On this few cases that is not a reliable difference.
+        </p>
+        <div className="scroll" tabIndex={0} role="region" aria-label="Holdout results">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Approach</th><th scope="col">Matches the label</th><th scope="col">Sent when it should not</th>
+                <th scope="col">Silent when it should send</th><th scope="col">Privacy or pressure problems</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {data.holdout.map((a) => (
+                <tr key={a.id}>
+                  <th scope="row">{a.label}</th><td>{a.agree}/{a.judged}</td><td>{a.wrongSends}</td><td>{a.wrongSilences}</td><td>{a.copyProblems} of {a.sent} sent</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <section className="matrix">
-        <h2>Every scenario</h2>
+        <h2>Development set: {data.scenarios.length} hand-written scenarios</h2>
+        <p className="hint">Written alongside the policy, then used to fix it. A full score here is expected and proves little.</p>
+        <div className="scroll" tabIndex={0} role="region" aria-label="Development set metrics">
+          <table>
+            <caption className="sr">Metrics by approach</caption>
+            <thead>
+              <tr><th scope="col">Metric</th>{data.approaches.map((a) => <th scope="col" key={a.id}>{a.label}</th>)}</tr>
+            </thead>
+            <tbody>
+              {ROWS.map(([name, better, value]) => (
+                <tr key={name}>
+                  <th scope="row">{name}{better !== 'burden' && <small>{better} is better</small>}</th>
+                  {data.approaches.map((a) => <td key={a.id} className={a.id === 'context' ? 'ours' : ''}>{value(a.metrics)}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="matrix">
+        <h2>Every development scenario</h2>
         <p className="hint">
-          Green passed, red failed. A filled square sent something, an outlined one sent nothing. Select a square to read it.
+          Green passed. Red with a cross failed. A filled square sent something, an outlined one sent nothing. Select a square to read it.
         </p>
         {approaches.map((a) => (
           <div key={a.id} className="matrix-row">
@@ -99,20 +125,6 @@ export function Evaluation() {
             })}
           </div>
         </div>
-      </section>
-
-      <section className="ablation">
-        <h2>Which rules earn their place</h2>
-        <p className="hint">Scenarios that stop passing when one rule is switched off. A rule with none is not tested by this set.</p>
-        <ul>
-          {data.ablation.map((a) => (
-            <li key={a.rule}>
-              <span>{a.rule} {a.label}</span>
-              <span className="bar"><i style={{ width: `${(a.breaks.length / most) * 100}%` }} /></span>
-              <span>{a.breaks.length ? a.breaks.join(', ') : 'none'}</span>
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   );

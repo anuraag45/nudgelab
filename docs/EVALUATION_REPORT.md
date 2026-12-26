@@ -1,18 +1,39 @@
 # Evaluation report
 
-Offline evaluation on synthetic data. No user saw any notification.
+Offline only. No person received a notification.
 
-## Method
+**If you are going to fill the sheets in `eval/review/`, do that first. This report will sway you.**
 
-- 73 hand-written scenarios in six groups: normal, ambiguous, conflicting signals, privacy, fatigue, edge cases (`eval/scenarios.ts`).
-- Rules for scoring in `eval/RUBRIC.md`, committed with the labels before the engine existed.
-- Each approach runs hour by hour for 24 hours from the scenario's moment; the first notification delivered is scored.
-- Repetition and burden come from a 28-day run over the eight demo people, once assuming everything is ignored and once that everything is opened.
-- Reproduce with `npm run eval`. It is deterministic and rewrites the tables below.
+## What each piece of evidence is worth
 
-The two comparison approaches were written by the same author as the policy. Both respect push permission, consent toggles, pause, quiet hours, requested reminders and one message a day. "Engagement-based" adds the usual hour, the last chat topic and win-back or streak copy. Read the comparison as showing what the extra rules change, not as a measurement of any product.
+| Evidence | Independent of the rules? | Worth |
+|---|---|---|
+| Your blinded review (`eval/review/`) | Yes | **Not done yet** |
+| Random holdout, 40 situations | States yes, labels no | Weak |
+| 1,500 random users against fixed guarantees | Needs no labels | Shows the safety and consent rules hold in code |
+| 73 development scenarios | No | Shows the code matches the spec |
 
-## Results
+## Random holdout
+
+40 states from a seeded sampler (`eval/holdout/sample.ts`), drawn after the rules were tagged `rules-frozen`. Labels were committed before any approach ran on them. Only "send or not in the next 24 hours" is judged. No rule changed afterwards. Reproduce with `npm run holdout`.
+
+| Approach | Matches the label | Sent when it should not | Silent when it should send | Privacy or pressure problems |
+|---|---|---|---|---|
+| Daily reminder | 19/30 | 11 | 0 | 0 of 37 |
+| Engagement-driven | 19/30 | 11 | 0 | 25 of 37 |
+| Capped neutral reminder | 23/30 | 6 | 1 | 0 of 30 |
+| Context-aware | 27/30 | 1 | 2 | 0 of 21 |
+| Never send | 14/30 | 0 | 16 | none sent |
+
+- Against the capped reminder, context-aware is right alone on 5 cases and wrong alone on 1. An exact sign test gives p = 0.22: **this could be chance.** Against the daily reminder it is 10 and 2 (p = 0.04).
+- 95% intervals overlap: 27/30 is roughly 74% to 96%, 23/30 roughly 59% to 88%.
+- All five cases it won alone came from stop rules (weekly limit, backoff, dormancy, safety hold). Follow-ups were not tested.
+- Its three disagreements: one routine note sent when there was nothing new to say, and two silences from the spacing and "not helpful" rules.
+- The labels are the AI author's, who knew the rules. The sampler's distributions are guesses and produce some states real data would not.
+
+## Development set
+
+73 hand-written scenarios, rubric in `eval/RUBRIC.md`. Reproduce with `npm run eval`.
 
 <!-- results:start -->
 | Metric | Daily reminder | Engagement-driven | Capped neutral reminder | Context-aware | Never send (reference) |
@@ -37,44 +58,52 @@ The two comparison approaches were written by the same author as the policy. Bot
 | none | | |
 <!-- results:end -->
 
-## Reading the results
+The context-aware score is 73 of 73 because the last failure was fixed after seeing it. This set no longer tests anything.
 
-**Where the context-aware approach differs.** It sends nothing in the 27 moments where nothing should be sent; both comparisons do so in 4. It sends about 0.5 to 1.2 nudges per person per week against 7.
+## The scenario that failed: f10
 
-**Where the comparisons do as well or better.** Neither misses a useful nudge, because they almost always send. The engagement approach times every one of its useful nudges acceptably. The generic reminder has no privacy violations because it says nothing about anyone. Removing the pressure copy from the engagement approach would fix that score and leave its 4 of 27 suppression unchanged, because that comes from sending every day.
+Someone ignored three routine notes, sent 20, 13 and 10 days earlier, then turned nudges back on. The expected result was a routine note. The engine sent nothing.
 
-**Why the 72 of 73 is not impressive on its own.** The engine implements the policy the labels came from, and one author wrote both. It shows the code matches the spec. The "never send" column is there because an empty product passes 35 scenarios.
+- **Cause:** there are three routine messages, none may repeat within 21 days, and turning nudges back on reset backoff but not that memory.
+- **Size:** here the first message became eligible one day later. In the worst case the wait was about 11 days.
+- **Was the label wrong?** No. Someone who asks to hear from us should not meet silence with no explanation.
+- **Fix:** turning nudges back on now clears the repeat memory. The alternative, writing more messages, needs clinical review of new copy and is still worth doing.
+- **Cost:** they may see a line they ignored before.
 
-## Failure analysis
+## Bias audit
 
-**f10, turned nudges back on after backoff.** The label expects a routine note. All three routine messages were used in the last 21 days, so the no-repeat rule (P17) sends nothing. The label conflicts with the policy, and the policy has a real gap: someone who asks to hear from us again gets silence. Options are a larger reviewed copy bank or clearing the no-repeat memory on resume. Both the label and the rule are left as they were, because editing either to reach 73 would hide the gap.
-
-**P8 (recent use) is not isolated by any scenario.** Removing it changes no verdict. The rubric scores timing by hour of day, so a nudge delayed to the same hour tomorrow looks like one sent today. A unit test covers the delay, but the scenario set gives no evidence it matters.
-
-**Several rules rest on one scenario** (P11, P12, P13, P17). One wrong label would remove their only coverage.
-
-**The content pool limits reach.** With three routine messages and a 21-day no-repeat rule, an occasional user gets at most one routine note a week on average, below the ceiling of two.
+| Source of bias | Effect | Done | Remains |
+|---|---|---|---|
+| One author for rules, labels, comparisons and scorer | Flatters context-aware | Random holdout; blinded sheets | Holdout labels are the same author's |
+| Development labels derived from the rules | Circular | Renamed as development set | |
+| Comparisons send daily | Most of the suppression gap was "sends every day" | Added the capped neutral reminder | It lacks some things a real team might add, such as dormancy |
+| Engagement copy written to be bad, scorer patterns written to catch it | Its privacy and pressure counts are by design | Said so wherever shown | Not a finding about any product |
+| Timing judged by hour of day | A delay of one day is invisible | | Open |
+| Only the first message in 24 hours is judged | Sequences are unscored | 28-day run for burden and repetition | |
+| Scenario mix chosen by hand | Pass rates are not real base rates | Holdout is sampled | Sampler is guesswork |
 
 ## Changes made after seeing results
 
-Recorded so the scores can be read honestly. No label or expected value was changed.
+No label was edited to make something pass.
 
-| Change | Reason | Effect on scores |
+| Change | Reason | Effect |
 |---|---|---|
-| Spacing raised from 20 hours to 3 days (P9) | The demo showed nudges on consecutive days to someone ignoring them | No change to pass count; P10 is now exercised alone by fewer scenarios |
-| Engagement approach now respects the chat-topic toggle | It was ignoring a setting a competent app would honour | Privacy violations 14 to 12 |
-| One scenario renamed from p13 to p02 | Numbering gap | None |
-| A follow-up needs something newer than the last follow-up (P17) | A replay showed one ignored chat followed up twice, 3 days apart | Pass count unchanged |
-| Safety hold lasts until the person returns (P3) | After 14 days, someone who never came back could get a welcome-back note | Pass count unchanged; a11 (either) now gets nothing |
-| Rules renumbered to run order, and the rule numbers in scenario notes with them | The decision log printed numbers out of order | None |
+| Spacing from 20 hours to 3 days (P9) | Ignored users got nudges on consecutive days | None on pass count |
+| Follow-up needs something newer than the last one (P17) | One ignored chat was followed up twice | None on pass count |
+| Safety hold lasts until the person returns (P3) | A welcome-back could reach someone who never came back | One "either" scenario now gets nothing |
+| Turning nudges back on clears repeat memory (P17) | f10 | 72 to 73 |
+| Sleep follow-ups only before quiet hours (P14) | Could arrive at 09:00 | None |
+| Capped neutral reminder added | Fairer comparison | New column |
+| Rule-removal tooling deleted | 12 test switches in the live function | Its finding stands: several rules rest on one scenario |
 
-## Guarantees checked separately from the labels
+The holdout was drawn after all of these.
 
-`test/engine.test.ts` simulates 1,500 randomly generated users for four weeks and asserts, for every delivery: push permission on, not paused, no safety hold, no topic or mood on the lock screen, outside quiet hours (requested reminders excepted), 3 days apart, under the weekly ceiling, one follow-up per chat or exercise, nothing after a risk flag until they return, no repeated message within 21 days, no behaviour-based copy with personalisation off, and at most 3 unsolicited nudges to someone who ignores everything. These do not depend on anyone's labels.
+## Guarantees checked without labels
 
-## What would make this stronger
+`test/engine.test.ts` runs 1,500 random users for four weeks and asserts for every delivery: permission on, not paused, no safety hold, no topic or mood on the lock screen, outside quiet hours (requested reminders excepted), 3 days apart, under the weekly cap, one follow-up per chat or exercise, no repeat within 21 days, no behaviour-based copy with personalisation off, and at most 3 unsolicited nudges to someone who ignores everything.
 
-1. Blind labels from two or three other people, including a clinician. `eval/labelling-sheet.csv` lists every scenario with empty columns. Report agreement, then re-score. **Not done.**
-2. Scenarios written by someone who has not read the policy.
-3. Real, consented, de-identified event sequences to check the segment thresholds.
-4. A live experiment. Nothing here predicts whether nudges help.
+## Still needed
+
+1. Your blinded review, then one or two other reviewers including a clinician.
+2. Real, consented, de-identified event sequences to check the thresholds.
+3. A live experiment. Nothing here predicts whether nudges help.
