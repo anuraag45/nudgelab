@@ -42,3 +42,5 @@ NudgeLab uses synthetic data and simulated delivery.
 ## Deployment
 
 Render tracks the main branch of anuraag45/nudgelab and builds the repository Dockerfile. The health endpoint is /api/health.
+
+The GitHub Checks workflow runs the regression suite, holdout evaluation, review scoring and end-to-end checks on each push.
