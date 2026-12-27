@@ -24,7 +24,7 @@ Open [localhost:8787](http://localhost:8787). With Meera selected, jump to the s
 
 ## What the evidence says
 
-On 40 synthetic holdout states with 30 clear AI-authored labels, the context-aware policy matched 27 and the capped neutral reminder matched 23. The applicant reviewed five cases blind. Both approaches matched three of those five decisions. The holdout supports investigating the rules for staying quiet first. Real helpfulness, annoyance and clinical effects remain unmeasured. [Evaluation report](docs/EVALUATION_REPORT.md) · [Research sources](docs/CITATIONS.md)
+On 40 synthetic holdout states with 30 clear AI-authored labels, the context-aware policy matched 27 and the capped neutral reminder matched 23. The comparison excludes 10 ambiguous states. In the [recorded human review](eval/review/sheet-1-should-we-send.csv), the context-aware policy matched 3/5 decisions and the capped reminder matched 3/5. The reviewer and AI author agreed on 2/4 cases where both gave a definite answer. The message sheet has 0 ratings. These files cannot establish blinding or independent validation. The holdout supports investigating the rules for staying quiet first. Real helpfulness, annoyance and clinical effects remain unmeasured. [Evaluation report](docs/EVALUATION_REPORT.md) · [Research sources](docs/CITATIONS.md)
 
 ## Verify and deploy
 
