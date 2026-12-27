@@ -38,3 +38,7 @@ npm run test:e2e
 The browser suite needs Chrome or Edge. Set `BROWSER_CHANNEL=msedge` to use Edge. The repository includes a [Render Blueprint](render.yaml) for a Docker web service. Connect the GitHub repository in Render and select the Blueprint. The Docker image listens on `PORT` (default `8787`) and exposes `/api/health`.
 
 NudgeLab uses synthetic data and simulated delivery.
+
+## Deployment
+
+Render tracks the main branch of anuraag45/nudgelab and builds the repository Dockerfile. The health endpoint is /api/health.
